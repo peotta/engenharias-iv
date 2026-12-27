@@ -1,7 +1,7 @@
 """Junta revistas aderentes, curadoria e regras em site/src/generated/dados.json.
 
 Os percentis são opcionais e lidos de dados/privado/percentis.json (fora do repositório):
-{"issn": {"scopus": 90.0, "jcr": 80.0}, ...}. Sem o arquivo, ou com a opção --publico, o site sai sem percentis.
+{"issn": {"scopus": 90.0, "jcr": 80.0}, ...}. Sem o arquivo, ou com a opção --sem-percentis, o site mostra só os ajustes da área.
 """
 import csv
 import json
@@ -15,6 +15,9 @@ sys.path.insert(0, str(RAIZ))
 from regras.area14 import CORTES, classificar  # noqa: E402
 
 
+ANO_RECENTE = 2024
+
+
 def ler(nome):
     with open(RAIZ / "dados" / nome, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -22,14 +25,14 @@ def ler(nome):
 
 def main():
     arq = RAIZ / "dados" / "privado" / "percentis.json"
-    percentis = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() and "--publico" not in sys.argv else {}
+    percentis = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() and "--sem-percentis" not in sys.argv else {}
     scopus = arq.with_name("percentis-scopus.json")
-    if scopus.exists() and "--publico" not in sys.argv:
+    if scopus.exists() and "--sem-percentis" not in sys.argv:
         for i, p in json.loads(scopus.read_text(encoding="utf-8")).items():
             if p["scopus"] is not None:
-                percentis[i] = {**percentis.get(i, {}), "scopus": p["scopus"]}
+                percentis[i] = {**percentis.get(i, {}), "scopus": p["scopus"], "ano": p["ano"]}
     jcr = arq.with_name("percentis-jcr.json")
-    if jcr.exists() and "--publico" not in sys.argv:
+    if jcr.exists() and "--sem-percentis" not in sys.argv:
         for i, p in json.loads(jcr.read_text(encoding="utf-8")).items():
             percentis[i] = {**percentis.get(i, {}), **{c: p[c] for c in ("jcr", "fator") if p[c] is not None}}
     por_issn = {i: r for r in ler("revistas.csv") for i in r["ISSN"].split(", ")}
@@ -57,10 +60,12 @@ def main():
         res = classificar(scopus=p.get("scopus"), jcr=p.get("jcr"), **ajustes)
         # Estrato garantido pelos ajustes, usado pelo site quando o visitante digita o percentil.
         piso = classificar(**ajustes).estrato_e
-        # Só existe na versão local: percentis são licenciados.
-        licenciados = {"percentis": {"scopus": p.get("scopus"), "jcr": p.get("jcr"), "fator": p.get("fator")}} if p else {}
+        # Percentil antigo e sem JCR para comparar: a página da revista avisa.
+        if p.get("jcr") is None and p.get("ano") and p["ano"] < ANO_RECENTE:
+            res.alertas.append(f"O percentil do Scopus é de {p['ano']}. Não há valor mais recente.")
+        indicadores = {"percentis": {"scopus": p.get("scopus"), "jcr": p.get("jcr"), "fator": p.get("fator")}} if p else {}
         saida.append({
-            **licenciados,
+            **indicadores,
             "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"],
             "site": sites.get(r["ISSN"].split(", ")[0]),
             "sociedade": c["sociedade"], "aderente": ajustes["aderente"], "piso": int(piso[1]) if piso else None,

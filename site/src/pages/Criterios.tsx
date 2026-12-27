@@ -41,7 +41,7 @@ export function Criterios() {
         <p className="mt-3"><strong>Exemplo:</strong> uma revista com percentil 55 no Scopus e 40 no JCR usa o 55. Fica em Q2 e A4. Sem ajuste, a estimativa é E4. Se for editada por sociedade científica da área, sobe para E3.</p>
         <p className="mt-2">
           {comPercentis
-            ? 'O fator de impacto e os percentis são dados licenciados e aparecem só nesta versão local.'
+            ? 'O fator de impacto e o percentil JCR são da Clarivate, e o percentil Scopus é da Elsevier. Foram consultados em dezembro de 2026.'
             : 'O fator de impacto e os percentis são dados licenciados e não são publicados aqui. Por isso a tabela de revistas mostra só o estrato E das que têm ajuste próprio. Para as demais, consulte o percentil e digite-o na página da revista.'}{' '}
           O JCR pode ser consultado pelo <a href="https://www.periodicos.capes.gov.br" className="text-accent underline">Portal de Periódicos da CAPES</a>, com acesso institucional, e o percentil do CiteScore na <a href="https://www.scopus.com/sources" className="text-accent underline">página de fontes do Scopus</a>.
         </p>

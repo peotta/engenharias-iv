@@ -7,7 +7,7 @@
     "dados": "python ../coleta/gerar_site.py",
     "dev": "npm run dados && vite",
     "build": "npm run dados && tsc --noEmit && vite build",
-    "publicar": "python ../coleta/gerar_site.py --publico && tsc --noEmit && vite build --outDir ../docs --emptyOutDir",
+    "publicar": "python ../coleta/gerar_site.py && tsc --noEmit && vite build --outDir ../docs --emptyOutDir",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-"""Confere o arquivo público do site: sem percentis e com o piso coerente com as regras."""
+"""Confere o arquivo do site gerado sem percentis e o piso coerente com as regras."""
 import json
 import sys
 import unittest
@@ -14,7 +14,7 @@ from regras.area14 import CORTES, classificar  # noqa: E402
 class SitePublico(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with patch.object(sys, "argv", ["x", "--publico"]), patch.object(Path, "write_text") as escrita, patch("builtins.print"):
+        with patch.object(sys, "argv", ["x", "--sem-percentis"]), patch.object(Path, "write_text") as escrita, patch("builtins.print"):
             gerar_site.main()
         cls.dados = json.loads(escrita.call_args.args[0])
 

@@ -26,11 +26,13 @@ npm install
 npm run dev
 ```
 
-## Dados que ficam fora do repositório
+## Percentis e fator de impacto
 
-Os percentis do Scopus e do JCR são licenciados. O gerador lê `dados/privado/percentis.json`, no formato `{"0000-0000": {"scopus": 90.0, "jcr": 80.0}}`. Sem esse arquivo o site funciona, mas mostra só os ajustes da área e um campo para digitar o percentil.
+O site mostra o percentil do CiteScore (Scopus, da Elsevier) e o percentil e o fator de impacto do Journal Citation Reports (Clarivate), consultados em dezembro de 2026. Esses valores pertencem às duas empresas.
 
-Para publicar, usar sempre `npm run publicar`, que compila em `docs/` sem os percentis. Nunca publicar `site/dist/`, que pode contê-los.
+Os arquivos de origem e a chave da API ficam em `dados/privado/`, fora do repositório. Sem eles, ou com `python coleta/gerar_site.py --sem-percentis`, o site mostra só os ajustes da área e um campo para digitar o percentil.
+
+Para publicar, usar `npm run publicar`, que compila em `docs/`.
 
 ## Limites
 

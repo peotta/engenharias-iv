@@ -16,7 +16,7 @@ export type Revista = {
   programas: number;
   brasil: number;
   anos: Record<string, number>;
-  /** Só na versão local: os percentis são licenciados. */
+  /** Ausente quando a revista não tem percentil ou o site é gerado com --sem-percentis. */
   percentis?: { scopus: number | null; jcr: number | null; fator: number | null };
   estratoA: string | null;
   estratoE: string | null;
