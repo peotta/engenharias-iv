@@ -78,6 +78,7 @@ export function Criterios() {
           <li><strong>Outros fatores:</strong> número de autores, citações e outros indicadores podem mudar a posição. Não entram nesta estimativa.</li>
         </ul>
         <p className="mt-2">Na estimativa, esses ajustes não rebaixam uma revista que já alcança posição melhor pelo percentil. Sem ajuste, o estrato E repete a posição do A. Nem todas as revistas tiveram os ajustes verificados.</p>
+        <p className="mt-2"><strong>Quais sociedades entram na estimativa:</strong> só as nacionais, como SOBRAEP, SBA e SBrT. O Documento de Área fala em sociedades científicas da área, sem citar quais (seção 7.1, pág. 31). O site segue o Qualis 2017-2020 da área, que aplicou o ajuste aos periódicos nacionais (apresentação listada nas Fontes, págs. 27 e 32). As práticas editoriais de cada revista não foram avaliadas pelo site.</p>
         <p className="mt-2">Publicações com más práticas editoriais são retiradas da avaliação, seja qual for o estrato (seção 7.2, pág. 49).</p>
       </section>
 
