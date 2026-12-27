@@ -19,7 +19,7 @@ export function Layout() {
     }
   }
 
-  const aba = ({ isActive }: { isActive: boolean }) => `rounded-lg px-3 py-1 font-semibold hover:bg-white/10 ${isActive ? 'underline underline-offset-4' : ''}`;
+  const aba = ({ isActive }: { isActive: boolean }) => `rounded-lg px-2 py-1 font-semibold sm:px-3 hover:bg-white/10 ${isActive ? 'underline underline-offset-4' : ''}`;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -33,7 +33,7 @@ export function Layout() {
       >
         Pular para o conteúdo
       </a>
-      <header className="bg-brand text-white">
+      <header className="sticky top-0 z-20 border-b border-white/15 bg-brand text-white">
         <div className="mx-auto flex max-w-[80rem] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
           <Link to="/" className="text-lg font-bold leading-tight">
             Engenharias IV
@@ -49,7 +49,7 @@ export function Layout() {
             <NavLink to="/criterios" className={aba}>
               Critérios
             </NavLink>
-            <button type="button" onClick={alternar} className="ml-1 min-h-9 rounded-lg border border-white/40 px-3 font-semibold hover:bg-white/10">
+            <button type="button" onClick={alternar} className="ml-1 min-h-9 whitespace-nowrap rounded-lg border border-white/40 px-2 text-sm font-semibold sm:px-3 sm:text-base hover:bg-white/10">
               Tema: {escuro ? 'escuro' : 'claro'}
             </button>
           </nav>
@@ -62,7 +62,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="border-t border-line bg-surface">
-        <p className="mx-auto max-w-[80rem] px-4 py-4 text-sm text-muted">
+        <p className="mx-auto max-w-[80rem] px-4 py-4 text-center text-sm text-muted">
           Projeto independente de Prof. Dr. Laerte Peotta de Melo, sem vínculo com a CAPES. Inspirado no{' '}
           <a className="underline" href="https://qualiscomp.com/">
             QualisComp

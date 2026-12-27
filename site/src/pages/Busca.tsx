@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { combina, comPercentis, cortes, DOC_AREA, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
@@ -9,9 +9,53 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
 const PAGINA = 50;
+const COLUNAS: { titulo: string; itens: [string, string][]; nota?: string }[] = [
+  {
+    titulo: 'Dados das fontes',
+    itens: [
+      ...(comPercentis ? [['Scopus e JCR', 'Percentil em cada base. Vale o maior.'], ['Fator de impacto', 'Valor do JCR, só para consulta. Não entra no cálculo.']] as [string, string][] : []),
+      ['Programas', 'Quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.'],
+      ['Uso pela área', 'Parcela dos registros brasileiros na revista que veio desses programas.'],
+    ],
+  },
+  {
+    titulo: 'Estimativas deste site',
+    itens: [
+      ...(comPercentis ? [['Q', 'Quartil equivalente ao maior percentil.'], ['A', 'Posição pelo percentil, de A1 a A8.']] as [string, string][] : []),
+      ['E', 'Estimativa depois dos ajustes da área, de E1 a E8.'],
+    ],
+    nota: 'Não são classificação oficial da CAPES.',
+  },
+];
 const BASES = [['scopus', 'Scopus'], ['jcr', 'JCR'], ['fator', 'Fator de impacto']] as const;
 const num = (v?: number | null) => v?.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 const campo = 'min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base';
+
+/** Mede o topo do site e a legenda, para a legenda e o cabeçalho da tabela pararem logo abaixo ao rolar. */
+function useAlturasFixas() {
+  const legenda = useRef<HTMLElement>(null);
+  const [alturas, setAlturas] = useState({ topo: 0, tabela: 0 });
+  useLayoutEffect(() => {
+    const topo = document.querySelector('header');
+    const leg = legenda.current;
+    if (!topo || !leg) return;
+    const medir = () => {
+      const t = topo.offsetHeight;
+      const l = getComputedStyle(leg).position === 'sticky' ? leg.offsetHeight : 0;
+      setAlturas({ topo: t, tabela: t + l });
+    };
+    const obs = new ResizeObserver(medir);
+    obs.observe(topo);
+    obs.observe(leg);
+    window.addEventListener('resize', medir);
+    medir();
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('resize', medir);
+    };
+  }, []);
+  return { legenda, alturas };
+}
 
 export function Busca() {
   const [q, setQ] = useSearchParams();
@@ -43,16 +87,37 @@ export function Busca() {
     .sort(ordens[ordem][1]);
   const filtrado = Boolean(busca || sub || estratos.length || soSociedade);
 
+  const { legenda, alturas } = useAlturasFixas();
+
   return (
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">Revistas</h1>
-        <p className="mt-1 max-w-3xl">
+        <p className="mt-1 text-[0.9375rem]">
           Consulte o estrato estimado de {revistas.length} revistas em que os programas de Engenharias IV publicaram entre 2021 e 2024. Abra uma revista para ver como a estimativa foi calculada.
         </p>
-        <p className="mt-2 max-w-3xl">
-          <strong>Fontes:</strong> <a href="https://dadosabertos.capes.gov.br" className="text-accent underline">dados abertos da CAPES</a> (produção de 2021 a 2024) e <a href={DOC_AREA} className="text-accent underline">Documento de Área das Engenharias IV</a> (ciclo 2025-2028).{comPercentis && ' O fator de impacto e o percentil JCR vêm do Journal Citation Reports; o percentil Scopus, do CiteScore.'} O cálculo e a origem de cada número estão em <Link to="/criterios" className="text-accent underline">Critérios</Link>.
-        </p>
+        <section aria-labelledby="colunas" className="mt-4 overflow-hidden rounded-lg border border-line bg-surface">
+          <h2 id="colunas" className="bg-brand px-4 py-2.5 font-semibold text-white">O que significa cada coluna</h2>
+          <div className="grid md:grid-cols-[3fr_2fr]">
+            {COLUNAS.map(({ titulo, itens, nota }, i) => (
+              <div key={titulo} className={`px-4 py-3 ${i ? 'border-t border-line bg-[color-mix(in_srgb,var(--m2)_7%,transparent)] md:border-l md:border-t-0' : 'bg-[color-mix(in_srgb,var(--m1)_6%,transparent)]'}`}>
+                <h3 className={`font-semibold ${i ? 'text-[var(--m2)]' : 'text-[var(--m1)]'}`}>{titulo}</h3>
+                <dl className="mt-2 space-y-2">
+                  {itens.map(([termo, texto]) => (
+                    <div key={termo} className={`grid gap-3 ${i ? 'grid-cols-[2rem_1fr]' : 'grid-cols-[7.5rem_1fr] sm:grid-cols-[8.5rem_1fr]'}`}>
+                      <dt className={`font-semibold ${i ? 'h-7 rounded bg-accent text-center font-mono leading-7 text-accent-ink' : ''}`}>{termo}</dt>
+                      <dd>{texto}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {nota && <p className="mt-3 text-sm text-muted">{nota}</p>}
+              </div>
+            ))}
+          </div>
+          <p className="border-t border-line px-4 py-2.5 text-sm">
+            <strong>Fontes:</strong> <a href="https://dadosabertos.capes.gov.br" className="text-accent underline">dados abertos da CAPES</a> (produção de 2021 a 2024) e <a href={DOC_AREA} className="text-accent underline">Documento de Área das Engenharias IV</a> (ciclo 2025-2028).{comPercentis && ' Percentil Scopus: CiteScore, da Elsevier. Percentil JCR e fator de impacto: Journal Citation Reports, da Clarivate. Consulta em dezembro de 2026.'} O cálculo está em <Link to="/criterios" className="text-accent underline">Critérios</Link>.
+          </p>
+        </section>
         {!comPercentis && (
           <p className="mt-2 max-w-3xl">
             Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Abra a revista e digite o percentil para ver o estrato. As de sociedades científicas da área já mostram estimativa, porque têm ajuste próprio.
@@ -60,7 +125,7 @@ export function Busca() {
         )}
       </div>
 
-      <form role="search" onSubmit={(e) => e.preventDefault()} className="space-y-4 rounded-lg border border-line bg-surface p-4">
+      <form role="search" onSubmit={(e) => e.preventDefault()} className="space-y-4 rounded-lg border border-line border-t-4 border-t-[var(--m1)] bg-surface p-4">
         <div className="grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
           <label className="block font-semibold">
             Buscar revista
@@ -118,9 +183,10 @@ export function Busca() {
         )}
       </div>
 
-      <section aria-labelledby="legenda">
+      <section ref={legenda} aria-labelledby="legenda" style={{ top: alturas.topo }} className="z-10 bg-bg py-2 md:[@media(min-height:600px)]:sticky">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <h2 id="legenda" className="font-semibold">Cores dos estratos</h2>
-        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {niveis.map((n) => (
             <li key={n} className="flex items-center gap-2">
               <Estrato valor={`A${n}`} />
@@ -128,13 +194,14 @@ export function Busca() {
             </li>
           ))}
         </ul>
+        </div>
         <p className="mt-2 text-sm text-muted">Percentil mínimo de cada estrato A. O estrato E usa a mesma cor na mesma posição.{comPercentis && ' O quartil Q usa a cor do primeiro dos dois estratos que ele reúne: Q1 a do A1, Q2 a do A3, Q3 a do A5 e Q4 a do A7.'}</p>
       </section>
 
       {lista.length ? (
-        <div className="overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="overflow-clip rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
-            <thead className="bg-surface2 text-sm">
+            <thead style={{ top: alturas.tabela }} className="sticky z-10 bg-surface2 text-sm shadow-[0_1px_0_var(--line)]">
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
                 <th scope="col" className="hidden px-3 py-2 lg:table-cell">Aderência</th>
@@ -181,10 +248,6 @@ export function Busca() {
           Mostrar mais ({lista.length - limite} restantes)
         </button>
       )}
-      <p className="max-w-3xl text-sm text-muted">
-        {comPercentis && <><strong>Scopus e JCR:</strong> percentil em cada base. Vale o maior. <strong>Q:</strong> quartil equivalente a esse percentil. <strong>A:</strong> posição pelo percentil. </>}<strong>E:</strong> estimativa depois dos ajustes da área. <strong>Programas:</strong> quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.{' '}
-        <strong>Uso pela área:</strong> parcela dos registros brasileiros na revista que veio desses programas.
-      </p>
     </div>
   );
 }
