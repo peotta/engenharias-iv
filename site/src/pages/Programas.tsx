@@ -44,7 +44,7 @@ export function Programas() {
       <div>
         <h1 className="text-2xl font-bold">Programas</h1>
         <p className="mt-1 max-w-3xl">
-          Notas dos {programas.length} programas de pós-graduação de Engenharias IV na Avaliação Quadrienal 2025, que analisou o período de 2021 a 2024. Fonte: <a href={RESULTADO} className="text-accent underline">resultado publicado pela CAPES</a> em maio de 2026, já com os pedidos de reconsideração. Clique no programa para ver linhas de pesquisa, seleção, coordenação e site.
+          Notas dos {programas.length} programas de pós-graduação Engenharias IV na Avaliação Quadrienal 2025, que analisou o período de 2021 a 2024. Fonte: <a href={RESULTADO} className="text-accent underline">resultado publicado pela CAPES</a> em maio de 2026, já com os pedidos de reconsideração. Clique no programa para ver linhas de pesquisa, seleção, coordenação e site.
         </p>
       </div>
 
