@@ -117,7 +117,7 @@ export function Eventos() {
         <p className="rounded-lg border border-line bg-surface p-6">Nenhum evento com essa busca. A página traz só os eventos usados por 5 ou mais programas.</p>
       )}
       <Paginas pagina={pagina} total={lista.length} porPagina={LOTE} mudar={setPagina} tabela={tabela} fixo={topo} />
-      <p className="max-w-3xl text-sm text-muted">
+      <p className="text-sm text-muted">
         <strong>Programas:</strong> quantos dos 97 programas da área, na base de 2021 a 2024, declararam trabalhos no evento. <strong>Trabalhos:</strong> registros declarados à CAPES; um trabalho com autores de dois programas conta duas vezes. A CAPES não padroniza os nomes dos eventos, então as contagens são aproximadas. Eventos institucionais e de iniciação científica não entram.
       </p>
     </div>

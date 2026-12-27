@@ -39,13 +39,13 @@ export function Criterios() {
         direita={<InformarErro assunto="página de critérios" />}
       />
 
-      <div className="max-w-3xl space-y-8">
+      <div className="space-y-8">
       <section>
         <h2 className="text-xl font-bold">De onde vem cada número</h2>
         <p className="mt-2">O fator de impacto e os percentis vêm prontos do JCR e do Scopus.</p>
         <dl className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
           {ORIGEM.map(([nome, fonte, conta]) => (
-            <div key={nome} className="px-4 py-2.5 sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
+            <div key={nome} className="px-4 py-3 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-x-6 sm:px-6">
               <dt className="font-semibold">{nome}</dt>
               <dd><span className="block">{fonte}</span><span className="block text-sm text-muted">{conta}</span></dd>
             </div>
@@ -65,15 +65,15 @@ export function Criterios() {
         <p className="mt-2">Indicadores internacionais, como JCR e CiteScore, posicionam o artigo em oito estratos (seção 7.1, pág. 31). A coluna do quartil mostra a posição equivalente no Scopus e no JCR.</p>
         <p className="mt-2">O Documento de Área não lista os cortes. A estimativa usa os do Qualis 2017-2020 e o maior percentil entre Scopus e JCR, como naquele ciclo.</p>
         <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface">
-          <table className="w-full border-collapse text-left">
+          <table className="w-full border-collapse sm:table-fixed text-left">
             <thead className="bg-brand text-white text-sm">
-              <tr><th scope="col" className="px-4 py-2">Estrato</th><th scope="col" className="px-4 py-2">Percentil</th><th scope="col" className="px-4 py-2">Quartil</th></tr>
+              <tr><th scope="col" className="px-4 py-2 sm:w-52 sm:px-6">Estrato</th><th scope="col" className="px-4 py-2 sm:pl-0">Percentil</th><th scope="col" className="px-4 py-2">Quartil</th></tr>
             </thead>
             <tbody>
               {niveis.map((i) => (
                 <tr key={i} className="border-t border-line">
-                  <td className="px-4 py-1.5"><Estrato valor={`A${i}`} /></td>
-                  <td className="px-4 tabular-nums">{i === 8 ? `Abaixo de ${n(cortes[6])}` : `${n(cortes[i - 1])} ou mais`}</td>
+                  <td className="px-4 py-1.5 sm:px-6"><Estrato valor={`A${i}`} /></td>
+                  <td className="px-4 tabular-nums sm:pl-0">{i === 8 ? `Abaixo de ${n(cortes[6])}` : `${n(cortes[i - 1])} ou mais`}</td>
                   <td className="px-4"><Estrato valor={quartil(`A${i}`)} /></td>
                 </tr>
               ))}

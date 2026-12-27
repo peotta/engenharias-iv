@@ -135,7 +135,7 @@ export function Busca() {
         }
       />
       {!comPercentis && (
-        <p className="max-w-3xl">
+        <p>
           Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Abra a revista e digite o percentil para ver o estrato. As de sociedades científicas da área já mostram estimativa, porque têm ajuste próprio.
         </p>
       )}

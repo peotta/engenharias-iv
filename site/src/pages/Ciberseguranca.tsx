@@ -116,7 +116,7 @@ function Secao({ id, titulo, nota, children }: { id: string; titulo: string; not
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="text-xl font-bold">{titulo}</h2>
-      <p className="mb-3 mt-1 max-w-3xl text-sm text-muted">{nota}</p>
+      <p className="mb-3 mt-1 text-sm text-muted">{nota}</p>
       {children}
     </section>
   );
