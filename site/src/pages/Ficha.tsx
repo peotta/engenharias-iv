@@ -10,7 +10,7 @@ export function NaoEncontrada() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Página não encontrada</h1>
-      <Link to="/" className="font-semibold text-accent underline">
+      <Link to="/revistas" className="font-semibold text-accent underline">
         Ver todas as revistas
       </Link>
     </div>
@@ -45,7 +45,7 @@ export function Ficha() {
 
   return (
     <article className="space-y-6">
-      <Link to="/" className="inline-block font-semibold text-accent underline-offset-2 hover:underline">
+      <Link to="/revistas" className="inline-block font-semibold text-accent underline-offset-2 hover:underline">
         Todas as revistas
       </Link>
       <Quadro

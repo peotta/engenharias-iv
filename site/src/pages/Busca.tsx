@@ -95,7 +95,7 @@ export function Busca() {
   const comFora = q.get('fora') === '1';
   const ordem = ordens[q.get('ordem') ?? ''] ? (q.get('ordem') as string) : 'uso';
   useEffect(() => {
-    document.title = 'Engenharias IV: periódicos no ciclo 2025-2028';
+    document.title = 'Revistas | Engenharias IV';
   }, []);
 
   function mudar(chave: string, valor: string) {

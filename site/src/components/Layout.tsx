@@ -41,6 +41,9 @@ export function Layout() {
           </Link>
           <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 sm:ml-auto">
             <NavLink to="/" end className={aba}>
+              Início
+            </NavLink>
+            <NavLink to="/revistas" className={aba}>
               Revistas
             </NavLink>
             <NavLink to="/eventos" className={aba}>

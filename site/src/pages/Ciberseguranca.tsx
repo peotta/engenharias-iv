@@ -23,7 +23,7 @@ export function Ciberseguranca() {
     <div className="space-y-8">
       <Quadro
         titulo="Cibersegurança"
-        apresentacao="Onde estudar e onde publicar sobre segurança da informação, criptografia e privacidade em Engenharias IV. É uma seleção deste site, pelo nome e pelo escopo, e não esgota o tema."
+        apresentacao="Onde estudar e onde publicar sobre segurança da informação, criptografia e privacidade em Engenharias IV. É uma seleção deste site, pelo nome e pelo escopo, e não esgota o tema. O tema ganhou página própria por ser a área de pesquisa do Prof. Dr. Laerte Peotta de Melo, responsável pelo site."
         esquerda={
           <>
             <h2 className="font-semibold">Eventos não têm estrato na área</h2>

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
+import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
 import { mudanca, programas, semAcento, type Programa } from '../lib/dados';
 import { useAlturaTopo } from '../lib/useAlturaTopo';
@@ -18,22 +19,33 @@ const ordens: Record<string, [string, (a: Programa, b: Programa) => number]> = {
 const unicos = (v: string[]) => [...new Set(v)].sort(pt);
 const notas = [7, 6, 5, 4, 3, 2, 1].map((n) => ({ n, total: programas.filter((p) => p.nota === n).length })).filter((x) => x.total);
 
+const POR_PAGINA = 20;
+
 export function Programas() {
   const topo = useAlturaTopo();
-  const [busca, setBusca] = useState('');
-  const [nota, setNota] = useState(0);
-  const [uf, setUf] = useState('');
-  const [nivel, setNivel] = useState('');
-  const [ordem, setOrdem] = useState('nota');
+  const tabela = useRef<HTMLDivElement>(null);
+  const [q, setQ] = useSearchParams();
+  const busca = q.get('q') ?? '';
+  const nota = Number(q.get('nota')) || 0;
+  const uf = q.get('uf') ?? '';
+  const nivel = q.get('nivel') ?? '';
+  const ordem = ordens[q.get('ordem') ?? ''] ? (q.get('ordem') as string) : 'nota';
   useEffect(() => {
     document.title = 'Programas | Engenharias IV';
   }, []);
   const filtrado = Boolean(busca.trim() || nota || uf || nivel);
-  function limpar() {
-    setBusca('');
-    setNota(0);
-    setUf('');
-    setNivel('');
+  // Fica no endereço para que o Voltar do navegador devolva a lista como estava.
+  function mudar(chave: string, valor: string) {
+    setQ(
+      (ant) => {
+        const n = new URLSearchParams(ant);
+        if (valor) n.set(chave, valor);
+        else n.delete(chave);
+        if (chave !== 'pagina') n.delete('pagina');
+        return n;
+      },
+      { replace: true },
+    );
   }
   const lista = programas
     .filter((p) => (!nota || p.nota === nota) && (!uf || p.uf === uf) && (!nivel || p.nivel === nivel))
@@ -42,6 +54,7 @@ export function Programas() {
       return semAcento(busca.trim()).split(/\s+/).every((t) => alvo.includes(t));
     })
     .sort(ordens[ordem][1]);
+  const pagina = Math.min(Math.max(1, Math.trunc(Number(q.get('pagina'))) || 1), Math.max(1, Math.ceil(lista.length / POR_PAGINA)));
 
   return (
     <div className="space-y-5">
@@ -70,11 +83,11 @@ export function Programas() {
       />
 
       <div role="group" aria-label="Filtrar por nota" className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={!nota} onClick={() => setNota(0)} className={`min-h-11 rounded-lg border bg-surface px-3 text-sm font-semibold hover:bg-surface2 ${nota ? 'border-line' : 'border-accent ring-1 ring-accent'}`}>
+        <button type="button" aria-pressed={!nota} onClick={() => mudar('nota', '')} className={`min-h-11 rounded-lg border bg-surface px-3 text-sm font-semibold hover:bg-surface2 ${nota ? 'border-line' : 'border-accent ring-1 ring-accent'}`}>
           Todas as notas
         </button>
         {notas.map(({ n, total }) => (
-          <button key={n} type="button" aria-pressed={nota === n} onClick={() => setNota(nota === n ? 0 : n)} className={`flex min-h-11 items-center gap-2 rounded-lg border bg-surface px-3 hover:bg-surface2 ${nota === n ? 'border-accent ring-1 ring-accent' : 'border-line'}`}>
+          <button key={n} type="button" aria-pressed={nota === n} onClick={() => mudar('nota', nota === n ? '' : String(n))} className={`flex min-h-11 items-center gap-2 rounded-lg border bg-surface px-3 hover:bg-surface2 ${nota === n ? 'border-accent ring-1 ring-accent' : 'border-line'}`}>
             <span className="sr-only">Nota</span>
             <Nota n={n} />
             <span className="text-sm">{total} programas</span>
@@ -85,25 +98,25 @@ export function Programas() {
       <form role="search" onSubmit={(e) => e.preventDefault()} className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm md:grid-cols-[2fr_5.5rem_1.5fr_1fr]">
         <label className="col-span-2 block font-semibold md:col-span-1">
           Buscar programa
-          <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nome, cidade ou linha de pesquisa" className={`${campo} placeholder:text-muted`} />
+          <input type="search" value={busca} onChange={(e) => mudar('q', e.target.value)} placeholder="Nome, cidade ou linha de pesquisa" className={`${campo} placeholder:text-muted`} />
         </label>
         <label className="block font-semibold">
           UF
-          <select value={uf} onChange={(e) => setUf(e.target.value)} className={campo}>
+          <select value={uf} onChange={(e) => mudar('uf', e.target.value)} className={campo}>
             <option value="">Todas</option>
             {unicos(programas.map((p) => p.uf)).map((x) => <option key={x}>{x}</option>)}
           </select>
         </label>
         <label className="block font-semibold">
           Nível
-          <select value={nivel} onChange={(e) => setNivel(e.target.value)} className={campo}>
+          <select value={nivel} onChange={(e) => mudar('nivel', e.target.value)} className={campo}>
             <option value="">Todos</option>
             {unicos(programas.map((p) => p.nivel)).map((x) => <option key={x}>{x}</option>)}
           </select>
         </label>
         <label className="col-span-2 block font-semibold md:col-span-1">
           Ordenar por
-          <select value={ordem} onChange={(e) => setOrdem(e.target.value)} className={campo}>
+          <select value={ordem} onChange={(e) => mudar('ordem', e.target.value === 'nota' ? '' : e.target.value)} className={campo}>
             {Object.entries(ordens).map(([k, [t]]) => <option key={k} value={k}>{t}</option>)}
           </select>
         </label>
@@ -112,14 +125,14 @@ export function Programas() {
       <div className="flex min-h-9 flex-wrap items-center gap-3">
         <p role="status">{filtrado ? `${lista.length} de ${programas.length} programas` : `${programas.length} programas`}</p>
         {filtrado && (
-          <button type="button" onClick={limpar} className="min-h-9 rounded-lg border border-line bg-surface px-3 text-sm font-semibold hover:bg-surface2">
+          <button type="button" onClick={() => setQ(ordem === 'nota' ? {} : { ordem }, { replace: true })} className="min-h-9 rounded-lg border border-line bg-surface px-3 text-sm font-semibold hover:bg-surface2">
             Limpar filtros e ver todos
           </button>
         )}
       </div>
 
       {lista.length ? (
-        <div className="overflow-clip rounded-lg border border-line bg-surface">
+        <div ref={tabela} className="overflow-clip rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
             <thead style={{ top: topo }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
@@ -131,7 +144,7 @@ export function Programas() {
               </tr>
             </thead>
             <tbody>
-              {lista.map((p) => (
+              {lista.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA).map((p) => (
                 <tr key={p.codigo} className="border-t border-line even:bg-surface2/50 hover:bg-surface2">
                   <th scope="row" className="px-3 py-2.5 font-normal sm:px-4">
                     <Link to={`/programa/${p.codigo}`} className="font-semibold text-accent underline-offset-2 hover:underline">{p.sigla}: {p.nome}</Link>
@@ -153,6 +166,7 @@ export function Programas() {
       ) : (
         <p className="rounded-lg border border-line bg-surface p-6">Nenhum programa com esses filtros. A página traz só os programas avaliados em Engenharias IV.</p>
       )}
+      <Paginas pagina={pagina} total={lista.length} porPagina={POR_PAGINA} mudar={(n) => mudar('pagina', n > 1 ? String(n) : '')} tabela={tabela} fixo={topo} />
     </div>
   );
 }
