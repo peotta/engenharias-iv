@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
-import { comPercentis, cortes, DOC_AREA, niveis, quartil } from '../lib/dados';
+import { comPercentis, cortes, DOC_AREA, LISTA_SCOPUS, niveis, quartil } from '../lib/dados';
 
 const ORIGEM = [
   ['Fator de impacto', 'Journal Citation Reports (JCR), da Clarivate, edição com dados de 2025.', 'O JCR divide as citações recebidas em 2025 pelos artigos que a revista publicou em 2023 e 2024 pelo número desses artigos. Serve de consulta e não entra na conta do estrato, porque varia muito entre áreas.'],
@@ -80,6 +80,7 @@ export function Criterios() {
         <p className="mt-2">Na estimativa, esses ajustes não rebaixam uma revista que já alcança posição melhor pelo percentil. Sem ajuste, o estrato E repete a posição do A. Nem todas as revistas tiveram os ajustes verificados.</p>
         <p className="mt-2"><strong>Quais sociedades entram na estimativa:</strong> só as nacionais, como SOBRAEP, SBA e SBrT. O Documento de Área fala em sociedades científicas da área, sem citar quais (seção 7.1, pág. 31). O site segue o Qualis 2017-2020 da área, que aplicou o ajuste aos periódicos nacionais (apresentação listada nas Fontes, págs. 27 e 32). As práticas editoriais de cada revista não foram avaliadas pelo site.</p>
         <p className="mt-2">Publicações com más práticas editoriais são retiradas da avaliação, seja qual for o estrato (seção 7.2, pág. 49).</p>
+        <p className="mt-2"><strong>Revistas fora do Scopus:</strong> o site avisa quando a revista consta na <a href={LISTA_SCOPUS} className="text-accent underline">lista da Elsevier</a> de títulos que o Scopus deixou de indexar (consulta de dezembro de 2026) e o motivo informado foi um alerta editorial. O aviso não muda o estrato estimado nem afirma que a revista tem más práticas: essa análise cabe à área.</p>
       </section>
 
       <section>

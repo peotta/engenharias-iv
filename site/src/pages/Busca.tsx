@@ -222,6 +222,7 @@ export function Busca() {
                     </Link>
                     <span className="block text-sm text-muted">
                       {[r.subarea, r.sociedade].filter(Boolean).join(' · ')}
+                      {r.foraScopus && <span className="block font-semibold text-warn">Fora do Scopus: última cobertura em {r.foraScopus.ano}</span>}
                     </span>
                   </th>
                   <td className="hidden px-3 lg:table-cell">{textoAderencia(r.aderente)}</td>

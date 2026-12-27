@@ -22,7 +22,12 @@ export type Revista = {
   estratoE: string | null;
   passos: Passo[];
   alertas: string[];
+  foraScopus: { ano: number; motivo: string } | null;
 };
+
+/** Listas de títulos que o Scopus deixou de cobrir: a oficial, mais recente, e a que ainda informava o motivo. */
+export const LISTA_SCOPUS = 'https://www.elsevier.com/products/scopus/content/content-policy-and-selection';
+export const LISTA_SCOPUS_MOTIVO = 'https://www.library.unimas.my/images/2026/research/Scopus_Discontinued%20titles_as%20of%20Nov%202025.pdf';
 
 export type Evento = { sigla: string; nome: string; organizacao: string; site: string | null; tipoLink: string; abrangencia: string; registros: number; programas: number };
 

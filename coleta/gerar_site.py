@@ -45,6 +45,8 @@ def main():
         else:
             faltam.append(c["issn"])
     sites = {x["ISSN"]: x["Site"] for x in ler("links.csv") if x["Situação"] in ("ok", "editora")}
+    # Títulos que o Scopus deixou de cobrir: gera aviso e não altera o estrato.
+    fora_scopus = {x["ISSN"]: {"ano": int(x["Última cobertura"]), "motivo": x["Motivo informado"]} for x in ler("descontinuadas-scopus.csv")}
     # Classificação do site pelo título e escopo: serve ao filtro e não altera o estrato.
     subareas = {i: x["Subárea"] for x in ler("subareas.csv") for i in por_issn.get(x["ISSN"], {"ISSN": x["ISSN"]})["ISSN"].split(", ")}
     vazia = {"subarea": "", "sociedade": "", "base_nacional": "", "area_afim": ""}
@@ -69,6 +71,7 @@ def main():
         saida.append({
             **indicadores,
             "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"] or subareas.get(r["ISSN"].split(", ")[0], ""),
+            "foraScopus": next((fora_scopus[i] for i in r["ISSN"].split(", ") if i in fora_scopus), None),
             "site": sites.get(r["ISSN"].split(", ")[0]),
             "sociedade": c["sociedade"], "aderente": ajustes["aderente"], "piso": int(piso[1]) if piso else None,
             "registros": int(r["Registros"]), "distintos": int(r["Artigos distintos"]), "programas": int(r["Programas"]),

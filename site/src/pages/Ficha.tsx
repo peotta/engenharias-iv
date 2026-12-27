@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Simulador } from '../components/Simulador';
 import { Estrato } from '../components/Estrato';
-import { comPercentis, DOC_AREA, pct, revistas, textoAderencia } from '../lib/dados';
+import { comPercentis, DOC_AREA, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, revistas, textoAderencia } from '../lib/dados';
 
 export function NaoEncontrada() {
   return (
@@ -70,10 +70,15 @@ export function Ficha() {
             <p>{comPercentis ? 'Esta revista não tem percentil no Scopus nem no JCR, segundo consulta de dezembro de 2026. Sem percentil e sem ajuste da área, não há como estimar o estrato. Revistas novas podem ganhar percentil nas próximas edições.' : 'O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui.'}</p>
           )}
           {!r.estratoA && <Simulador key={r.id} piso={r.piso} />}
-          {r.alertas.length > 0 && (
+          {(r.alertas.length > 0 || r.foraScopus) && (
             <div className="mt-4 rounded-lg border border-warn bg-surface p-4">
               <h3 className="font-semibold text-warn">Atenção</h3>
               <ul className="mt-1 list-disc pl-5">
+                {r.foraScopus && (
+                  <li>
+                    O Scopus deixou de indexar esta revista. Última cobertura: {r.foraScopus.ano}, segundo a <a href={LISTA_SCOPUS} className="text-accent underline">lista da Elsevier de novembro de 2026</a>. Motivo informado na <a href={LISTA_SCOPUS_MOTIVO} className="text-accent underline">lista de novembro de 2025</a>: {r.foraScopus.motivo}. O estrato estimado usa o percentil anterior. A área pode retirar da avaliação publicações com más práticas editoriais (Documento de Área, pág. 49), mas o site não faz esse julgamento.
+                  </li>
+                )}
                 {r.alertas.map((a) => <li key={a}>{a}</li>)}
               </ul>
             </div>

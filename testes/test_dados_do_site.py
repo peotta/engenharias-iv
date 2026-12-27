@@ -28,6 +28,12 @@ class DadosDoSite(unittest.TestCase):
         for e in ler("eventos-curadoria.csv"):
             self.assertEqual(bool(e["site"]), bool(e["tipo_link"]), e["sigla"])
 
+    def test_descontinuadas_usam_issn_conhecido(self):
+        conhecidos = {i for r in ler("revistas.csv") for i in r["ISSN"].split(", ")}
+        for x in ler("descontinuadas-scopus.csv"):
+            self.assertIn(x["ISSN"], conhecidos)
+            self.assertTrue(x["Última cobertura"].isdigit() and x["Motivo informado"])
+
 
 if __name__ == "__main__":
     unittest.main()
