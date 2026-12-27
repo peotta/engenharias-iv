@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
-import { combina, comPercentis, cortes, DOC_AREA, foraDaLista, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
+import { combina, comPercentis, cortes, DOC_AREA, foraDaLista, LISTA_ADERENTES, niveis, pct, quartil, revistas, subareas, type Revista } from '../lib/dados';
 
 /** Do maior para o menor. Revista sem o dado vai para o fim, e o empate segue o uso pela área. */
 const porBase = (k: 'scopus' | 'jcr' | 'fator') => (a: Revista, b: Revista) =>
@@ -125,7 +125,7 @@ export function Busca() {
     <div className="space-y-5">
       <Quadro
         titulo="Revistas"
-        apresentacao={<p>Consulte o estrato estimado de {revistas.length} revistas em que os programas de Engenharias IV publicaram entre 2021 e 2024. Abra uma revista para ver o cálculo.</p>}
+        apresentacao={<p>Consulte o estrato estimado de {revistas.length} revistas em que os programas de Engenharias IV publicaram entre 2021 e 2024. <strong>As revistas são aderentes à Engenharias IV</strong>, conforme a <a href={LISTA_ADERENTES} className="underline">lista de periódicos de 2021-2024</a>, publicada pelo PPEE/UnB. As que não constam nela têm aviso na tabela. Abra uma revista para ver o cálculo.</p>}
         esquerda={<Colunas {...COLUNAS[0]} />}
         direita={<Colunas {...COLUNAS[1]} siglas />}
         rodape={
@@ -228,7 +228,6 @@ export function Busca() {
             <thead style={{ top: alturas.tabela }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
-                <th scope="col" className="hidden px-3 py-2 lg:table-cell">Aderência</th>
                 <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Programas</th>
                 <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Uso pela área</th>
                 {comPercentis && BASES.map(([k, t]) => <th key={k} scope="col" className="hidden px-3 py-2 text-center md:table-cell">{t}</th>)}
@@ -246,11 +245,11 @@ export function Busca() {
                     </Link>
                     <span className="block text-sm text-muted">
                       {[r.subarea, r.sociedade].filter(Boolean).join(' · ')}
+                      {!r.aderente && <span className="block">Fora da lista de aderentes</span>}
                       {baseOrdem && <span className="block md:hidden">{baseOrdem[1]}: {num(r.percentis?.[baseOrdem[0]]) ?? 'sem dado'}</span>}
                       {r.foraScopus && <span className="block font-semibold text-warn">Fora do Scopus: última cobertura em {r.foraScopus.ano}</span>}
                     </span>
                   </th>
-                  <td className="hidden px-3 lg:table-cell">{textoAderencia(r.aderente)}</td>
                   <td className="hidden px-3 text-center tabular-nums md:table-cell">{r.programas}</td>
                   <td className="hidden px-3 text-center tabular-nums md:table-cell">{pct(r)}</td>
                   {comPercentis && BASES.map(([k]) => (
