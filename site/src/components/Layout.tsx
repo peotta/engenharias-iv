@@ -37,7 +37,7 @@ export function Layout() {
         <div className="mx-auto flex max-w-[80rem] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
           <Link to="/" className="text-lg font-bold leading-tight">
             Engenharias IV
-            <span className="block text-sm font-normal opacity-80">Revistas e eventos, ciclo CAPES 2025-2028</span>
+            <span className="block text-sm font-normal opacity-80">Revistas, eventos e programas</span>
           </Link>
           <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 sm:ml-auto">
             <NavLink to="/" end className={aba}>
@@ -45,6 +45,9 @@ export function Layout() {
             </NavLink>
             <NavLink to="/eventos" className={aba}>
               Eventos
+            </NavLink>
+            <NavLink to="/programas" className={aba}>
+              Programas
             </NavLink>
             <NavLink to="/criterios" className={aba}>
               Critérios
@@ -56,7 +59,11 @@ export function Layout() {
         </div>
       </header>
       <p className="border-b border-line bg-surface2 px-4 py-2 text-center text-sm">
-        <strong>Protótipo com estimativas não oficiais.</strong> A classificação final cabe à comissão da área.
+        {pathname.startsWith('/programa') ? (
+          <><strong>Notas e números da CAPES, reproduzidos dos dados publicados.</strong> Este site não é oficial.</>
+        ) : (
+          <><strong>Protótipo com estimativas não oficiais.</strong> A classificação final cabe à comissão da área.</>
+        )}
       </p>
       <main id="conteudo" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[80rem] flex-1 px-4 py-6 outline-none">
         <Outlet />

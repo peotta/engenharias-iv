@@ -31,9 +31,19 @@ export const LISTA_SCOPUS_MOTIVO = 'https://www.library.unimas.my/images/2026/re
 
 export type Evento = { sigla: string; nome: string; organizacao: string; site: string | null; tipoLink: string; abrangencia: string; registros: number; programas: number };
 
-const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[]; eventos: Evento[] };
+/** Nota oficial da CAPES. "anterior" é a dos dados abertos até 2024; "A" é programa aprovado, ainda sem nota de avaliação. */
+export type Programa = { codigo: string; nome: string; sigla: string; ies: string; uf: string; nivel: string; associativo: boolean; anterior: string; nota: number;
+  cidade: string; rede: string; inicio: number; docentes: number; produtividade: number;
+  /** Totais de 2024. meses é a mediana até o título, 0 quando houve menos de cinco titulados. */
+  cursos: { nome: string; inicio: number; desativacao: boolean; matriculados: number; novos: number; titulados: number; meses: number }[];
+  areas: { nome: string; linhas: string[] }[];
+  /** Lidos no site do programa. Vazio quando não foi confirmado. */
+  site: string; coordenacao: string; coordenacaoUrl: string; selecao: string; selecaoUrl: string; email: string; aviso: string;
+};
 
-export const { cortes, comPercentis, revistas, eventos } = dados;
+const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[]; eventos: Evento[]; programas: Programa[] };
+
+export const { cortes, comPercentis, revistas, eventos, programas } = dados;
 export const subareas = [...new Set(revistas.map((r) => r.subarea).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =
@@ -57,4 +67,10 @@ export const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u03
 export function combina(r: Revista, busca: string) {
   const alvo = semAcento([r.nome, r.sociedade, r.subarea, ...r.issn, ...r.issn.map((i) => i.replace('-', ''))].join(' '));
   return semAcento(busca).split(/\s+/).every((p) => alvo.includes(p));
+}
+
+export function mudanca(p: Programa) {
+  if (p.anterior === 'A') return 'Primeira nota';
+  const d = p.nota - Number(p.anterior);
+  return d > 0 ? 'Subiu' : d < 0 ? 'Caiu' : 'Manteve';
 }

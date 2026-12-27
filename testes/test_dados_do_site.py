@@ -2,6 +2,9 @@ import csv
 import unittest
 from pathlib import Path
 
+from coleta.notas import sigla, titulo
+from coleta.programas_detalhes import linha
+
 DADOS = Path(__file__).resolve().parent.parent / "dados"
 
 
@@ -33,6 +36,34 @@ class DadosDoSite(unittest.TestCase):
         for x in ler("descontinuadas-scopus.csv"):
             self.assertIn(x["ISSN"], conhecidos)
             self.assertTrue(x["Última cobertura"].isdigit() and x["Motivo informado"])
+
+    def test_notas_dos_programas(self):
+        notas = ler("notas-quadrienal-2025.csv")
+        uteis = {p["Código"]: p for p in ler("programas.csv")}
+        self.assertEqual(len(notas), len({n["Código"] for n in notas}))
+        for n in notas:
+            self.assertIn(n["Nota"], list("1234567"))
+            self.assertEqual((n["UF"], n["Nota anterior"]), (uteis[n["Código"]]["UF"], uteis[n["Código"]]["Conceito"]))
+
+    def test_detalhes_dos_programas(self):
+        codigos = {n["Código"] for n in ler("notas-quadrienal-2025.csv")}
+        for nome in ("programas-resumo-2024.csv", "programas-cursos-2024.csv", "programas-linhas-2024.csv", "programas-sites.csv"):
+            linhas = ler(nome)
+            self.assertEqual({x["Código"] for x in linhas}, codigos, nome)
+            self.assertFalse({"NM_DISCENTE", "NM_DOCENTE", "NR_DOCUMENTO_DISCENTE"} & set(linhas[0]))
+        for s in ler("programas-sites.csv"):
+            for campo in ("Site", "Página da coordenação", "Página da seleção"):
+                self.assertRegex(s[campo], r"^(https?://\S+)?$")
+            self.assertRegex(s["E-mail"], r"^(\S+@\S+\.\S+)?$")
+            self.assertNotRegex(" ".join(s.values()), "[\u2013\u2014]")
+
+    def test_linha_de_pesquisa(self):
+        self.assertEqual(linha("ELETRONICA DE POTENCIA (AF)"), "Eletrônica de potência")
+        self.assertEqual(linha("EPCE - ELETRÔNICA DE POTÊNCIA."), "Eletrônica de potência")
+
+    def test_nomes_de_programas(self):
+        self.assertEqual(titulo("ENGENHARIA  ELETRICA E DE COMPUTAÇÃO"), "Engenharia Elétrica e de Computação")
+        self.assertEqual([sigla(s) for s in ("UNB", "USP-SÃO CARLOS", "CEFET-RJ", "PUC-RIO")], ["UnB", "USP-São Carlos", "CEFET-RJ", "PUC-Rio"])
 
 
 if __name__ == "__main__":

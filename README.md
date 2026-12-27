@@ -41,6 +41,7 @@ Para publicar, usar `npm run publicar`, que compila em `docs/`.
 - As subáreas em `dados/subareas.csv` são classificação do site, pelo título e escopo da revista. Servem só ao filtro e não alteram o estrato.
 - A lista de aderentes se refere a 2021-2024 e não é exaustiva.
 - A página de eventos traz os usados por 5 ou mais programas. Organização e links, em `dados/eventos-curadoria.csv`, aguardam validação.
+- A página de programas reproduz as notas oficiais da Avaliação Quadrienal 2025, da planilha da CAPES de maio de 2026 (`coleta/notas.py`). Recursos podem mudar notas depois dessa data. Linhas de pesquisa, docentes e alunos são totais de 2024 dos dados abertos (`coleta/programas_detalhes.py`). Site, coordenação e seleção foram obtidos em páginas das instituições em 27/12/2026 (`dados/programas-sites.csv`) e envelhecem.
 - Eventos não recebem estrato: o Documento de Área não traz regra para isso.
 
 ## Crédito

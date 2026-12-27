@@ -13,3 +13,5 @@ Os quatro primeiros rodam na pasta dos arquivos baixados (`art1.csv`, `art2.csv`
 `importar_jcr.py` lê os CSV exportados à mão do Journal Citation Reports em `dados/privado/jcr/` e grava percentil, quartil e fator de impacto em `dados/privado/`, fora do repositório.
 
 `testar_chave.py` confere o acesso à API do Scopus e `percentis_scopus.py` coleta os percentis. Os dois leem a chave de `dados/privado/elsevier.txt`, fora do repositório.
+
+`notas.py` lê a planilha da Avaliação Quadrienal 2025 e grava `dados/notas-quadrienal-2025.csv`. `programas_detalhes.py` resume os dados abertos de 2024 em `dados/programas-*-2024.csv`, só com totais. `dados/programas-sites.csv` foi preenchido com páginas das instituições e é atualizado à mão.

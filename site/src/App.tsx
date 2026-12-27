@@ -3,6 +3,8 @@ import { Layout } from './components/Layout';
 import { Busca } from './pages/Busca';
 import { Criterios } from './pages/Criterios';
 import { Eventos } from './pages/Eventos';
+import { Programa } from './pages/Programa';
+import { Programas } from './pages/Programas';
 import { Ficha, NaoEncontrada } from './pages/Ficha';
 
 export default function App() {
@@ -13,6 +15,8 @@ export default function App() {
           <Route index element={<Busca />} />
           <Route path="revista/:id" element={<Ficha />} />
           <Route path="eventos" element={<Eventos />} />
+          <Route path="programa/:codigo" element={<Programa />} />
+          <Route path="programas" element={<Programas />} />
           <Route path="criterios" element={<Criterios />} />
           <Route path="*" element={<NaoEncontrada />} />
         </Route>

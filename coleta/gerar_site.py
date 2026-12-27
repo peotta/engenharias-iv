@@ -87,10 +87,32 @@ def main():
         c = ajustados[e["Sigla"]]
         eventos.append({"sigla": e["Sigla"], "nome": c["nome"] or e["Evento"], "organizacao": c["organizacao"], "site": c["site"] or None,
                         "tipoLink": c["tipo_link"], "abrangencia": e["Abrangência"], "registros": int(e["Registros"]), "programas": int(e["Programas"])})
+    # Notas oficiais da CAPES (coleta/notas.py), sem nenhuma estimativa do site.
+    programas = [{"codigo": p["Código"], "nome": p["Programa"], "sigla": p["Sigla"], "ies": p["Instituição"], "uf": p["UF"], "nivel": p["Nível"],
+                  "associativo": p["Associativo"] == "sim", "anterior": p["Nota anterior"], "nota": int(p["Nota"])} for p in ler("notas-quadrienal-2025.csv")]
+    detalhar(programas)
     destino = RAIZ / "site" / "src" / "generated" / "dados.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "eventos": eventos}, ensure_ascii=False), encoding="utf-8")
+    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "eventos": eventos, "programas": programas}, ensure_ascii=False), encoding="utf-8")
     print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil")
+
+
+def detalhar(programas):
+    """Junta a cada programa os totais de 2024 (coleta/programas_detalhes.py) e o que foi lido no site dele (programas-sites.csv)."""
+    resumo = {r["Código"]: r for r in ler("programas-resumo-2024.csv")}
+    sites = {r["Código"]: r for r in ler("programas-sites.csv")}
+    cursos, linhas = ler("programas-cursos-2024.csv"), ler("programas-linhas-2024.csv")
+    for p in programas:
+        r, s = resumo[p["codigo"]], sites[p["codigo"]]
+        areas = {}
+        for x in linhas:
+            if x["Código"] == p["codigo"]:
+                areas.setdefault(x["Área de concentração"], []).append(x["Linha de pesquisa"])
+        p.update(cidade=r["Cidade"], rede=r["Rede"], inicio=int(r["Início"]), docentes=int(r["Docentes permanentes"]), produtividade=int(r["Com bolsa de produtividade"]),
+                 cursos=[{"nome": c["Curso"], "inicio": int(c["Início"]), "desativacao": c["Situação"] != "Em funcionamento", "matriculados": int(c["Matriculados"]),
+                          "novos": int(c["Novos"]), "titulados": int(c["Titulados"]), "meses": int(c["Meses até o título"] or 0)} for c in cursos if c["Código"] == p["codigo"]],
+                 areas=[{"nome": a, "linhas": v} for a, v in areas.items()],
+                 site=s["Site"], coordenacao=s["Coordenação"], coordenacaoUrl=s["Página da coordenação"], selecao=s["Seleção"], selecaoUrl=s["Página da seleção"], email=s["E-mail"], aviso=s["Aviso"])
 
 
 def limpar(nome):
