@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
+import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
 import { combina, comPercentis, cortes, DOC_AREA, foraDaLista, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
 
@@ -17,7 +18,7 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   }),
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
-const PAGINA = 50;
+const PAGINA = 20;
 const COLUNAS: { titulo: string; itens: [string, string][]; nota?: string }[] = [
   {
     titulo: 'Colunas com dados das fontes',
@@ -86,7 +87,7 @@ function Colunas({ titulo, itens, nota, siglas = false }: (typeof COLUNAS)[numbe
 
 export function Busca() {
   const [q, setQ] = useSearchParams();
-  const [limite, setLimite] = useState(PAGINA);
+  const tabela = useRef<HTMLDivElement>(null);
   const busca = q.get('q') ?? '';
   const sub = q.get('subarea') ?? '';
   const estratos = (q.get('estrato') ?? '').split(',').filter(Boolean);
@@ -98,12 +99,13 @@ export function Busca() {
   }, []);
 
   function mudar(chave: string, valor: string) {
-    setLimite(PAGINA);
     setQ(
       (ant) => {
         const n = new URLSearchParams(ant);
         if (valor) n.set(chave, valor);
         else n.delete(chave);
+        // Busca, filtro ou ordem nova recomeça da primeira página.
+        if (chave !== 'pagina') n.delete('pagina');
         return n;
       },
       { replace: true },
@@ -112,6 +114,7 @@ export function Busca() {
 
   const passa = (r: Revista) => (!busca.trim() || combina(r, busca.trim())) && (!sub || r.subarea === sub) && (!estratos.length || estratos.includes(r.estratoE ?? '')) && (!soSociedade || Boolean(r.sociedade));
   const lista = (comFora ? [...revistas, ...foraDaLista] : revistas).filter(passa).sort(ordens[ordem][1]);
+  const pagina = Math.min(Math.max(1, Math.trunc(Number(q.get('pagina'))) || 1), Math.max(1, Math.ceil(lista.length / PAGINA)));
   const escondidas = comFora || !busca.trim() ? 0 : foraDaLista.filter(passa).length;
   const baseOrdem = BASES.find(([k]) => k === ordem);
   const filtrado = Boolean(busca || sub || estratos.length || soSociedade || comFora);
@@ -198,7 +201,7 @@ export function Busca() {
           </button>
         )}
         {filtrado && (
-          <button type="button" onClick={() => { setLimite(PAGINA); setQ(ordem === 'uso' ? {} : { ordem }, { replace: true }); }} className="min-h-9 rounded-lg border border-line bg-surface px-3 font-semibold hover:bg-surface2">
+          <button type="button" onClick={() => setQ(ordem === 'uso' ? {} : { ordem }, { replace: true })} className="min-h-9 rounded-lg border border-line bg-surface px-3 font-semibold hover:bg-surface2">
             Limpar filtros
           </button>
         )}
@@ -220,7 +223,7 @@ export function Busca() {
       </section>
 
       {lista.length ? (
-        <div className="overflow-clip rounded-lg border border-line bg-surface">
+        <div ref={tabela} className="overflow-clip rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
             <thead style={{ top: alturas.tabela }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
@@ -235,7 +238,7 @@ export function Busca() {
               </tr>
             </thead>
             <tbody>
-              {lista.slice(0, limite).map((r) => (
+              {lista.slice((pagina - 1) * PAGINA, pagina * PAGINA).map((r) => (
                 <tr key={r.id} className="border-t border-line even:bg-surface2/50 hover:bg-surface2">
                   <th scope="row" className="px-3 py-2.5 font-normal [overflow-wrap:anywhere] sm:px-4">
                     <Link to={`/revista/${r.id}`} className="font-semibold text-accent underline-offset-2 hover:underline">
@@ -266,11 +269,7 @@ export function Busca() {
       ) : (
         <p className="rounded-lg border border-line bg-surface p-6">Nenhuma revista com esses filtros. O site cobre só revistas usadas pela área entre 2021 e 2024.</p>
       )}
-      {lista.length > limite && (
-        <button type="button" onClick={() => setLimite(limite + PAGINA)} className="min-h-11 rounded-lg border border-line bg-surface px-4 font-semibold hover:bg-surface2">
-          Mostrar mais ({lista.length - limite} restantes)
-        </button>
-      )}
+      <Paginas pagina={pagina} total={lista.length} porPagina={PAGINA} mudar={(n) => mudar('pagina', n > 1 ? String(n) : '')} tabela={tabela} fixo={alturas.tabela} />
     </div>
   );
 }

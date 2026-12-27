@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { InformarErro } from '../components/InformarErro';
+import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
 import { DOC_AREA, eventos, semAcento, type Evento } from '../lib/dados';
 import { useAlturaTopo } from '../lib/useAlturaTopo';
@@ -22,18 +23,19 @@ export function LinkEvento({ e }: { e: Evento }) {
   );
 }
 
-const LOTE = 50;
+const LOTE = 20;
 
 export function Eventos() {
   const topo = useAlturaTopo();
   const [busca, setBusca] = useState('');
   const [ordem, setOrdem] = useState('registros');
   const [abrangencia, setAbrangencia] = useState('');
-  const [visiveis, setVisiveis] = useState(LOTE);
+  const [pagina, setPagina] = useState(1);
+  const tabela = useRef<HTMLDivElement>(null);
   useEffect(() => {
     document.title = 'Eventos | Engenharias IV';
   }, []);
-  useEffect(() => setVisiveis(LOTE), [busca, ordem, abrangencia]);
+  useEffect(() => setPagina(1), [busca, ordem, abrangencia]);
   const lista = eventos
     .filter((e) => !abrangencia || e.abrangencia === abrangencia)
     .filter((e) => {
@@ -82,7 +84,7 @@ export function Eventos() {
       <p role="status">{lista.length} {lista.length === 1 ? 'evento' : 'eventos'}</p>
 
       {lista.length ? (
-        <div className="overflow-clip rounded-lg border border-line bg-surface">
+        <div ref={tabela} className="overflow-clip rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
             <thead style={{ top: topo }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
@@ -94,7 +96,7 @@ export function Eventos() {
               </tr>
             </thead>
             <tbody>
-              {lista.slice(0, visiveis).map((e) => (
+              {lista.slice((pagina - 1) * LOTE, pagina * LOTE).map((e) => (
                 <tr key={e.sigla} className="border-t border-line even:bg-surface2/50 hover:bg-surface2">
                   <th scope="row" className="px-3 py-2.5 font-normal sm:px-4">
                     <span className="font-semibold">{e.sigla}</span>
@@ -114,11 +116,7 @@ export function Eventos() {
       ) : (
         <p className="rounded-lg border border-line bg-surface p-6">Nenhum evento com essa busca. A página traz só os eventos usados por 5 ou mais programas.</p>
       )}
-      {lista.length > visiveis && (
-        <button type="button" onClick={() => setVisiveis(visiveis + LOTE)} className="min-h-11 rounded-lg border border-line bg-surface px-4 font-semibold hover:bg-surface2">
-          Mostrar mais ({lista.length - visiveis} restantes)
-        </button>
-      )}
+      <Paginas pagina={pagina} total={lista.length} porPagina={LOTE} mudar={setPagina} tabela={tabela} fixo={topo} />
       <p className="max-w-3xl text-sm text-muted">
         <strong>Programas:</strong> quantos dos 97 programas da área, na base de 2021 a 2024, declararam trabalhos no evento. <strong>Trabalhos:</strong> registros declarados à CAPES; um trabalho com autores de dois programas conta duas vezes. A CAPES não padroniza os nomes dos eventos, então as contagens são aproximadas. Eventos institucionais e de iniciação científica não entram.
       </p>
