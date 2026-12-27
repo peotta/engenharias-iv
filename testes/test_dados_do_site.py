@@ -1,4 +1,5 @@
 import csv
+import re
 import unittest
 from pathlib import Path
 
@@ -56,6 +57,26 @@ class DadosDoSite(unittest.TestCase):
                 self.assertRegex(s[campo], r"^(https?://\S+)?$")
             self.assertRegex(s["E-mail"], r"^(\S+@\S+\.\S+)?$")
             self.assertNotRegex(" ".join(s.values()), "[\u2013\u2014]")
+
+    def test_revistas_por_programa(self):
+        soma = {}
+        for x in ler("programas-revistas.csv"):
+            soma[x["ISSN"]] = soma.get(x["ISSN"], 0) + int(x["Registros"])
+        for r in ler("revistas.csv"):
+            self.assertEqual(sum(soma.get(i, 0) for i in re.findall(r"[0-9]{4}-[0-9]{3}[0-9Xx]", r["ISSN"].upper())), int(r["Registros"]), r["Revista"])
+
+    def test_ciberseguranca(self):
+        itens = ler("ciberseguranca.csv")
+        self.assertEqual(len(itens), len({(i["Tipo"], i["Chave"]) for i in itens}))
+        notas = {n["Código"] for n in ler("notas-quadrienal-2025.csv")}
+        linhas = {(x["Código"], x[c]) for x in ler("programas-linhas-2024.csv") for c in ("Área de concentração", "Linha de pesquisa")}
+        for i in itens:
+            if i["Tipo"].startswith("programa"):
+                self.assertIn(i["Chave"], notas)
+            if i["Tipo"] == "programa com linha":
+                self.assertIn((i["Chave"], i["Texto"]), linhas)
+            if i["Tipo"] == "evento internacional":
+                self.assertRegex(i["Link"], r"^https://")
 
     def test_linha_de_pesquisa(self):
         self.assertEqual(linha("ELETRONICA DE POTENCIA (AF)"), "Eletrônica de potência")

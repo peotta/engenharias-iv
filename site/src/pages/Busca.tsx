@@ -22,7 +22,7 @@ const COLUNAS: { titulo: string; itens: [string, string][]; nota?: string }[] = 
     titulo: 'Dados das fontes',
     itens: [
       ...(comPercentis ? [['Scopus e JCR', 'Percentil em cada base. Vale o maior.'], ['Fator de impacto', 'Valor do JCR, só para consulta. Não entra no cálculo.']] as [string, string][] : []),
-      ['Programas', 'Quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.'],
+      ['Programas', 'Quantos dos 97 programas da área, na base de 2021 a 2024, declararam artigos na revista.'],
       ['Uso pela área', 'Parcela dos registros brasileiros na revista que veio desses programas.'],
     ],
   },

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
 import { mudanca, programas, semAcento, type Programa } from '../lib/dados';
+import { useAlturaTopo } from '../lib/useAlturaTopo';
 
 const RESULTADO = 'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/avaliacao-quadrienal/resultado-da-avaliacao-quadrienal-2021-2024';
 const ESCALA = 'https://www.gov.br/capes/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-pos-graduacao';
@@ -16,6 +18,7 @@ const unicos = (v: string[]) => [...new Set(v)].sort(pt);
 const notas = [7, 6, 5, 4, 3, 2, 1].map((n) => ({ n, total: programas.filter((p) => p.nota === n).length })).filter((x) => x.total);
 
 export function Programas() {
+  const topo = useAlturaTopo();
   const [busca, setBusca] = useState('');
   const [nota, setNota] = useState(0);
   const [uf, setUf] = useState('');
@@ -47,6 +50,21 @@ export function Programas() {
           Notas dos {programas.length} programas de pós-graduação Engenharias IV na Avaliação Quadrienal 2025, que analisou o período de 2021 a 2024. Fonte: <a href={RESULTADO} className="text-accent underline">resultado publicado pela CAPES</a> em maio de 2026, já com os pedidos de reconsideração. Clique no programa para ver linhas de pesquisa, seleção, coordenação e site.
         </p>
       </div>
+
+      <section aria-labelledby="entenda" className="overflow-hidden rounded-lg border border-line bg-surface">
+        <h2 id="entenda" className="bg-brand px-4 py-2.5 font-semibold text-white">Como ler as notas</h2>
+        <div className="grid text-[0.9375rem] md:grid-cols-2">
+          <div className="space-y-2 bg-[color-mix(in_srgb,var(--m1)_6%,transparent)] px-4 py-3">
+            <p><strong>Nota:</strong> vai de 1 a 7. As notas 6 e 7 são dos programas de excelência. Para continuar no sistema, a mínima é 3 no mestrado e 4 no doutorado, segundo as <a href={ESCALA} className="text-accent underline">perguntas frequentes da CAPES</a>.</p>
+            <p><strong>Nota anterior:</strong> a que constava nos dados abertos da CAPES de 2021 a 2024. A letra A indica programa aprovado, ainda sem nota de avaliação.</p>
+            <p>As notas podem mudar por recurso depois da publicação da planilha. Em caso de diferença, vale a consulta à <a href="https://sucupira.capes.gov.br" className="text-accent underline">Plataforma Sucupira</a>.</p>
+          </div>
+          <div className="space-y-2 border-t border-line bg-[color-mix(in_srgb,var(--m2)_7%,transparent)] px-4 py-3 md:border-l md:border-t-0">
+            <p><strong>Por que {programas.length} programas aqui e 97 nas outras páginas?</strong> Revistas e Eventos contam os 97 programas que constavam na área nos dados abertos de 2021 a 2024. Esta página traz só os {programas.length} com nota em Engenharias IV no resultado de 2025. Dos outros nove, a Engenharia Biomédica da UTFPR, profissional, foi avaliada na área Interdisciplinar, e oito não aparecem na planilha, que não informa o motivo.</p>
+            <InformarErro assunto="lista de programas" />
+          </div>
+        </div>
+      </section>
 
       <div role="group" aria-label="Filtrar por nota" className="flex flex-wrap gap-2">
         <button type="button" aria-pressed={!nota} onClick={() => setNota(0)} className={`min-h-11 rounded-lg border bg-surface px-3 text-sm font-semibold hover:bg-surface2 ${nota ? 'border-line' : 'border-accent ring-1 ring-accent'}`}>
@@ -98,9 +116,9 @@ export function Programas() {
       </div>
 
       {lista.length ? (
-        <div className="overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="overflow-clip rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
-            <thead className="bg-surface2 text-sm">
+            <thead style={{ top: topo }} className="sticky z-10 bg-surface2 text-sm shadow-[0_1px_0_var(--line)]">
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Programa</th>
                 <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">UF</th>
@@ -132,12 +150,6 @@ export function Programas() {
       ) : (
         <p className="rounded-lg border border-line bg-surface p-6">Nenhum programa com esses filtros. A página traz só os programas avaliados em Engenharias IV.</p>
       )}
-
-      <div className="max-w-3xl space-y-2 text-sm text-muted">
-        <p><strong>Nota:</strong> vai de 1 a 7. As notas 6 e 7 são dos programas de excelência. Para continuar no sistema, a mínima é 3 no mestrado e 4 no doutorado, segundo as <a href={ESCALA} className="underline">perguntas frequentes da CAPES</a>.</p>
-        <p><strong>Nota anterior:</strong> a que constava nos dados abertos da CAPES de 2021 a 2024. A letra A indica programa aprovado, ainda sem nota de avaliação.</p>
-        <p>As notas podem mudar por recurso depois da publicação da planilha. Em caso de diferença, vale a consulta à <a href="https://sucupira.capes.gov.br" className="underline">Plataforma Sucupira</a>.</p>
-      </div>
     </div>
   );
 }

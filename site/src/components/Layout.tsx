@@ -49,6 +49,9 @@ export function Layout() {
             <NavLink to="/programas" className={aba}>
               Programas
             </NavLink>
+            <NavLink to="/ciberseguranca" className={aba}>
+              Cibersegurança
+            </NavLink>
             <NavLink to="/criterios" className={aba}>
               Critérios
             </NavLink>

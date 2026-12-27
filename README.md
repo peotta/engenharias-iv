@@ -42,7 +42,19 @@ Para publicar, usar `npm run publicar`, que compila em `docs/`.
 - A lista de aderentes se refere a 2021-2024 e não é exaustiva.
 - A página de eventos traz os usados por 5 ou mais programas. Organização e links, em `dados/eventos-curadoria.csv`, aguardam validação.
 - A página de programas reproduz as notas oficiais da Avaliação Quadrienal 2025, da planilha da CAPES de maio de 2026 (`coleta/notas.py`). Recursos podem mudar notas depois dessa data. Linhas de pesquisa, docentes e alunos são totais de 2024 dos dados abertos (`coleta/programas_detalhes.py`). Site, coordenação e seleção foram obtidos em páginas das instituições em 27/12/2026 (`dados/programas-sites.csv`) e envelhecem.
+- Revistas e eventos contam 97 programas, os da base de 2021 a 2024. A página de programas traz os 88 com nota em Engenharias IV no resultado de 2025.
+- A página de cibersegurança é uma seleção do site, em `dados/ciberseguranca.csv`, e não é exaustiva.
 - Eventos não recebem estrato: o Documento de Área não traz regra para isso.
+
+## Correções
+
+Dados errados ou desatualizados podem ser informados em [issues](https://github.com/peotta/engenharias-iv/issues), com a página de origem do valor correto.
+
+## Uso de Inteligência Artificial
+
+Base: Política de Integridade Acadêmica e Uso Responsável da Inteligência Artificial da FT/UnB.
+
+**Declaração docente.** Este projeto é mantido pelo Prof. Dr. Laerte Peotta de Melo, com apoio de IA generativa na programação, na coleta de dados públicos e na redação dos textos, sob sua supervisão, revisão e responsabilidade. As notas dos programas vêm da planilha da CAPES e os estratos são calculados pelas regras em `regras/`, sem IA no cálculo.
 
 ## Crédito
 

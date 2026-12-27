@@ -23,6 +23,8 @@ export type Revista = {
   passos: Passo[];
   alertas: string[];
   foraScopus: { ano: number; motivo: string } | null;
+  /** Até cinco programas, só entre os que têm página no site. */
+  maisPublicam: { codigo: string; registros: number }[];
 };
 
 /** Listas de títulos que o Scopus deixou de cobrir: a oficial, mais recente, e a que ainda informava o motivo. */
@@ -39,11 +41,17 @@ export type Programa = { codigo: string; nome: string; sigla: string; ies: strin
   areas: { nome: string; linhas: string[] }[];
   /** Lidos no site do programa. Vazio quando não foi confirmado. */
   site: string; coordenacao: string; coordenacaoUrl: string; selecao: string; selecaoUrl: string; email: string; aviso: string;
+  /** Artigos de 2021 a 2024. revistas traz as dez mais usadas; id é nulo quando a revista não tem página no site. */
+  artigos: number; totalRevistas: number; revistas: { id: string | null; nome: string; registros: number }[];
 };
 
-const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[]; eventos: Evento[]; programas: Programa[] };
+/** Seleção do tema, em dados/ciberseguranca.csv. linha indica linha de pesquisa; sem ela, houve projeto em 2024. */
+export type Ciber = { revistas: string[]; outras: { issn: string; nome: string; registros: number; programas: number }[]; eventos: string[];
+  internacionais: { sigla: string; nome: string; site: string }[]; programas: { codigo: string; texto: string; linha: boolean }[] };
 
-export const { cortes, comPercentis, revistas, eventos, programas } = dados;
+const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[]; eventos: Evento[]; programas: Programa[]; ciber: Ciber };
+
+export const { cortes, comPercentis, revistas, eventos, programas, ciber } = dados;
 export const subareas = [...new Set(revistas.map((r) => r.subarea).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =

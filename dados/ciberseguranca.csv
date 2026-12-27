@@ -1,0 +1,43 @@
+Tipo,Chave,Texto,Link
+revista,2214-2126,,
+revista,2595-5217,,
+revista,1556-6013,,
+revista,2008-3076,,
+revista,2410-387X,,
+outra revista,0167-4048,,
+outra revista,0933-2790,,
+outra revista,1936-2455,,
+outra revista,1930-1650,,
+evento,SBSeg,,
+evento,ENCOM,,
+evento,LADC,,
+evento internacional,IEEE S&P,IEEE Symposium on Security and Privacy,https://www.ieee-security.org/TC/SP-Index.html
+evento internacional,ACM CCS,ACM Conference on Computer and Communications Security,https://www.sigsac.org/ccs.html
+evento internacional,USENIX Security,USENIX Security Symposium,https://www.usenix.org/conferences/byname/108
+evento internacional,NDSS,Network and Distributed System Security Symposium,https://www.ndss-symposium.org
+evento internacional,ACSAC,Annual Computer Security Applications Conference,https://www.acsac.org
+evento internacional,DSN,IEEE/IFIP International Conference on Dependable Systems and Networks,https://www.dependability.org
+evento internacional,CHES,Conference on Cryptographic Hardware and Embedded Systems,https://ches.iacr.org
+evento internacional,PETS,Privacy Enhancing Technologies Symposium,https://petsymposium.org
+programa com linha,53001010059P8,Segurança cibernética,
+programa com linha,33011010005P0,"Redes, segurança computacional e defesa cibernética",
+programa com linha,33144010004P6,Segurança da informação,
+programa com linha,25001019019P3,Transmissão e segurança da informação,
+programa com linha,33003017021P3,"Teoria da informação, codificação e criptografia",
+programa com projeto,31003010054P7,"Segurança, privacidade e inteligência em redes de nova geração",
+programa com projeto,15001016004P8,Centro de excelência em inteligência artificial para segurança cibernética,
+programa com projeto,31005012011P5,Criptografia quântica via fibras ópticas,
+programa com projeto,33004170002P2,Criptografia espectral de sinais,
+programa com projeto,31004016043P8,Cibersegurança em sistemas distribuídos controlados por redes,
+programa com projeto,12001015021P1,Cibersegurança em sistemas distribuídos controlados por redes,
+programa com projeto,32003013001P0,Cibersegurança e análise de vulnerabilidades em dispositivos IoT,
+programa com projeto,22008012003P6,Criptografia quântica em redes ópticas,
+programa com projeto,24001015062P3,Avaliação de incidentes de segurança em redes 5G,
+programa com projeto,33027013002P8,Segurança cibernética,
+programa com projeto,23001011008P6,Segurança em redes e sistemas de comunicações,
+programa com projeto,32004010020P4,Detecção de intrusão com aprendizado profundo em IoT industrial,
+programa com projeto,41001010065P4,Cibersegurança de sistemas ciberfísicos,
+programa com projeto,25004018018P6,Sistemas de transmissão digital e segurança da informação,
+programa com projeto,31007015004P1,Segurança cibernética de sistemas ciberfísicos,
+programa com projeto,32007019051P2,"Rede, conectividade e cibersegurança",
+programa com projeto,53001010080P7,Pesquisa e desenvolvimento em segurança da informação,

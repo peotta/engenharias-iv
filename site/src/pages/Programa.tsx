@@ -1,7 +1,9 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Estrato } from '../components/Estrato';
+import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
-import { mudanca, programas } from '../lib/dados';
+import { mudanca, programas, revistas } from '../lib/dados';
 import { NaoEncontrada } from './Ficha';
 
 const caixa = 'rounded-lg border border-line bg-surface';
@@ -78,6 +80,38 @@ export function Programa() {
             <p className="mt-2 text-sm text-muted">Linhas com projeto informado à CAPES em 2024, agrupadas por área de concentração. O programa pode ter outras.</p>
           </section>
 
+          {p.revistas.length > 0 && (
+            <section>
+              <h2 className="text-xl font-bold">Onde o programa mais publica</h2>
+              <p className="mb-3 mt-1 text-sm text-muted">
+                {p.totalRevistas > p.revistas.length ? `As ${p.revistas.length} revistas mais usadas, de ${p.totalRevistas.toLocaleString('pt-BR')}` : `As ${p.totalRevistas} revistas usadas`}, entre os {p.artigos.toLocaleString('pt-BR')} registros de artigos de 2021 a 2024.
+              </p>
+              <div className={caixa}>
+                <table className="w-full border-collapse text-left">
+                  <thead className="bg-surface2 text-sm">
+                    <tr>
+                      <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
+                      <th scope="col" className="px-2 py-2 text-center">Registros</th>
+                      <th scope="col" className="px-2 py-2 pr-3 text-center sm:pr-4">E</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.revistas.map((r) => (
+                      <tr key={r.nome} className="border-t border-line">
+                        <th scope="row" className="px-3 py-2 font-normal [overflow-wrap:anywhere] sm:px-4">
+                          {r.id ? <Link to={`/revista/${r.id}`} className="font-semibold text-accent underline-offset-2 hover:underline">{r.nome}</Link> : r.nome}
+                        </th>
+                        <td className="px-2 text-center tabular-nums">{r.registros}</td>
+                        <td className="px-2 pr-3 text-center sm:pr-4"><Estrato valor={revistas.find((x) => x.id === r.id)?.estratoE ?? null} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-sm text-muted">E é o estrato estimado por este site, não oficial. O traço indica revista sem estimativa, em geral fora da lista de aderentes. O uso não mede a qualidade do programa.</p>
+            </section>
+          )}
+
           <section>
             <h2 className="mb-3 text-xl font-bold">Alunos em 2024</h2>
             <div className={`${caixa} overflow-x-auto`}>
@@ -117,6 +151,7 @@ export function Programa() {
           <p className="text-sm text-muted">
             <strong>Fontes:</strong> números de 2024 e linhas de pesquisa dos <a href="https://dadosabertos.capes.gov.br" className="underline">dados abertos da CAPES</a>. Contato e seleção obtidos em páginas da instituição em dezembro de 2026, que podem ter mudado. A situação atual está na <a href="https://sucupira.capes.gov.br/programas" className="underline">Plataforma Sucupira</a>.
           </p>
+          <InformarErro assunto={`${p.sigla}, ${p.nome} (${p.codigo})`} />
         </div>
       </div>
     </article>

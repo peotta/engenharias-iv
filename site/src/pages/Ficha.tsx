@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Simulador } from '../components/Simulador';
 import { Estrato } from '../components/Estrato';
-import { comPercentis, DOC_AREA, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, revistas, textoAderencia } from '../lib/dados';
+import { InformarErro } from '../components/InformarErro';
+import { comPercentis, DOC_AREA, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, programas, revistas, textoAderencia } from '../lib/dados';
 
 export function NaoEncontrada() {
   return (
@@ -32,7 +33,7 @@ export function Ficha() {
   const uso: [string, string][] = [
     ['Registros de artigos', r.registros.toLocaleString('pt-BR')],
     ['Artigos distintos', r.distintos.toLocaleString('pt-BR')],
-    ['Programas que publicaram', `${r.programas} de 97`],
+    ['Programas que publicaram', `${r.programas} de 97, base de 2021 a 2024`],
     ['Uso pela área', `${pct(r)} dos ${r.brasil.toLocaleString('pt-BR')} registros do país`],
   ];
 
@@ -119,6 +120,24 @@ export function Ficha() {
             </table>
             <p className="mt-2 text-sm text-muted">Fonte: dados abertos da CAPES. Um artigo com autores de dois programas gera dois registros.</p>
           </section>
+          {r.maisPublicam.length > 0 && (
+            <section>
+              <h2 className="mb-3 text-xl font-bold">Programas que mais publicam aqui</h2>
+              <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+                {r.maisPublicam.map((x) => {
+                  const p = programas.find((y) => y.codigo === x.codigo)!;
+                  return (
+                    <li key={x.codigo} className="flex justify-between gap-4 px-4 py-2.5">
+                      <Link to={`/programa/${p.codigo}`} className="font-semibold text-accent underline-offset-2 hover:underline">{p.sigla}: {p.nome}</Link>
+                      <span className="tabular-nums">{x.registros}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-2 text-sm text-muted">Registros de 2021 a 2024, até cinco programas entre os 88 com página no site.</p>
+            </section>
+          )}
+          <InformarErro assunto={`${r.nome} (${r.issn[0]})`} />
         </div>
       </div>
     </article>

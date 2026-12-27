@@ -91,10 +91,46 @@ def main():
     programas = [{"codigo": p["Código"], "nome": p["Programa"], "sigla": p["Sigla"], "ies": p["Instituição"], "uf": p["UF"], "nivel": p["Nível"],
                   "associativo": p["Associativo"] == "sim", "anterior": p["Nota anterior"], "nota": int(p["Nota"])} for p in ler("notas-quadrienal-2025.csv")]
     detalhar(programas)
+    ligar_revistas(programas, saida)
     destino = RAIZ / "site" / "src" / "generated" / "dados.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "eventos": eventos, "programas": programas}, ensure_ascii=False), encoding="utf-8")
+    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "eventos": eventos, "programas": programas, "ciber": ciberseguranca(saida, eventos, programas)}, ensure_ascii=False), encoding="utf-8")
     print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil")
+
+
+def ligar_revistas(programas, revistas):
+    """Põe em cada programa as 10 revistas em que mais publicou e, em cada revista, os 5 programas que mais publicaram nela."""
+    ids = {i: r["id"] for r in revistas for i in r["issn"]}
+    nomes = {r["id"]: r["nome"] for r in revistas}
+    por_programa, por_revista = {}, {}
+    for x in ler("programas-revistas.csv"):
+        por_programa.setdefault(x["Código"], []).append((x, int(x["Registros"])))
+    for p in programas:
+        itens = por_programa.get(p["codigo"], [])
+        p["artigos"], p["totalRevistas"] = sum(n for _, n in itens), len(itens)
+        p["revistas"] = [{"id": ids.get(x["ISSN"]), "nome": nomes.get(ids.get(x["ISSN"])) or limpar(x["Revista"]), "registros": n} for x, n in itens[:10]]
+        for x, n in itens:
+            if x["ISSN"] in ids:
+                por_revista.setdefault(ids[x["ISSN"]], []).append({"codigo": p["codigo"], "registros": n})
+    for r in revistas:
+        r["maisPublicam"] = sorted(por_revista.get(r["id"], []), key=lambda x: -x["registros"])[:5]
+
+
+def ciberseguranca(revistas, eventos, programas):
+    """Monta a página do tema a partir da seleção manual em dados/ciberseguranca.csv. Item que não existe mais nos dados interrompe a geração."""
+    itens = ler("ciberseguranca.csv")
+    por = lambda tipo: [i for i in itens if i["Tipo"] == tipo]  # noqa: E731
+    base = {i.strip(): r for r in ler("revistas.csv") for i in r["ISSN"].replace(";", ",").split(",")}
+    ids, siglas, codigos = {r["id"] for r in revistas}, {e["sigla"] for e in eventos}, {p["codigo"] for p in programas}
+    prog = por("programa com linha") + por("programa com projeto")
+    faltam = [i["Chave"] for i in por("revista") if i["Chave"] not in ids] + [i["Chave"] for i in por("evento") if i["Chave"] not in siglas] + [i["Chave"] for i in prog if i["Chave"] not in codigos]
+    if faltam:
+        raise SystemExit(f"Item de ciberseguranca.csv ausente nos dados: {', '.join(faltam)}")
+    return {"revistas": [i["Chave"] for i in por("revista")],
+            "outras": [{"issn": i["Chave"], "nome": base[i["Chave"]]["Revista"], "registros": int(base[i["Chave"]]["Registros"]), "programas": int(base[i["Chave"]]["Programas"])} for i in por("outra revista")],
+            "eventos": [i["Chave"] for i in por("evento")],
+            "internacionais": [{"sigla": i["Chave"], "nome": i["Texto"], "site": i["Link"]} for i in por("evento internacional")],
+            "programas": [{"codigo": i["Chave"], "texto": i["Texto"], "linha": i["Tipo"].endswith("linha")} for i in prog]}
 
 
 def detalhar(programas):

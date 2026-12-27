@@ -9,7 +9,7 @@ const ordens: Record<string, [string, (a: Evento, b: Evento) => number]> = {
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
 
-function LinkEvento({ e }: { e: Evento }) {
+export function LinkEvento({ e }: { e: Evento }) {
   if (!e.site) return <span className="text-muted">Sem link</span>;
   return (
     <a href={e.site} className="font-semibold text-accent underline">
@@ -110,7 +110,7 @@ export function Eventos() {
         </button>
       )}
       <p className="max-w-3xl text-sm text-muted">
-        <strong>Programas:</strong> quantos dos 97 programas da área declararam trabalhos no evento. <strong>Trabalhos:</strong> registros declarados à CAPES; um trabalho com autores de dois programas conta duas vezes. A CAPES não padroniza os nomes dos eventos, então as contagens são aproximadas. Eventos institucionais e de iniciação científica não entram.
+        <strong>Programas:</strong> quantos dos 97 programas da área, na base de 2021 a 2024, declararam trabalhos no evento. <strong>Trabalhos:</strong> registros declarados à CAPES; um trabalho com autores de dois programas conta duas vezes. A CAPES não padroniza os nomes dos eventos, então as contagens são aproximadas. Eventos institucionais e de iniciação científica não entram.
       </p>
     </div>
   );
