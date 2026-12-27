@@ -36,11 +36,11 @@ export function Ficha() {
     ['Aderência (2021-2024)', textoAderencia(r.aderente)],
     ...(fora ? [] : [['Ajuste por sociedade nacional', r.sociedade || 'Não se aplica'] as [string, string]]),
   ];
-  const uso: [string, string][] = [
+  const uso: [string, string, string?][] = [
     ['Registros de artigos', r.registros.toLocaleString('pt-BR')],
     ['Artigos distintos', r.distintos.toLocaleString('pt-BR')],
     ['Programas que publicaram', `${r.programas} de 97, base de 2021 a 2024`],
-    ['Uso pela área', `${pct(r)} dos ${r.brasil.toLocaleString('pt-BR')} registros do país`],
+    ['Uso pela área', pct(r), `${r.registros.toLocaleString('pt-BR')} de ${r.brasil.toLocaleString('pt-BR')} ${r.brasil === 1 ? 'registro' : 'registros'} de programas brasileiros, de todas as áreas`],
   ];
 
   return (
@@ -182,15 +182,16 @@ export function Ficha() {
   );
 }
 
-function Dados({ titulo, linhas }: { titulo: string; linhas: [string, string][] }) {
+function Dados({ titulo, linhas }: { titulo: string; linhas: [string, string, string?][] }) {
   return (
     <section>
       <h2 className="mb-3 text-xl font-bold">{titulo}</h2>
       <dl className="divide-y divide-line rounded-lg border border-line bg-surface">
-        {linhas.map(([t, v]) => (
+        {linhas.map(([t, v, nota]) => (
           <div key={t} className="flex flex-wrap justify-between gap-x-4 px-4 py-2.5">
             <dt className="text-muted">{t}</dt>
             <dd className="font-semibold">{v}</dd>
+            {nota && <dd className="w-full text-sm text-muted">{nota}</dd>}
           </div>
         ))}
       </dl>
