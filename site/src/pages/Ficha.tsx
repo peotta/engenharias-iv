@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Simulador } from '../components/Simulador';
 import { Estrato } from '../components/Estrato';
 import { comPercentis, DOC_AREA, pct, revistas, textoAderencia } from '../lib/dados';
 
@@ -24,8 +25,8 @@ export function Ficha() {
 
   const linhas: [string, string][] = [
     ['ISSN', r.issn.join(', ')],
-    ['Subárea', r.subarea],
-    ['Aderência', textoAderencia(r.aderente)],
+    ['Subárea', r.subarea || 'Não definida'],
+    ['Aderência (2021-2024)', textoAderencia(r.aderente)],
     ['Sociedade da área', r.sociedade || 'Nenhuma identificada'],
   ];
   const uso: [string, string][] = [
@@ -66,11 +67,9 @@ export function Ficha() {
               ))}
             </ol>
           ) : (
-            <p>
-              O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui. Com o percentil em mãos, compare com a{' '}
-              <Link to="/criterios" className="text-accent underline">tabela de faixas</Link>.
-            </p>
+            <p>O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui.</p>
           )}
+          {!r.estratoA && <Simulador key={r.id} piso={r.piso} />}
           {r.alertas.length > 0 && (
             <div className="mt-4 rounded-lg border border-warn bg-surface p-4">
               <h3 className="font-semibold text-warn">Atenção</h3>

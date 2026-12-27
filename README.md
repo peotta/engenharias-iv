@@ -4,7 +4,7 @@ Estimativa **não oficial** do estrato de artigos em periódicos segundo o Docum
 
 **Site:** https://peotta.github.io/engenharias-iv/
 
-**Situação:** Fase 1, protótipo com 33 revistas.
+**Situação:** protótipo com 536 revistas, das quais 535 constam na [lista de periódicos aderentes](https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf) publicada pelo PPEE/UnB.
 
 ## Estrutura
 
@@ -12,7 +12,7 @@ Estimativa **não oficial** do estrato de artigos em periódicos segundo o Docum
 |:--|:--|
 | `regras/` | Regras da Área 14 em Python, sem dependências |
 | `testes/` | Testes das regras |
-| `dados/` | Revistas, eventos e programas de 2021 a 2024, extraídos dos dados abertos da CAPES |
+| `dados/` | Revistas, eventos e programas de 2021 a 2024, extraídos dos dados abertos da CAPES, e lista de aderentes |
 | `coleta/` | Scripts que geraram os dados e o arquivo lido pelo site |
 | `site/` | Código do site em React, Vite e Tailwind |
 | `docs/` | Site compilado, publicado pelo GitHub Pages (não editar à mão) |
@@ -28,14 +28,15 @@ npm run dev
 
 ## Dados que ficam fora do repositório
 
-Os percentis do Scopus e do JCR são licenciados. O gerador lê `dados/privado/percentis.json`, no formato `{"0000-0000": {"scopus": 90.0, "jcr": 80.0}}`. Sem esse arquivo o site funciona, mas mostra só os ajustes da área.
+Os percentis do Scopus e do JCR são licenciados. O gerador lê `dados/privado/percentis.json`, no formato `{"0000-0000": {"scopus": 90.0, "jcr": 80.0}}`. Sem esse arquivo o site funciona, mas mostra só os ajustes da área e um campo para digitar o percentil.
 
 Para publicar, usar sempre `npm run publicar`, que compila em `docs/` sem os percentis. Nunca publicar `site/dist/`, que pode contê-los.
 
 ## Limites
 
 - Os cortes de percentil e parte dos ajustes são interpretação, listada na página Critérios e em `regras/area14.py`.
-- Sociedades, subáreas e aderência em `dados/curadoria-prototipo.csv` aguardam validação por especialista.
+- Sociedades, subáreas e áreas afins em `dados/curadoria-prototipo.csv` cobrem só 33 revistas e aguardam validação por especialista.
+- A lista de aderentes se refere a 2021-2024 e não é exaustiva.
 - Eventos não recebem estrato: o Documento de Área não traz regra para isso.
 
 ## Crédito

@@ -20,11 +20,11 @@ NIVEL_SOCIEDADE = 3  # "terceiro nível a partir do superior"
 NIVEL_BASE_NACIONAL = 4  # "quarto estrato a partir do superior"
 
 INTERPRETACOES = (
-    "Os cortes de 12,5 pontos vêm do Documento de Área da Computação. O da Área 14 remete às faixas da CAPES, sem listar os valores.",
-    "Usamos o maior percentil disponível entre Scopus e JCR. O documento cita os indicadores, mas não diz como combiná-los.",
+    "Os cortes de 12,5 pontos são os do Qualis 2017-2020, descritos em apresentação sobre a Engenharias IV publicada pelo PPEE/UnB (slide 20). O Documento de Área atual remete às faixas da CAPES, sem listar os valores.",
+    "Vale o maior percentil entre Scopus e JCR, como no Qualis 2017-2020 (mesma apresentação, slide 21). O documento atual cita os indicadores, mas não diz como combiná-los.",
     "O 3º e o 4º estratos funcionam como piso: uma revista que já alcança posição melhor pelo percentil não é rebaixada.",
     "Sem nenhum ajuste, o estrato E repete a posição do estrato A (A2 vira E2).",
-    "A falta de aderência gera um alerta e não altera o estrato, porque o documento não informa a consequência.",
+    "A aderência vem da lista de periódicos considerados aderentes na avaliação de 2021-2024, publicada pelo PPEE/UnB. A lista avisa que não é exaustiva. Ficar fora dela gera um alerta e não altera o estrato.",
 )
 
 
@@ -107,5 +107,5 @@ def classificar(
     if aderente is False:
         r.alertas.append("Tema sem aderência identificada a Engenharia Elétrica ou Biomédica.")
     elif aderente is None:
-        r.alertas.append("Aderência à área ainda não avaliada.")
+        r.alertas.append("Não consta na lista de periódicos aderentes de 2021-2024, que não é exaustiva.")
     return r

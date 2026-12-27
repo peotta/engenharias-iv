@@ -1,10 +1,11 @@
-"""Junta dados, curadoria e regras em site/src/generated/dados.json.
+"""Junta revistas aderentes, curadoria e regras em site/src/generated/dados.json.
 
 Os percentis são opcionais e lidos de dados/privado/percentis.json (fora do repositório):
 {"issn": {"scopus": 90.0, "jcr": 80.0}, ...}. Sem o arquivo, ou com a opção --publico, o site sai sem percentis.
 """
 import csv
 import json
+import re
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -22,20 +23,35 @@ def ler(nome):
 def main():
     arq = RAIZ / "dados" / "privado" / "percentis.json"
     percentis = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() and "--publico" not in sys.argv else {}
+    scopus = arq.with_name("percentis-scopus.json")
+    if scopus.exists() and "--publico" not in sys.argv:
+        for i, p in json.loads(scopus.read_text(encoding="utf-8")).items():
+            if p["scopus"] is not None:
+                percentis[i] = {**percentis.get(i, {}), "scopus": p["scopus"]}
     por_issn = {i: r for r in ler("revistas.csv") for i in r["ISSN"].split(", ")}
     saida, faltam = [], []
+    aderentes = {a["ISSN"] for a in ler("aderentes.csv")}
+    curadoria = {}
     for c in ler("curadoria-prototipo.csv"):
-        r = por_issn.get(c["issn"])
-        if not r:
+        if c["issn"] in por_issn:
+            curadoria[por_issn[c["issn"]]["ISSN"]] = c
+        else:
             faltam.append(c["issn"])
+    vazia = {"subarea": "", "sociedade": "", "base_nacional": "", "area_afim": ""}
+    for r in ler("revistas.csv"):
+        if r["ISSN"] not in aderentes and r["ISSN"] not in curadoria:
             continue
+        c = curadoria.get(r["ISSN"], vazia)
+        ident = c.get("issn") or r["ISSN"].split(", ")[0]
         p = next((percentis[i] for i in r["ISSN"].split(", ") if i in percentis), {})
-        aderente = {"sim": True, "nao": False}.get(c["aderente"])
-        res = classificar(scopus=p.get("scopus"), jcr=p.get("jcr"), sociedade=c["sociedade"] or None,
-                          base_nacional=c["base_nacional"] or None, area_afim=c["area_afim"] == "sim", aderente=aderente)
+        ajustes = {"sociedade": c["sociedade"] or None, "base_nacional": c["base_nacional"] or None,
+                   "area_afim": c["area_afim"] == "sim", "aderente": True if r["ISSN"] in aderentes else None}
+        res = classificar(scopus=p.get("scopus"), jcr=p.get("jcr"), **ajustes)
+        # Estrato garantido pelos ajustes, usado pelo site quando o visitante digita o percentil.
+        piso = classificar(**ajustes).estrato_e
         saida.append({
-            "id": c["issn"], "nome": NOMES.get(c["issn"], r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"],
-            "sociedade": c["sociedade"], "aderente": aderente,
+            "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"],
+            "sociedade": c["sociedade"], "aderente": ajustes["aderente"], "piso": int(piso[1]) if piso else None,
             "registros": int(r["Registros"]), "distintos": int(r["Artigos distintos"]), "programas": int(r["Programas"]),
             "brasil": int(r["Registros no Brasil (todas as áreas)"]), "anos": {a: int(r[a]) for a in ("2021", "2022", "2023", "2024")},
             "estratoA": res.estrato_a, "estratoE": res.estrato_e, "passos": [asdict(x) for x in res.passos], "alertas": res.alertas,
@@ -46,6 +62,13 @@ def main():
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps({"cortes": CORTES, "interpretacoes": INTERPRETACOES, "comPercentis": bool(percentis), "revistas": saida}, ensure_ascii=False), encoding="utf-8")
     print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil")
+
+
+def limpar(nome):
+    """Tira o sufixo de suporte e corrige siglas e conectivos dos nomes em caixa de título."""
+    nome = re.sub(r"\s*\((print|online|impresso)\)$", "", nome, flags=re.I)
+    nome = re.sub(r"\b(Ieee|Iet)\b", lambda m: m[0].upper(), nome)
+    return re.sub(r"(?<=[^:.] )(And|Of|In|On|For|The|De|Do|Da|E|Em)(?= )", lambda m: m[0].lower(), nome)
 
 
 # Grafia corrigida de nomes que vêm em maiúsculas da base da CAPES.

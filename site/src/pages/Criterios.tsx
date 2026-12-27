@@ -66,7 +66,17 @@ export function Criterios() {
         <ul className="mt-2 list-disc space-y-2 pl-5">
           {interpretacoes.map((t) => <li key={t}>{t}</li>)}
           <li>A equivalência entre quartis e estratos decorre dos cortes de 12,5 pontos e não consta no Documento de Área.</li>
-          <li>As listas de sociedades e de revistas aderentes são uma proposta inicial, ainda sem validação por especialista da área.</li>
+          <li>As sociedades, subáreas e áreas afins são uma proposta inicial, ainda sem validação por especialista. Só uma pequena parte das revistas foi analisada, então pode haver ajuste não identificado.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-bold">Fontes</h2>
+        <ul className="mt-2 list-disc space-y-2 pl-5">
+          <li><a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV, 2025-2028</a></li>
+          <li><a href="https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf" className="text-accent underline">Lista de periódicos aderentes, 2021-2024</a>, publicada pelo PPEE/UnB</li>
+          <li><a href="https://ppee.unb.br/wp-content/uploads/2025/02/Informacoes-sobre-o-Qualis.pdf" className="text-accent underline">Apresentação sobre o Qualis Engenharias IV, 2017-2020</a>, publicada pelo PPEE/UnB</li>
+          <li>Dados abertos da CAPES sobre a produção dos programas, 2021 a 2024</li>
         </ul>
       </section>
 

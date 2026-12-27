@@ -5,3 +5,7 @@ Scripts usados em 27/12/2026 com os dados abertos da CAPES (Produção Intelectu
 Ordem: `filtrar.py`, `revistas.py`, `eventos.py`, `planilha.py saida.xlsx`, `exportar_csv.py saida.xlsx`, `gerar_site.py`.
 
 Os quatro primeiros rodam na pasta dos arquivos baixados (`art1.csv`, `art2.csv`, `anais.csv`, `prog2021.csv` a `prog2024.csv`). `revistas.py` também lê o índice público do QualisComp em `../qualiscomp`, usado para unir ISSN impresso e eletrônico. A Fase 2 deve reuni-los em um comando único e trocar essa dependência por fonte própria.
+
+`aderentes.py` cruza a lista de periódicos aderentes do PPEE/UnB com `dados/revistas.csv` e grava `dados/aderentes.csv`.
+
+`testar_chave.py` confere o acesso à API do Scopus e `percentis_scopus.py` coleta os percentis. Os dois leem a chave de `dados/privado/elsevier.txt`, fora do repositório.

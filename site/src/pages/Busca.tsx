@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { combina, comPercentis, niveis, pct, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
@@ -8,10 +8,12 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   estrato: ['Melhor estrato E', (a, b) => (a.estratoE ?? 'E9').localeCompare(b.estratoE ?? 'E9') || b.registros - a.registros],
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
+const PAGINA = 50;
 const campo = 'min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base';
 
 export function Busca() {
   const [q, setQ] = useSearchParams();
+  const [limite, setLimite] = useState(PAGINA);
   const busca = q.get('q') ?? '';
   const sub = q.get('subarea') ?? '';
   const estratos = (q.get('estrato') ?? '').split(',').filter(Boolean);
@@ -22,6 +24,7 @@ export function Busca() {
   }, []);
 
   function mudar(chave: string, valor: string) {
+    setLimite(PAGINA);
     setQ(
       (ant) => {
         const n = new URLSearchParams(ant);
@@ -43,11 +46,11 @@ export function Busca() {
       <div>
         <h1 className="text-2xl font-bold">Revistas</h1>
         <p className="mt-1 max-w-3xl">
-          Que estrato um artigo tende a receber na área de Engenharias IV. Abra uma revista para ver a conta. Esta versão traz {revistas.length} revistas de teste.
+          Que estrato um artigo tende a receber na área de Engenharias IV. Abra uma revista para ver a conta. São {revistas.length} revistas em que os programas da área publicaram entre 2021 e 2024, quase todas da lista de periódicos aderentes.
         </p>
         {!comPercentis && (
           <p className="mt-2 max-w-3xl">
-            Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Por isso só há estimativa para revistas de sociedades científicas da área, que têm ajuste próprio.
+            Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Abra a revista e digite o percentil para ver o estrato. As de sociedades científicas da área já mostram estimativa, porque têm ajuste próprio.
           </p>
         )}
       </div>
@@ -70,7 +73,7 @@ export function Busca() {
           <label className="block font-semibold">
             Ordenar por
             <select value={ordem} onChange={(e) => mudar('ordem', e.target.value === 'uso' ? '' : e.target.value)} className={`${campo} mt-1 font-normal`}>
-              {Object.entries(ordens).map(([k, [t]]) => (
+              {Object.entries(ordens).filter(([k]) => comPercentis || k !== 'estrato').map(([k, [t]]) => (
                 <option key={k} value={k}>
                   {t}
                 </option>
@@ -79,7 +82,7 @@ export function Busca() {
           </label>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <fieldset className="flex flex-wrap items-center gap-2">
+          {comPercentis && <fieldset className="flex flex-wrap items-center gap-2">
             <legend className="float-left mr-2 font-semibold">Estrato E</legend>
             {niveis.map((n) => {
               const e = `E${n}`;
@@ -91,7 +94,7 @@ export function Busca() {
                 </label>
               );
             })}
-          </fieldset>
+          </fieldset>}
           <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
             <input type="checkbox" className="accent-accent" checked={soSociedade} onChange={() => mudar('sociedade', soSociedade ? '' : '1')} />
             Só de sociedades da área
@@ -104,7 +107,7 @@ export function Busca() {
           {lista.length} {lista.length === 1 ? 'revista' : 'revistas'}
         </p>
         {filtrado && (
-          <button type="button" onClick={() => setQ(ordem === 'uso' ? {} : { ordem }, { replace: true })} className="min-h-9 rounded-lg border border-line bg-surface px-3 font-semibold hover:bg-surface2">
+          <button type="button" onClick={() => { setLimite(PAGINA); setQ(ordem === 'uso' ? {} : { ordem }, { replace: true }); }} className="min-h-9 rounded-lg border border-line bg-surface px-3 font-semibold hover:bg-surface2">
             Limpar filtros
           </button>
         )}
@@ -124,15 +127,14 @@ export function Busca() {
               </tr>
             </thead>
             <tbody>
-              {lista.map((r) => (
+              {lista.slice(0, limite).map((r) => (
                 <tr key={r.id} className="border-t border-line hover:bg-surface2">
                   <th scope="row" className="px-3 py-2.5 font-normal sm:px-4">
                     <Link to={`/revista/${r.id}`} className="font-semibold text-accent underline-offset-2 hover:underline">
                       {r.nome}
                     </Link>
                     <span className="block text-sm text-muted">
-                      {r.subarea}
-                      {r.sociedade && ` · ${r.sociedade}`}
+                      {[r.subarea, r.sociedade].filter(Boolean).join(' · ')}
                     </span>
                   </th>
                   <td className="hidden px-3 lg:table-cell">{textoAderencia(r.aderente)}</td>
@@ -146,7 +148,12 @@ export function Busca() {
           </table>
         </div>
       ) : (
-        <p className="rounded-lg border border-line bg-surface p-6">Nenhuma revista com esses filtros. Esta versão de teste tem só {revistas.length} revistas.</p>
+        <p className="rounded-lg border border-line bg-surface p-6">Nenhuma revista com esses filtros. O site cobre só revistas usadas pela área entre 2021 e 2024.</p>
+      )}
+      {lista.length > limite && (
+        <button type="button" onClick={() => setLimite(limite + PAGINA)} className="min-h-11 rounded-lg border border-line bg-surface px-4 font-semibold hover:bg-surface2">
+          Mostrar mais ({lista.length - limite} restantes)
+        </button>
       )}
       <p className="max-w-3xl text-sm text-muted">
         {comPercentis && <><strong>A:</strong> posição pelo percentil. </>}<strong>E:</strong> estimativa depois dos ajustes da área. <strong>Programas:</strong> quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.{' '}
