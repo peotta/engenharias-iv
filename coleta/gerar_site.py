@@ -28,6 +28,10 @@ def main():
         for i, p in json.loads(scopus.read_text(encoding="utf-8")).items():
             if p["scopus"] is not None:
                 percentis[i] = {**percentis.get(i, {}), "scopus": p["scopus"]}
+    jcr = arq.with_name("percentis-jcr.json")
+    if jcr.exists() and "--publico" not in sys.argv:
+        for i, p in json.loads(jcr.read_text(encoding="utf-8")).items():
+            percentis[i] = {**percentis.get(i, {}), **{c: p[c] for c in ("jcr", "fator") if p[c] is not None}}
     por_issn = {i: r for r in ler("revistas.csv") for i in r["ISSN"].split(", ")}
     saida, faltam = [], []
     aderentes = {a["ISSN"] for a in ler("aderentes.csv")}
@@ -44,14 +48,17 @@ def main():
             continue
         c = curadoria.get(r["ISSN"], vazia)
         ident = c.get("issn") or r["ISSN"].split(", ")[0]
-        p = next((percentis[i] for i in r["ISSN"].split(", ") if i in percentis), {})
+        # Scopus e JCR podem estar sob ISSN diferentes (impresso e eletrônico) da mesma revista.
+        p = {}
+        for i in r["ISSN"].split(", "):
+            p = {**percentis.get(i, {}), **p}
         ajustes = {"sociedade": c["sociedade"] or None, "base_nacional": c["base_nacional"] or None,
                    "area_afim": c["area_afim"] == "sim", "aderente": True if r["ISSN"] in aderentes else None}
         res = classificar(scopus=p.get("scopus"), jcr=p.get("jcr"), **ajustes)
         # Estrato garantido pelos ajustes, usado pelo site quando o visitante digita o percentil.
         piso = classificar(**ajustes).estrato_e
         # Só existe na versão local: percentis são licenciados.
-        licenciados = {"percentis": {"scopus": p.get("scopus"), "jcr": p.get("jcr")}} if p else {}
+        licenciados = {"percentis": {"scopus": p.get("scopus"), "jcr": p.get("jcr"), "fator": p.get("fator")}} if p else {}
         saida.append({
             **licenciados,
             "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"],
@@ -63,10 +70,10 @@ def main():
         })
     if faltam:
         raise SystemExit(f"ISSN da curadoria ausente em revistas.csv: {', '.join(faltam)}")
-    # Eventos científicos mais usados. Sem estrato: o Documento de Área não traz regra para eles.
+    # Eventos científicos usados por 5 ou mais programas. Sem estrato: o Documento de Área não traz regra para eles.
     ajustados = {e["sigla"]: e for e in ler("eventos-curadoria.csv")}
     eventos = []
-    for e in [e for e in ler("eventos.csv") if e["Tipo"] == "Científico" and int(e["Programas"]) >= 3][:len(ajustados)]:
+    for e in [e for e in ler("eventos.csv") if e["Tipo"] == "Científico" and int(e["Programas"]) >= 5]:
         c = ajustados[e["Sigla"]]
         eventos.append({"sigla": e["Sigla"], "nome": c["nome"] or e["Evento"], "organizacao": c["organizacao"], "site": c["site"] or None,
                         "tipoLink": c["tipo_link"], "abrangencia": e["Abrangência"], "registros": int(e["Registros"]), "programas": int(e["Programas"])})

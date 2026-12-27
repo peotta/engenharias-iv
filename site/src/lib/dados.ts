@@ -17,7 +17,7 @@ export type Revista = {
   brasil: number;
   anos: Record<string, number>;
   /** Só na versão local: os percentis são licenciados. */
-  percentis?: { scopus: number | null; jcr: number | null };
+  percentis?: { scopus: number | null; jcr: number | null; fator: number | null };
   estratoA: string | null;
   estratoE: string | null;
   passos: Passo[];

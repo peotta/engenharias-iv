@@ -32,8 +32,10 @@ class SitePublico(unittest.TestCase):
 
     def test_eventos_sem_estrato(self):
         eventos = self.dados["eventos"]
-        self.assertEqual(len(eventos), 50)
-        self.assertEqual(len({e["sigla"] for e in eventos}), 50)
+        self.assertGreater(len(eventos), 150)
+        self.assertFalse([e["sigla"] for e in eventos if e["programas"] < 5 or not e["organizacao"]])
+        self.assertFalse([e["sigla"] for e in eventos if e["site"] and not e["site"].startswith(("https://", "http://"))])
+        self.assertEqual(len({e["sigla"] for e in eventos}), len(eventos))
         self.assertFalse([e for e in eventos if any("estrato" in k for k in e)])
 
     def test_ids_unicos(self):

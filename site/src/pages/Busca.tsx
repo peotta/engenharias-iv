@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
-import { combina, comPercentis, cortes, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
+import { combina, comPercentis, cortes, DOC_AREA, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
 
 const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   uso: ['Mais usadas na área', (a, b) => b.registros - a.registros],
@@ -9,7 +9,7 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
 const PAGINA = 50;
-const BASES = [['scopus', 'Scopus'], ['jcr', 'JCR']] as const;
+const BASES = [['scopus', 'Scopus'], ['jcr', 'JCR'], ['fator', 'Fator de impacto']] as const;
 const num = (v?: number | null) => v?.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 const campo = 'min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base';
 
@@ -48,7 +48,10 @@ export function Busca() {
       <div>
         <h1 className="text-2xl font-bold">Revistas</h1>
         <p className="mt-1 max-w-3xl">
-          Que estrato um artigo tende a receber na área de Engenharias IV. Abra uma revista para ver a conta. São {revistas.length} revistas em que os programas da área publicaram entre 2021 e 2024, quase todas da lista de periódicos aderentes.
+          Consulte o estrato estimado de {revistas.length} revistas em que os programas de Engenharias IV publicaram entre 2021 e 2024. Abra uma revista para ver como a estimativa foi calculada.
+        </p>
+        <p className="mt-2 max-w-3xl">
+          <strong>Fontes:</strong> <a href="https://dadosabertos.capes.gov.br" className="text-accent underline">dados abertos da CAPES</a> (produção de 2021 a 2024) e <a href={DOC_AREA} className="text-accent underline">Documento de Área das Engenharias IV</a> (ciclo 2025-2028).{comPercentis && ' O fator de impacto e o percentil JCR vêm do Journal Citation Reports; o percentil Scopus, do CiteScore.'} O cálculo e a origem de cada número estão em <Link to="/criterios" className="text-accent underline">Critérios</Link>.
         </p>
         {!comPercentis && (
           <p className="mt-2 max-w-3xl">
@@ -135,9 +138,9 @@ export function Busca() {
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
                 <th scope="col" className="hidden px-3 py-2 lg:table-cell">Aderência</th>
-                <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">Programas</th>
-                <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">Uso pela área</th>
-                {comPercentis && BASES.map(([k, t]) => <th key={k} scope="col" className="hidden px-3 py-2 text-right md:table-cell">{t}</th>)}
+                <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Programas</th>
+                <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Uso pela área</th>
+                {comPercentis && BASES.map(([k, t]) => <th key={k} scope="col" className="hidden px-3 py-2 text-center md:table-cell">{t}</th>)}
                 {comPercentis && <th scope="col" className="px-2 py-2 text-center">Q</th>}
                 {comPercentis && <th scope="col" className="px-2 py-2 text-center">A</th>}
                 <th scope="col" className="px-2 py-2 pr-3 text-center sm:pr-4">E</th>
@@ -145,7 +148,7 @@ export function Busca() {
             </thead>
             <tbody>
               {lista.slice(0, limite).map((r) => (
-                <tr key={r.id} className="border-t border-line hover:bg-surface2">
+                <tr key={r.id} className="border-t border-line even:bg-surface2/50 hover:bg-surface2">
                   <th scope="row" className="px-3 py-2.5 font-normal sm:px-4">
                     <Link to={`/revista/${r.id}`} className="font-semibold text-accent underline-offset-2 hover:underline">
                       {r.nome}
@@ -155,10 +158,10 @@ export function Busca() {
                     </span>
                   </th>
                   <td className="hidden px-3 lg:table-cell">{textoAderencia(r.aderente)}</td>
-                  <td className="hidden px-3 text-right tabular-nums md:table-cell">{r.programas}</td>
-                  <td className="hidden px-3 text-right tabular-nums md:table-cell">{pct(r)}</td>
+                  <td className="hidden px-3 text-center tabular-nums md:table-cell">{r.programas}</td>
+                  <td className="hidden px-3 text-center tabular-nums md:table-cell">{pct(r)}</td>
                   {comPercentis && BASES.map(([k]) => (
-                    <td key={k} className="hidden px-3 text-right tabular-nums md:table-cell">
+                    <td key={k} className="hidden px-3 text-center tabular-nums md:table-cell">
                       {num(r.percentis?.[k]) ?? <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">sem dado</span></>}
                     </td>
                   ))}

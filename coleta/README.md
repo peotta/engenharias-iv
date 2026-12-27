@@ -10,4 +10,6 @@ Os quatro primeiros rodam na pasta dos arquivos baixados (`art1.csv`, `art2.csv`
 
 `links.py` busca no OpenAlex o site das revistas, testa os endereços e grava `dados/links.csv`. Correções à mão ficam em `dados/links-manuais.csv`.
 
+`importar_jcr.py` lê os CSV exportados à mão do Journal Citation Reports em `dados/privado/jcr/` e grava percentil, quartil e fator de impacto em `dados/privado/`, fora do repositório.
+
 `testar_chave.py` confere o acesso à API do Scopus e `percentis_scopus.py` coleta os percentis. Os dois leem a chave de `dados/privado/elsevier.txt`, fora do repositório.

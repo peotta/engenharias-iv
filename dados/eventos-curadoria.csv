@@ -6,8 +6,8 @@ SBAI,,SBA,https://www.sba.org.br,sociedade
 INDUSCON,,IEEE IAS,https://induscon.org,evento
 SBSE,,SBA,https://www.sba.org.br,sociedade
 SEPOC,,UFSM,https://sepoc.com.br,evento
-COBEP,Congresso Brasileiro de Eletrônica de Potência,SOBRAEP,https://www.sobraep.org.br,sociedade
 SBMO / MOMAG,,SBMO,https://www.sbmo.org.br,sociedade
+COBEP,Congresso Brasileiro de Eletrônica de Potência,SOBRAEP,https://www.sobraep.org.br,sociedade
 SEB,,UFU,https://zenodo.org/communities/seb2025/about,anais
 IMOC,,SBMO e IEEE MTT-S,https://www.sbmo.org.br,sociedade
 CBIC,,SBIC (atual SBIA),https://sbia.org.br/,sociedade
@@ -22,30 +22,192 @@ CLAGTEE,,"UNESP, PUCV e outras universidades",https://clagtee.fi.mdp.edu.ar,edi�
 INSCIT,,SBMicro e IEEE IMS,https://sbmicro.org.br,sociedade
 COBEM,,ABCM,https://abcm.org.br,sociedade
 SBFoton IOPC,,SBFoton,https://www.sbfoton.org.br,sociedade
+PESGM,,IEEE PES,https://pes-gm.org,evento
 COBENGE,,ABENGE,https://www.abenge.org.br,sociedade
 SBRC,Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos,SBC e LARC,https://sbrc.sbc.org.br,evento
 CBMag,,SBMag,,
-PESGM,,IEEE PES,https://pes-gm.org,evento
-CBENS,,ABENS,https://www.abens.org.br,sociedade
 ENCOM,,Iecom,,
+CBENS,,ABENS,https://www.abens.org.br,sociedade
 LA-CCI,,IEEE CIS,https://lacci2025.org,edição de 2025
 LASCAS,,IEEE CASS,https://ieee-lascas.org,evento
 ECCE,,IEEE,https://www.ieee-ecce.org,evento
 SBCAS,,SBC,https://sol.sbc.org.br/index.php/sbcas,anais
+SBPMat,,SBPMat,https://www.sbpmat.org.br/pt/,sociedade
+CILAMCE,,ABMEC,https://abmec.org.br,sociedade
+CNMAC,,SBMAC,https://www.cnmac.org.br,evento
+COBICET,,A confirmar,https://www.even3.com.br/e/cobicet2025,edição de 2025
 ERIAC,,CIGRE,https://www.cigre.org,sociedade
-SBSeg,Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais,SBC,https://sol.sbc.org.br/index.php/sbseg,anais
+ICEIS,,INSTICC,https://www.insticc.org,sociedade
+SBSeg,"Simpósio Brasileiro de Cibersegurança (antes, Segurança da Informação e de Sistemas Computacionais)",SBC,https://sol.sbc.org.br/index.php/sbseg,anais
 CBPE,,SBPE,https://sbpe.org.br,sociedade
-CBICET,Congresso Brasileiro Interdisciplinar em Ciência e Tecnologia,A confirmar,,
 SBCCI,,SBMicro e SBC,https://sbmicro.org.br,sociedade
 ICLP / SIPDA,International Conference on Lightning Protection e International Symposium on Lightning Protection,A confirmar,https://www.iclp-centre.org,evento
-ISWCS,International Symposium on Wireless Communication Systems,A confirmar,https://iswcs.org,evento
-CILAMCE,Ibero-Latin American Congress on Computational Methods in Engineering,ABMEC,https://abmec.org.br,sociedade
-CNMAC,Congresso Nacional de Matemática Aplicada e Computacional,SBMAC,https://www.cnmac.org.br,evento
-ICEIS,International Conference on Enterprise Information Systems,A confirmar,,
+ISWCS,,A confirmar,https://iswcs.org,evento
+SIoT,,"Fórum Brasileiro de IoT, com SBMicro",https://iotbrasil.org.br,sociedade
 ISGT LA,,IEEE PES,https://ieee-isgt-latam.org,evento
 BRACIS,,SBC,https://bracis.sbc.org.br,evento
-SIOT,Symposium on Internet of Things,"Fórum Brasileiro de IoT, com SBMicro",https://iotbrasil.org.br,sociedade
-SEMICRO-PR,Seminários de Microeletrônica do Paraná,UFPR,https://jpm.ufpr.br,evento
+SIM,,SBC e SBMicro,https://sbmicro.org.br,sociedade
 GROUND / LPE,,A confirmar,https://ground-conferences.vercel.app,edição de 2026
 URUCON,,IEEE Uruguai,https://urucon.uy,evento
+LAUS,,IEEE UFFC-S,https://ieee-uffc.org,sociedade
 CONEM,,ABCM,https://abcm.org.br,sociedade
+ICUAS,,A confirmar,,
+ENIAC,,SBC,https://sol.sbc.org.br/index.php/eniac,anais
+SIPAIM,,SIPAIM,https://sipaim.org,evento
+IJCNN,,IEEE CIS e INNS,https://cis.ieee.org,sociedade
+SBESC,,SBC,https://sol.sbc.org.br/index.php/sbesc_estendido,anais
+STPC,,CIGRE-Brasil,https://cigre.org.br/,sociedade
+SEPOPE,,CIGRE-Brasil,https://cigre.org.br/,sociedade
+CISTI,,AISTI,https://cisti.eu,evento
+ENCIT,,ABCM,https://abcm.org.br,sociedade
+IECON,,IEEE IES,https://www.ieee-ies.org,sociedade
+CDC,,IEEE CSS,https://www.ieeecss.org,sociedade
+SForum,,SBMicro e SBC,https://sbmicro.org.br,sociedade
+VTC,,IEEE VTS,https://vtsociety.org,sociedade
+SIGE,,ITA,https://www.sige.ita.br,evento
+CIRED,,CIRED,https://www.cired.net,sociedade
+LATINCOM,,IEEE ComSoc,https://www.comsoc.org,sociedade
+I2MTC,,IEEE IMS,https://ieee-ims.org,sociedade
+SVR,,SBC,https://sol.sbc.org.br/index.php/svr,anais
+SysCon,,IEEE Systems Council,https://ieeesystemscouncil.org,sociedade
+LAOP,,Optica,https://www.optica.org,sociedade
+EEEIC,,IEEE,https://www.eeeic.net,evento
+Computer on the Beach,,UNIVALI,https://computeronthebeach.com.br,evento
+ECSA,,MDPI,,
+EMBC,,IEEE EMBS,https://www.embs.org,sociedade
+SBGames,,SBC,https://sol.sbc.org.br/index.php/sbgames,anais
+ICC,,IEEE ComSoc,https://www.comsoc.org,sociedade
+CBIS,,SBIS,https://sbis.org.br,sociedade
+GLOBECOM,,IEEE ComSoc,https://www.comsoc.org,sociedade
+LAEDC,,IEEE EDS,https://eds.ieee.org,sociedade
+CBRED,,A confirmar,,
+BTSym,,A confirmar,,
+SSP,,IEEE SPS,https://signalprocessingsociety.org,sociedade
+IPST,,IPST,https://www.ipstconf.org,evento
+AP-S/URSI,,IEEE AP-S e USNC-URSI,https://ieeeaps.org,sociedade
+IAS,,IEEE IAS,https://ias.ieee.org,sociedade
+SIBGRAPI,,SBC,https://sol.sbc.org.br/index.php/sibgrapi_estendido,anais
+SBSI,,SBC,https://sol.sbc.org.br/index.php/sbsi,anais
+CinC,,Computing in Cardiology,,
+EuCAP,,EurAAP,,
+SBIE,,SBC,https://sol.sbc.org.br/index.php/sbie,anais
+CBFM,,ABFM,https://abfm.org.br/,sociedade
+PowerTech,,IEEE PES,https://ieee-pes.org,sociedade
+SBCUP,,SBC,https://sol.sbc.org.br/index.php/sbcup,anais
+CBMS,,IEEE,,
+EUSIPCO,,EURASIP,https://eurasip.org,sociedade
+ICASSP,,IEEE SPS,https://signalprocessingsociety.org,sociedade
+CLAIB,,CORAL,,
+WCAMA,,SBC,https://sol.sbc.org.br/index.php/wcama,anais
+ISCAS,,IEEE CASS,https://ieee-cas.org,sociedade
+IGARSS,,IEEE GRSS,https://www.grss-ieee.org,sociedade
+CEEL,,UFU,https://ufu.br/,sociedade
+PSCC,,PSCC,https://pscc-central.epfl.ch,evento
+IFAC WC,,IFAC,https://ifac-control.org,sociedade
+CoUrb,,SBC,https://sol.sbc.org.br/index.php/courb,anais
+PMAPS,,PMAPS,https://www.pmaps.org,evento
+CBGD,,A confirmar,,
+ICTON,,A confirmar,,
+ENEBI,,ABCM,https://abcm.org.br,sociedade
+ECC,,EUCA,https://euca-ecc.org,sociedade
+IBERDISCAP,,AITADIS,,
+ACC,,AACC,https://a2c2.org,sociedade
+SoftCOM,,A confirmar,,
+LAWOFS,,A confirmar,,
+CLEO,,"Optica, IEEE Photonics Society e APS",https://cleoconference.org/,evento
+ICHQP,,IEEE PES,https://ieee-pes.org,sociedade
+ICA-ACCA,,IEEE e ACCA,,
+CBECiMat,,A confirmar,https://www.cbecimat.com.br,evento
+ICECS,,IEEE CASS,https://ieee-cas.org,sociedade
+EOSBF,,SBF,https://www.sbfisica.org.br,sociedade
+IHC,,SBC,https://sol.sbc.org.br/index.php/ihc,anais
+WebMedia,,SBC,https://sol.sbc.org.br/index.php/webmedia,anais
+AOP,,SPOF,,
+ROG.e,,IBP,https://www.ibp.org.br,sociedade
+LACAP,,IEEE AP-S,https://ieeeaps.org,sociedade
+SEMISH,,SBC,https://sol.sbc.org.br/index.php/semish,anais
+ISCC,,IEEE,,
+ETCM,,IEEE,,
+INTERMAG,,IEEE Magnetics Society,https://ieeemagnetics.org,sociedade
+FUZZ-IEEE,,IEEE CIS,https://cis.ieee.org,sociedade
+SIMEA,,AEA,https://www.aea.org.br/home/,sociedade
+FIE,,IEEE e ASEE,https://fie-conference.org/,evento
+PCIC Brasil,,IEEE IAS,https://ias.ieee.org,sociedade
+WGRS,,SBC,https://sol.sbc.org.br/index.php/wgrs,anais
+FiO,,Optica,https://www.optica.org,sociedade
+SAC,,ACM SIGAPP,https://www.sigapp.org,sociedade
+IWSSIP,,A confirmar,https://iwssip.org,evento
+ENEGEP,,ABEPRO,https://portal.abepro.org.br,sociedade
+INTERCON,,IEEE Peru,https://ieee.org.pe/,sociedade
+LATS,,IEEE,,
+WSCAD,,SBC,https://sol.sbc.org.br/index.php/sscad,anais
+MELECON,,IEEE Região 8,https://ieeer8.org/,sociedade
+GECCO,,ACM SIGEVO,https://sigevo.org,sociedade
+WER,,A confirmar,,
+IREP,,IREP,,
+IAA-LACW,,IAA,https://iaaspace.org,sociedade
+WODES,,IFAC,https://ifac-control.org,sociedade
+CoDIT,,A confirmar,,
+UPEC,,A confirmar,,
+APEC,,IEEE PELS e IAS,https://www.ieee-pels.org,sociedade
+VISAPP,,INSTICC,https://www.insticc.org,sociedade
+ISGT Europe,,IEEE PES,https://ieee-pes.org,sociedade
+IWCMC,,A confirmar,,
+EPE,,EPE Association,,
+NEWCAS,,IEEE CASS,https://ieee-cas.org,sociedade
+SMC,,IEEE SMC,https://www.ieeesmc.org,sociedade
+NFV-SDN,,IEEE ComSoc,https://www.comsoc.org,sociedade
+IBERCHIP,,A confirmar,,
+WPerformance,,SBC,https://sol.sbc.org.br/index.php/wperformance,anais
+CASE,,IEEE RAS,https://www.ieee-ras.org,sociedade
+CloudNet,,IEEE ComSoc,https://www.comsoc.org,sociedade
+ICECCME,,A confirmar,,
+ISIE,,IEEE IES,https://www.ieee-ies.org,sociedade
+IUS,,IEEE UFFC-S,https://ieee-uffc.org,sociedade
+ICREPQ,,A confirmar,https://www.icrepq.com,evento
+SBSR,,INPE,https://www.gov.br/inpe/pt-br,sociedade
+PEDG,,IEEE PELS,https://www.ieee-pels.org,sociedade
+CHILECON,,IEEE Chile,https://ieeechile.cl/,sociedade
+WVC,,A confirmar,https://sol.sbc.org.br/index.php/wvc,anais
+WCGE,,SBC,https://sol.sbc.org.br/index.php/wcge,anais
+IEEE SENSORS,,IEEE Sensors Council,https://ieee-sensors.org/,sociedade
+CIGRE Session,,CIGRE,https://www.cigre.org,sociedade
+ICECET,,A confirmar,https://www.icecet.com,evento
+STIL,,SBC,https://sol.sbc.org.br/index.php/stil,anais
+ICAART,,INSTICC,https://www.insticc.org,sociedade
+SEST,,A confirmar,,
+CEC,,IEEE CIS,https://cis.ieee.org,sociedade
+ANDESCON,,IEEE,,
+EIC,,IEEE DEIS,https://ieeedeis.org,sociedade
+LADC,,SBC,https://ladc.sbc.org.br,evento
+T&D LA,,IEEE PES,https://ieee-pes.org,sociedade
+WF-IoT,,IEEE,,
+IROS,,IEEE RAS e RSJ,https://www.ieee-ras.org,sociedade
+ICINCO,,INSTICC,https://www.insticc.org,sociedade
+CBC,,ABCERAM,https://abceram.org.br/,sociedade
+CCNC,,IEEE ComSoc,https://www.comsoc.org,sociedade
+ICAR,,A confirmar,,
+WCAS,,SBMicro e SBC,https://sbmicro.org.br,sociedade
+NER,,IEEE EMBS,https://www.embs.org,sociedade
+SBBD,,SBC,https://sol.sbc.org.br/index.php/sbbd,anais
+Seven Health,,A confirmar,,
+DPSP,,IET,https://www.theiet.org,sociedade
+EAIS,,IEEE SMC,https://www.ieeesmc.org,sociedade
+ITSC,,IEEE ITSS,https://ieee-itss.org,sociedade
+SSCI,,IEEE CIS,https://cis.ieee.org,sociedade
+ICIP,,IEEE SPS,https://signalprocessingsociety.org,sociedade
+IPC,,IEEE Photonics Society,https://ieeephotonics.org,sociedade
+AINA,,A confirmar,,
+NOMS,,IEEE ComSoc e IFIP,https://www.comsoc.org,sociedade
+MED,,MCA,,
+WCNC,,IEEE ComSoc,https://www.comsoc.org,sociedade
+PROPOR,,A confirmar,,
+ICMLA,,A confirmar,https://www.icmla-conference.org,evento
+ONDM,,IFIP,https://www.ifip.org,sociedade
+CBSF,,A confirmar,,
+CIbSE,,A confirmar,,
+GreenTech,,IEEE,,
+CCTA,,IEEE CSS,https://www.ieeecss.org,sociedade
+DINAME,,ABCM,https://abcm.org.br,sociedade
+ICARSC,,IEEE RAS,https://www.ieee-ras.org,sociedade
+ICCAD,,A confirmar,,

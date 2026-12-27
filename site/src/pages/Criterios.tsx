@@ -1,7 +1,16 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
-import { cortes, DOC_AREA, niveis, quartil } from '../lib/dados';
+import { comPercentis, cortes, DOC_AREA, niveis, quartil } from '../lib/dados';
+
+const ORIGEM = [
+  ['Fator de impacto', 'Journal Citation Reports (JCR), da Clarivate, edição com dados de 2025.', 'O JCR divide as citações recebidas em 2025 pelos artigos que a revista publicou em 2023 e 2024 pelo número desses artigos. Serve de consulta e não entra na conta do estrato, porque varia muito entre áreas.'],
+  ['JCR', 'Percentil do fator de impacto, no mesmo JCR.', 'Mostra a posição da revista dentro da categoria. Se ela está em mais de uma, vale o maior percentil.'],
+  ['Scopus', 'Percentil do CiteScore, da Elsevier.', 'Mesma ideia do JCR, com a base Scopus. Também vale o maior percentil entre as categorias.'],
+  ['Q', 'Calculado neste site.', 'Usa o maior percentil entre Scopus e JCR: Q1 a partir de 75, Q2 a partir de 50, Q3 a partir de 25 e Q4 abaixo disso. Pode diferir do quartil publicado pelo JCR ou pelo Scopus.'],
+  ['A', 'Calculado neste site.', 'Usa o mesmo percentil, dividido em oito faixas (item 1).'],
+  ['E', 'Calculado neste site.', 'Parte do estrato A e aplica os ajustes da área (item 2).'],
+];
 
 export function Criterios() {
   useEffect(() => {
@@ -15,6 +24,25 @@ export function Criterios() {
         <p className="mt-2">
           A CAPES deixou de publicar uma lista de estratos por revista. No ciclo 2025-2028, quem recebe estrato é o artigo, e cada área define os próprios ajustes. Esta página resume o que diz o{' '}
           <a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV</a> e mostra como a estimativa é calculada. Vale para qualquer programa da área.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-bold">De onde vem cada número</h2>
+        <dl className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
+          {ORIGEM.map(([nome, fonte, conta]) => (
+            <div key={nome} className="px-4 py-2.5 sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
+              <dt className="font-semibold">{nome}</dt>
+              <dd><span className="block">{fonte}</span><span className="block text-sm text-muted">{conta}</span></dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3"><strong>Exemplo:</strong> uma revista com percentil 55 no Scopus e 40 no JCR usa o 55. Fica em Q2 e A4. Sem ajuste, a estimativa é E4. Se for editada por sociedade científica da área, sobe para E3.</p>
+        <p className="mt-2">
+          {comPercentis
+            ? 'O fator de impacto e os percentis são dados licenciados e aparecem só nesta versão local.'
+            : 'O fator de impacto e os percentis são dados licenciados e não são publicados aqui. Por isso a tabela de revistas mostra só o estrato E das que têm ajuste próprio. Para as demais, consulte o percentil e digite-o na página da revista.'}{' '}
+          O JCR pode ser consultado pelo <a href="https://www.periodicos.capes.gov.br" className="text-accent underline">Portal de Periódicos da CAPES</a>, com acesso institucional, e o percentil do CiteScore na <a href="https://www.scopus.com/sources" className="text-accent underline">página de fontes do Scopus</a>.
         </p>
       </section>
 
@@ -71,12 +99,14 @@ export function Criterios() {
           <li><a href="https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf" className="text-accent underline">Lista de periódicos aderentes, 2021-2024</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://ppee.unb.br/wp-content/uploads/2025/02/Informacoes-sobre-o-Qualis.pdf" className="text-accent underline">Apresentação sobre o Qualis Engenharias IV, 2017-2020</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://openalex.org" className="text-accent underline">OpenAlex</a>, para o endereço dos sites das revistas</li>
+          <li>Journal Citation Reports, da Clarivate, para o fator de impacto e o percentil do JCR</li>
+          <li>Scopus, da Elsevier, para o percentil do CiteScore</li>
           <li>Dados abertos da CAPES sobre a produção dos programas, 2021 a 2024</li>
         </ul>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold">E os eventos?</h2>
+        <h2 className="text-xl font-bold">Eventos e Congressos</h2>
         <p className="mt-2">O Documento de Área valoriza eventos organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de estrato para eles. Por isso este site não atribui estrato a eventos. Veja os <Link to="/eventos" className="text-accent underline">eventos mais usados pela área</Link>.</p>
       </section>
     </div>

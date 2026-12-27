@@ -19,13 +19,19 @@ function LinkEvento({ e }: { e: Evento }) {
   );
 }
 
+const LOTE = 50;
+
 export function Eventos() {
   const [busca, setBusca] = useState('');
   const [ordem, setOrdem] = useState('registros');
+  const [abrangencia, setAbrangencia] = useState('');
+  const [visiveis, setVisiveis] = useState(LOTE);
   useEffect(() => {
     document.title = 'Eventos | Engenharias IV';
   }, []);
+  useEffect(() => setVisiveis(LOTE), [busca, ordem, abrangencia]);
   const lista = eventos
+    .filter((e) => !abrangencia || e.abrangencia === abrangencia)
     .filter((e) => {
       const alvo = semAcento(`${e.sigla} ${e.nome} ${e.organizacao}`);
       return semAcento(busca.trim()).split(/\s+/).every((p) => alvo.includes(p));
@@ -36,16 +42,24 @@ export function Eventos() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">Eventos</h1>
-        <p className="mt-1 max-w-3xl">Os {eventos.length} eventos científicos com mais trabalhos dos programas de Engenharias IV entre 2021 e 2024.</p>
+        <p className="mt-1 max-w-3xl">{eventos.length} eventos científicos em que 5 ou mais programas de Engenharias IV publicaram entre 2021 e 2024.</p>
         <p className="mt-2 max-w-3xl">
           <strong>Eventos não têm estrato na área.</strong> O <a href={DOC_AREA} className="text-accent underline">Documento de Área</a> valoriza os organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de classificação.
         </p>
       </div>
 
-      <form role="search" onSubmit={(e) => e.preventDefault()} className="grid gap-4 rounded-lg border border-line bg-surface p-4 md:grid-cols-[2fr_1fr]">
+      <form role="search" onSubmit={(e) => e.preventDefault()} className="grid gap-4 rounded-lg border border-line bg-surface p-4 md:grid-cols-[2fr_1fr_1fr]">
         <label className="block font-semibold">
           Buscar evento
           <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nome, sigla ou organização" className={`${campo} placeholder:text-muted`} />
+        </label>
+        <label className="block font-semibold">
+          Abrangência
+          <select value={abrangencia} onChange={(e) => setAbrangencia(e.target.value)} className={campo}>
+            <option value="">Todas</option>
+            <option>Nacional</option>
+            <option>Internacional</option>
+          </select>
         </label>
         <label className="block font-semibold">
           Ordenar por
@@ -64,14 +78,14 @@ export function Eventos() {
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Evento</th>
                 <th scope="col" className="hidden px-3 py-2 lg:table-cell">Abrangência</th>
-                <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">Programas</th>
-                <th scope="col" className="px-3 py-2 text-right">Trabalhos</th>
+                <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Programas</th>
+                <th scope="col" className="px-3 py-2 text-center">Trabalhos</th>
                 <th scope="col" className="hidden px-3 py-2 md:table-cell sm:pr-4">Link</th>
               </tr>
             </thead>
             <tbody>
-              {lista.map((e) => (
-                <tr key={e.sigla} className="border-t border-line hover:bg-surface2">
+              {lista.slice(0, visiveis).map((e) => (
+                <tr key={e.sigla} className="border-t border-line even:bg-surface2/50 hover:bg-surface2">
                   <th scope="row" className="px-3 py-2.5 font-normal sm:px-4">
                     <span className="font-semibold">{e.sigla}</span>
                     <span className="block">{e.nome}</span>
@@ -79,8 +93,8 @@ export function Eventos() {
                     <span className="mt-1 block md:hidden"><LinkEvento e={e} /></span>
                   </th>
                   <td className="hidden px-3 lg:table-cell">{e.abrangencia}</td>
-                  <td className="hidden px-3 text-right tabular-nums md:table-cell">{e.programas}</td>
-                  <td className="px-3 text-right tabular-nums">{e.registros.toLocaleString('pt-BR')}</td>
+                  <td className="hidden px-3 text-center tabular-nums md:table-cell">{e.programas}</td>
+                  <td className="px-3 text-center tabular-nums">{e.registros.toLocaleString('pt-BR')}</td>
                   <td className="hidden px-3 md:table-cell sm:pr-4"><LinkEvento e={e} /></td>
                 </tr>
               ))}
@@ -88,7 +102,12 @@ export function Eventos() {
           </table>
         </div>
       ) : (
-        <p className="rounded-lg border border-line bg-surface p-6">Nenhum evento com essa busca. A página traz só os {eventos.length} mais usados.</p>
+        <p className="rounded-lg border border-line bg-surface p-6">Nenhum evento com essa busca. A página traz só os eventos usados por 5 ou mais programas.</p>
+      )}
+      {lista.length > visiveis && (
+        <button type="button" onClick={() => setVisiveis(visiveis + LOTE)} className="min-h-11 rounded-lg border border-line bg-surface px-4 font-semibold hover:bg-surface2">
+          Mostrar mais ({lista.length - visiveis} restantes)
+        </button>
       )}
       <p className="max-w-3xl text-sm text-muted">
         <strong>Programas:</strong> quantos dos 97 programas da área declararam trabalhos no evento. <strong>Trabalhos:</strong> registros declarados à CAPES; um trabalho com autores de dois programas conta duas vezes. A CAPES não padroniza os nomes dos eventos, então as contagens são aproximadas. Eventos institucionais e de iniciação científica não entram.
