@@ -5,6 +5,7 @@ import { InformarErro } from '../components/InformarErro';
 import { Quadro } from '../components/Quadro';
 import { comPercentis, cortes, DOC_AREA, LISTA_ADERENTES, LISTA_SCOPUS, niveis, quartil } from '../lib/dados';
 
+const RELATORIO = 'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/engenharias/EngenhariasIV.pdf/@@display-file/file';
 const ORIGEM = [
   ['Fator de impacto', 'Journal Citation Reports (JCR), da Clarivate, edição com dados de 2025.', 'O JCR divide as citações recebidas em 2025 pelos artigos que a revista publicou em 2023 e 2024 pelo número desses artigos. Serve de consulta e não entra na conta do estrato, porque varia muito entre áreas.'],
   ['JCR', 'Percentil do fator de impacto, no mesmo JCR.', 'Mostra a posição da revista dentro da categoria. Se ela está em mais de uma, vale o maior percentil.'],
@@ -90,7 +91,7 @@ export function Criterios() {
           <li><strong>Outros fatores:</strong> número de autores, citações e outros indicadores podem mudar a posição. Não entram nesta estimativa.</li>
         </ul>
         <p className="mt-2">Na estimativa, esses ajustes não rebaixam uma revista que já alcança posição melhor pelo percentil. Sem ajuste, o estrato E repete a posição do A. Nem todas as revistas tiveram os ajustes verificados.</p>
-        <p className="mt-2"><strong>Quais sociedades entram na estimativa:</strong> só as nacionais, como SOBRAEP, SBA e SBrT. O Documento de Área fala em sociedades científicas da área, sem citar quais (seção 7.1, pág. 31). O site segue o Qualis 2017-2020 da área, que aplicou o ajuste aos periódicos nacionais (apresentação listada nas Fontes, págs. 27 e 32). As práticas editoriais de cada revista não foram avaliadas pelo site.</p>
+        <p className="mt-2"><strong>Quais sociedades entram na estimativa:</strong> só as nacionais, como SOBRAEP, SBA e SBrT. O Documento de Área fala em sociedades científicas da área, sem citar quais (seção 7.1, pág. 31). O site segue o Qualis 2017-2020 da área, que aplicou o ajuste aos periódicos nacionais (apresentação listada nas Fontes, págs. 27 e 32), e o <a href={RELATORIO} className="text-accent underline">Relatório da Avaliação Quadrienal 2025</a>, que pede tratamento especial para periódicos de sociedades científicas nacionais, porque muitos não aparecem nos indexadores internacionais (pág. 7). Sociedades internacionais, como a IEEE, também são científicas, mas as revistas delas ficam só com a posição do percentil. As práticas editoriais de cada revista não foram avaliadas pelo site.</p>
         <p className="mt-2">Publicações com más práticas editoriais são retiradas da avaliação, seja qual for o estrato (seção 7.2, pág. 49).</p>
         <p className="mt-2"><strong>Revistas fora do Scopus:</strong> o site avisa quando a revista consta na <a href={LISTA_SCOPUS} className="text-accent underline">lista da Elsevier</a> de títulos que o Scopus deixou de indexar (consulta de dezembro de 2026) e o motivo informado foi um alerta editorial. O aviso não muda o estrato estimado nem afirma que a revista tem más práticas: essa análise cabe à área.</p>
       </section>
@@ -111,6 +112,7 @@ export function Criterios() {
         <h2 className="text-xl font-bold">Fontes</h2>
         <ul className="mt-2 list-disc space-y-2 pl-5">
           <li><a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV, 2025-2028</a></li>
+          <li><a href={RELATORIO} className="text-accent underline">Relatório de Avaliação de Engenharias IV, Quadrienal 2025</a>, da CAPES</li>
           <li><a href={LISTA_ADERENTES} className="text-accent underline">Lista de periódicos aderentes, 2021-2024</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://ppee.unb.br/wp-content/uploads/2025/02/Informacoes-sobre-o-Qualis.pdf" className="text-accent underline">Apresentação sobre o Qualis Engenharias IV, 2017-2020</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://openalex.org" className="text-accent underline">OpenAlex</a>, para o endereço dos sites das revistas</li>

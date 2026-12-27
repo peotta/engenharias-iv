@@ -10,7 +10,7 @@ export function Simulador({ piso }: { piso: number | null }) {
   const valido = valor >= 0 && valor <= 100;
   const res = valido ? simular(valor, piso) : null;
   return (
-    <div className="mt-4 rounded-lg border border-line bg-surface p-4">
+    <div className="rounded-lg border border-line bg-surface p-4">
       <label className="block font-semibold" htmlFor="percentil">Percentil da revista</label>
       <input
         id="percentil"

@@ -179,7 +179,7 @@ export function Busca() {
           </fieldset>}
           <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
             <input type="checkbox" className="accent-accent" checked={soSociedade} onChange={() => mudar('sociedade', soSociedade ? '' : '1')} />
-            Só de sociedades da área
+            Só de sociedades nacionais da área
           </label>
           <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
             <input type="checkbox" className="accent-accent" checked={comFora} onChange={() => mudar('fora', comFora ? '' : '1')} />
