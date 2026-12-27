@@ -2,7 +2,9 @@
 
 Estimativa **não oficial** do estrato de artigos em periódicos segundo o Documento de Área de Engenharias IV (Área 14) da CAPES, com a conta explicada passo a passo. A decisão final é da comissão da área.
 
-**Situação:** Fase 1, protótipo local com 33 revistas.
+**Site:** https://peotta.github.io/engenharias-iv/
+
+**Situação:** Fase 1, protótipo com 33 revistas.
 
 ## Estrutura
 
@@ -12,7 +14,8 @@ Estimativa **não oficial** do estrato de artigos em periódicos segundo o Docum
 | `testes/` | Testes das regras |
 | `dados/` | Revistas, eventos e programas de 2021 a 2024, extraídos dos dados abertos da CAPES |
 | `coleta/` | Scripts que geraram os dados e o arquivo lido pelo site |
-| `site/` | Site em React, Vite e Tailwind |
+| `site/` | Código do site em React, Vite e Tailwind |
+| `docs/` | Site compilado, publicado pelo GitHub Pages (não editar à mão) |
 
 ## Como rodar
 
@@ -25,7 +28,9 @@ npm run dev
 
 ## Dados que ficam fora do repositório
 
-Os percentis do Scopus e do JCR são licenciados. O gerador lê `dados/privado/percentis.json`, no formato `{"0000-0000": {"scopus": 61.0, "jcr": 24.4}}`. Sem esse arquivo o site funciona, mas mostra só os ajustes da área.
+Os percentis do Scopus e do JCR são licenciados. O gerador lê `dados/privado/percentis.json`, no formato `{"0000-0000": {"scopus": 90.0, "jcr": 80.0}}`. Sem esse arquivo o site funciona, mas mostra só os ajustes da área.
+
+Para publicar, usar sempre `npm run publicar`, que compila em `docs/` sem os percentis. Nunca publicar `site/dist/`, que pode contê-los.
 
 ## Limites
 

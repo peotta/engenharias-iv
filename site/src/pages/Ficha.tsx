@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
-import { DOC_AREA, pct, revistas, textoAderencia } from '../lib/dados';
+import { comPercentis, DOC_AREA, pct, revistas, textoAderencia } from '../lib/dados';
 
 export function NaoEncontrada() {
   return (
@@ -43,7 +43,7 @@ export function Ficha() {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <h1 className="max-w-3xl text-2xl font-bold">{r.nome}</h1>
         <dl className="flex gap-5">
-          {([['Percentil', r.estratoA], ['Estimativa', r.estratoE]] as const).map(([t, v]) => (
+          {([['Percentil', r.estratoA], ['Estimativa', r.estratoE]] as const).slice(comPercentis ? 0 : 1).map(([t, v]) => (
             <div key={t}>
               <dt className="mb-1 text-sm text-muted">{t}</dt>
               <dd><Estrato valor={v} grande /></dd>
@@ -66,7 +66,10 @@ export function Ficha() {
               ))}
             </ol>
           ) : (
-            <p>Faltam dados para estimar o estrato desta revista.</p>
+            <p>
+              O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui. Com o percentil em mãos, compare com a{' '}
+              <Link to="/criterios" className="text-accent underline">tabela de faixas</Link>.
+            </p>
           )}
           {r.alertas.length > 0 && (
             <div className="mt-4 rounded-lg border border-warn bg-surface p-4">

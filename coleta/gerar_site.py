@@ -1,7 +1,7 @@
 """Junta dados, curadoria e regras em site/src/generated/dados.json.
 
 Os percentis são opcionais e lidos de dados/privado/percentis.json (fora do repositório):
-{"issn": {"scopus": 61.0, "jcr": 24.4}, ...}. Sem o arquivo, o site mostra "sem percentil".
+{"issn": {"scopus": 90.0, "jcr": 80.0}, ...}. Sem o arquivo, ou com a opção --publico, o site sai sem percentis.
 """
 import csv
 import json
@@ -21,7 +21,7 @@ def ler(nome):
 
 def main():
     arq = RAIZ / "dados" / "privado" / "percentis.json"
-    percentis = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    percentis = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() and "--publico" not in sys.argv else {}
     por_issn = {i: r for r in ler("revistas.csv") for i in r["ISSN"].split(", ")}
     saida, faltam = [], []
     for c in ler("curadoria-prototipo.csv"):

@@ -45,7 +45,11 @@ export function Busca() {
         <p className="mt-1 max-w-3xl">
           Que estrato um artigo tende a receber na área de Engenharias IV. Abra uma revista para ver a conta. Esta versão traz {revistas.length} revistas de teste.
         </p>
-        {!comPercentis && <p className="mt-2 font-semibold text-warn">Percentis não carregados: só aparecem os ajustes da área.</p>}
+        {!comPercentis && (
+          <p className="mt-2 max-w-3xl">
+            Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Por isso só há estimativa para revistas de sociedades científicas da área, que têm ajuste próprio.
+          </p>
+        )}
       </div>
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="space-y-4 rounded-lg border border-line bg-surface p-4">
@@ -115,7 +119,7 @@ export function Busca() {
                 <th scope="col" className="hidden px-3 py-2 lg:table-cell">Aderência</th>
                 <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">Programas</th>
                 <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">Uso pela área</th>
-                <th scope="col" className="px-2 py-2 text-center">A</th>
+                {comPercentis && <th scope="col" className="px-2 py-2 text-center">A</th>}
                 <th scope="col" className="px-2 py-2 pr-3 text-center sm:pr-4">E</th>
               </tr>
             </thead>
@@ -134,7 +138,7 @@ export function Busca() {
                   <td className="hidden px-3 lg:table-cell">{textoAderencia(r.aderente)}</td>
                   <td className="hidden px-3 text-right tabular-nums md:table-cell">{r.programas}</td>
                   <td className="hidden px-3 text-right tabular-nums md:table-cell">{pct(r)}</td>
-                  <td className="px-2 text-center"><Estrato valor={r.estratoA} /></td>
+                  {comPercentis && <td className="px-2 text-center"><Estrato valor={r.estratoA} /></td>}
                   <td className="px-2 pr-3 text-center sm:pr-4"><Estrato valor={r.estratoE} /></td>
                 </tr>
               ))}
@@ -145,7 +149,7 @@ export function Busca() {
         <p className="rounded-lg border border-line bg-surface p-6">Nenhuma revista com esses filtros. Esta versão de teste tem só {revistas.length} revistas.</p>
       )}
       <p className="max-w-3xl text-sm text-muted">
-        <strong>A:</strong> posição pelo percentil. <strong>E:</strong> estimativa depois dos ajustes da área. <strong>Programas:</strong> quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.{' '}
+        {comPercentis && <><strong>A:</strong> posição pelo percentil. </>}<strong>E:</strong> estimativa depois dos ajustes da área. <strong>Programas:</strong> quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.{' '}
         <strong>Uso pela área:</strong> parcela dos registros brasileiros na revista que veio desses programas.
       </p>
     </div>
