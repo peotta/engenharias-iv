@@ -97,12 +97,12 @@ def classificar(
             atual = piso
             r.passos.append(Passo(f"{motivo}: E{piso}", f"Inserção no {piso}º estrato a partir do superior.", "Documento de Área, seção 7.1, pág. 31 (procedimento 2)"))
         else:
-            r.passos.append(Passo(f"{motivo}: sem mudança", f"O percentil já garante posição igual ou melhor que E{piso}.", "Interpretação: o ajuste funciona como piso"))
+            r.passos.append(Passo(f"{motivo}: sem mudança", f"O percentil já garante posição igual ou melhor que E{piso}.", "Método da estimativa: o ajuste não rebaixa"))
 
     if atual is not None:
         r.estrato_e = f"E{atual}"
         if not pisos:
-            r.passos.append(Passo(f"Nenhum ajuste da área identificado: {r.estrato_e}", "O estrato E repete a posição do estrato A.", "Interpretação: o documento não descreve este caso"))
+            r.passos.append(Passo(f"Nenhum ajuste da área identificado: {r.estrato_e}", "O estrato E repete a posição do estrato A.", "Método da estimativa: caso não descrito no Documento de Área"))
 
     if aderente is False:
         r.alertas.append("Tema sem aderência identificada a Engenharia Elétrica ou Biomédica.")

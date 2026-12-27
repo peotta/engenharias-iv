@@ -79,7 +79,7 @@ export function Ficha() {
             </div>
           )}
           <p className="mt-4 text-sm">
-            Veja os <Link to="/criterios" className="text-accent underline">critérios e interpretações</Link> ou o{' '}
+            Veja os <Link to="/criterios" className="text-accent underline">critérios</Link> ou o{' '}
             <a href={DOC_AREA} className="text-accent underline">Documento de Área</a>.
           </p>
         </section>

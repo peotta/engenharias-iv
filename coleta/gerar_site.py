@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
-from regras.area14 import CORTES, INTERPRETACOES, classificar  # noqa: E402
+from regras.area14 import CORTES, classificar  # noqa: E402
 
 
 def ler(nome):
@@ -60,7 +60,7 @@ def main():
         raise SystemExit(f"ISSN da curadoria ausente em revistas.csv: {', '.join(faltam)}")
     destino = RAIZ / "site" / "src" / "generated" / "dados.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps({"cortes": CORTES, "interpretacoes": INTERPRETACOES, "comPercentis": bool(percentis), "revistas": saida}, ensure_ascii=False), encoding="utf-8")
+    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida}, ensure_ascii=False), encoding="utf-8")
     print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil")
 
 

@@ -34,7 +34,7 @@ Para publicar, usar sempre `npm run publicar`, que compila em `docs/` sem os per
 
 ## Limites
 
-- Os cortes de percentil e parte dos ajustes são interpretação, listada na página Critérios e em `regras/area14.py`.
+- Os cortes de percentil e parte dos ajustes não constam no Documento de Área. As escolhas estão em `regras/area14.py`.
 - Sociedades, subáreas e áreas afins em `dados/curadoria-prototipo.csv` cobrem só 33 revistas e aguardam validação por especialista.
 - A lista de aderentes se refere a 2021-2024 e não é exaustiva.
 - Eventos não recebem estrato: o Documento de Área não traz regra para isso.

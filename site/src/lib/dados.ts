@@ -21,9 +21,9 @@ export type Revista = {
   alertas: string[];
 };
 
-const dados = bruto as unknown as { cortes: number[]; interpretacoes: string[]; comPercentis: boolean; revistas: Revista[] };
+const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[] };
 
-export const { cortes, interpretacoes, comPercentis, revistas } = dados;
+export const { cortes, comPercentis, revistas } = dados;
 export const subareas = [...new Set(revistas.map((r) => r.subarea).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Estrato } from '../components/Estrato';
-import { cortes, DOC_AREA, interpretacoes, niveis } from '../lib/dados';
+import { cortes, DOC_AREA, niveis } from '../lib/dados';
 
 export function Criterios() {
   useEffect(() => {
@@ -13,13 +13,14 @@ export function Criterios() {
         <h1 className="text-2xl font-bold">Critérios</h1>
         <p className="mt-2">
           A CAPES deixou de publicar uma lista de estratos por revista. No ciclo 2025-2028, quem recebe estrato é o artigo, e cada área define os próprios ajustes. Esta página resume o que diz o{' '}
-          <a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV</a> e separa o que é interpretação nossa.
+          <a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV</a> e mostra como a estimativa é calculada. Vale para qualquer programa da área.
         </p>
       </section>
 
       <section>
         <h2 className="text-xl font-bold">1. Percentil: estratos A1 a A8</h2>
         <p className="mt-2">Indicadores internacionais, como JCR e CiteScore, posicionam o artigo em oito estratos (seção 7.1, pág. 31). A coluna do quartil mostra a posição equivalente no Scopus e no JCR.</p>
+        <p className="mt-2">O Documento de Área não lista os cortes. A estimativa usa os do Qualis 2017-2020 e o maior percentil entre Scopus e JCR, como naquele ciclo.</p>
         <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
             <thead className="bg-surface2 text-sm">
@@ -46,6 +47,7 @@ export function Criterios() {
           <li><strong>Aderência:</strong> a área verifica se o tema da revista é de Engenharia Elétrica ou Biomédica.</li>
           <li><strong>Outros fatores:</strong> número de autores, citações e outros indicadores podem mudar a posição. Não entram nesta estimativa.</li>
         </ul>
+        <p className="mt-2">Na estimativa, esses ajustes não rebaixam uma revista que já alcança posição melhor pelo percentil. Sem ajuste, o estrato E repete a posição do A. Nem todas as revistas tiveram os ajustes verificados.</p>
         <p className="mt-2">Publicações com más práticas editoriais são retiradas da avaliação, seja qual for o estrato (seção 7.2, pág. 49).</p>
       </section>
 
@@ -59,15 +61,6 @@ export function Criterios() {
         </ul>
         <p className="mt-2">Sem ajuste, uma revista Q1 tende a ficar em E1 ou E2. Já uma revista Q3 pode chegar a E3 se for editada por sociedade científica da área.</p>
         <p className="mt-2">O Documento de Área não explica o significado da letra E.</p>
-      </section>
-
-      <section>
-        <h2 className="text-xl font-bold">O que é interpretação nossa</h2>
-        <ul className="mt-2 list-disc space-y-2 pl-5">
-          {interpretacoes.map((t) => <li key={t}>{t}</li>)}
-          <li>A equivalência entre quartis e estratos decorre dos cortes de 12,5 pontos e não consta no Documento de Área.</li>
-          <li>As sociedades, subáreas e áreas afins são uma proposta inicial, ainda sem validação por especialista. Só uma pequena parte das revistas foi analisada, então pode haver ajuste não identificado.</li>
-        </ul>
       </section>
 
       <section>
