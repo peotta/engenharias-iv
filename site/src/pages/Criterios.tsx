@@ -19,17 +19,18 @@ export function Criterios() {
 
       <section>
         <h2 className="text-xl font-bold">1. Percentil: estratos A1 a A8</h2>
-        <p className="mt-2">Indicadores internacionais, como JCR e CiteScore, posicionam o artigo em oito estratos (seção 7.1, pág. 31).</p>
+        <p className="mt-2">Indicadores internacionais, como JCR e CiteScore, posicionam o artigo em oito estratos (seção 7.1, pág. 31). A coluna do quartil mostra a posição equivalente no Scopus e no JCR.</p>
         <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
             <thead className="bg-surface2 text-sm">
-              <tr><th scope="col" className="px-4 py-2">Estrato</th><th scope="col" className="px-4 py-2">Percentil</th></tr>
+              <tr><th scope="col" className="px-4 py-2">Estrato</th><th scope="col" className="px-4 py-2">Percentil</th><th scope="col" className="px-4 py-2">Quartil</th></tr>
             </thead>
             <tbody>
               {niveis.map((i) => (
                 <tr key={i} className="border-t border-line">
                   <td className="px-4 py-1.5"><Estrato valor={`A${i}`} /></td>
                   <td className="px-4 tabular-nums">{i === 8 ? `Abaixo de ${n(cortes[6])}` : `${n(cortes[i - 1])} ou mais`}</td>
+                  <td className="px-4">Q{Math.ceil(i / 2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -49,9 +50,22 @@ export function Criterios() {
       </section>
 
       <section>
+        <h2 className="text-xl font-bold">Qual a diferença entre Q1 e E1?</h2>
+        <p className="mt-2">São classificações diferentes, e a mesma revista pode ter as duas.</p>
+        <ul className="mt-2 list-disc space-y-2 pl-5">
+          <li><strong>Q1 a Q4 (quartil):</strong> posição da revista em uma categoria do Scopus ou do JCR. Q1 reúne as 25% mais bem colocadas. A revista pode ser Q1 em uma categoria e Q2 em outra.</li>
+          <li><strong>A1 a A8:</strong> a mesma ideia de posição, dividida em oito faixas em vez de quatro.</li>
+          <li><strong>E1 a E8:</strong> resultado depois dos ajustes da área. São os estratos usados nas métricas da Engenharias IV (seção 7.1, págs. 31 e 32).</li>
+        </ul>
+        <p className="mt-2">Sem ajuste, uma revista Q1 tende a ficar em E1 ou E2. Já uma revista Q3 pode chegar a E3 se for editada por sociedade científica da área.</p>
+        <p className="mt-2">O Documento de Área não explica o significado da letra E.</p>
+      </section>
+
+      <section>
         <h2 className="text-xl font-bold">O que é interpretação nossa</h2>
         <ul className="mt-2 list-disc space-y-2 pl-5">
           {interpretacoes.map((t) => <li key={t}>{t}</li>)}
+          <li>A equivalência entre quartis e estratos decorre dos cortes de 12,5 pontos e não consta no Documento de Área.</li>
           <li>As listas de sociedades e de revistas aderentes são uma proposta inicial, ainda sem validação por especialista da área.</li>
         </ul>
       </section>
