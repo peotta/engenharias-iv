@@ -39,6 +39,7 @@ Para publicar, usar `npm run publicar`, que compila em `docs/`.
 - Os cortes de percentil e parte dos ajustes não constam no Documento de Área. As escolhas estão em `regras/area14.py`.
 - Sociedades e áreas afins em `dados/curadoria-prototipo.csv` cobrem só 37 revistas e aguardam validação por especialista.
 - As subáreas em `dados/subareas.csv` são classificação do site, pelo título e escopo da revista. Servem só ao filtro e não alteram o estrato.
+- Revistas fora da lista de aderentes têm ficha com percentil e uso pela área, sem estimativa E, quando usadas por 3 ou mais programas ou entre as 10 mais usadas de algum programa.
 - A lista de aderentes se refere a 2021-2024 e não é exaustiva.
 - A página de eventos traz os usados por 5 ou mais programas. Organização e links, em `dados/eventos-curadoria.csv`, aguardam validação.
 - A página de programas reproduz as notas oficiais da Avaliação Quadrienal 2025, da planilha da CAPES de maio de 2026 (`coleta/notas.py`). Recursos podem mudar notas depois dessa data. Linhas de pesquisa, docentes e alunos são totais de 2024 dos dados abertos (`coleta/programas_detalhes.py`). Site, coordenação e seleção foram obtidos em páginas das instituições em 27/12/2026 (`dados/programas-sites.csv`) e envelhecem.

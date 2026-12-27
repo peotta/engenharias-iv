@@ -4,7 +4,7 @@ import { Simulador } from '../components/Simulador';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Quadro } from '../components/Quadro';
-import { comPercentis, DOC_AREA, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, programas, revistas, textoAderencia } from '../lib/dados';
+import { comFicha, comPercentis, DOC_AREA, foraDaLista, LISTA_ADERENTES, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, programas, textoAderencia } from '../lib/dados';
 
 export function NaoEncontrada() {
   return (
@@ -19,17 +19,18 @@ export function NaoEncontrada() {
 
 export function Ficha() {
   const { id } = useParams();
-  const r = revistas.find((x) => x.id === id);
+  const r = comFicha.find((x) => x.id === id);
   useEffect(() => {
     if (r) document.title = `${r.nome} | Engenharias IV`;
   }, [r]);
   if (!r) return <NaoEncontrada />;
 
+  const fora = foraDaLista.includes(r);
   const linhas: [string, string][] = [
     ['ISSN', r.issn.join(', ')],
-    ['Subárea (classificação do site)', r.subarea || 'Não definida'],
+    ...(fora ? [] : [['Subárea (classificação do site)', r.subarea || 'Não definida'] as [string, string]]),
     ['Aderência (2021-2024)', textoAderencia(r.aderente)],
-    ['Sociedade da área', r.sociedade || 'Nenhuma identificada'],
+    ...(fora ? [] : [['Sociedade da área', r.sociedade || 'Nenhuma identificada'] as [string, string]]),
   ];
   const uso: [string, string][] = [
     ['Registros de artigos', r.registros.toLocaleString('pt-BR')],
@@ -45,7 +46,7 @@ export function Ficha() {
       </Link>
       <Quadro
         titulo={r.nome}
-        apresentacao={[r.subarea, r.sociedade].filter(Boolean).join(' · ')}
+        apresentacao={fora ? 'Fora da lista de periódicos aderentes' : [r.subarea, r.sociedade].filter(Boolean).join(' · ')}
         lado={
           <dl className="flex gap-5">
             {([['Percentil', r.estratoA], ['Estimativa', r.estratoE]] as const).slice(comPercentis ? 0 : 1).map(([t, v]) => (
@@ -72,9 +73,17 @@ export function Ficha() {
               ))}
             </ol>
           ) : (
-            <p>{comPercentis ? 'Esta revista não tem percentil no Scopus nem no JCR, segundo consulta de dezembro de 2026. Sem percentil e sem ajuste da área, não há como estimar o estrato. Revistas novas podem ganhar percentil nas próximas edições.' : 'O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui.'}</p>
+            <p>{fora ? 'Não há percentil do Scopus para esta revista, segundo consulta de dezembro de 2026. Se ela tiver percentil no JCR, pode ser consultado no Portal de Periódicos da CAPES.' : comPercentis ? 'Esta revista não tem percentil no Scopus nem no JCR, segundo consulta de dezembro de 2026. Sem percentil e sem ajuste da área, não há como estimar o estrato. Revistas novas podem ganhar percentil nas próximas edições.' : 'O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui.'}</p>
           )}
-          {!r.estratoA && <Simulador key={r.id} piso={r.piso} />}
+          {fora && (
+            <div className="mt-4 rounded-lg border border-line bg-surface p-4">
+              <h3 className="font-semibold">Por que não há estimativa E</h3>
+              <p className="mt-1">
+                Programas da área publicaram aqui, mas a revista não consta na <a href={LISTA_ADERENTES} className="text-accent underline">lista de periódicos aderentes de 2021-2024</a>, publicada pelo PPEE/UnB. A lista não é exaustiva. Como a área pode ou não considerar o artigo aderente, o site mostra só a posição pelo percentil. A decisão é da comissão da área.
+              </p>
+            </div>
+          )}
+          {!r.estratoA && !fora && <Simulador key={r.id} piso={r.piso} />}
           {(r.alertas.length > 0 || r.foraScopus) && (
             <div className="mt-4 rounded-lg border border-warn bg-surface p-4">
               <h3 className="font-semibold text-warn">Atenção</h3>

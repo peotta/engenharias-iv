@@ -42,6 +42,18 @@ class SitePublico(unittest.TestCase):
         ids = [r["id"] for r in self.dados["revistas"]]
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_fora_da_lista_nao_tem_estimativa(self):
+        fora = self.dados["foraDaLista"]
+        self.assertGreater(len(fora), 400)
+        ids = {r["id"] for r in fora}
+        self.assertEqual(len(ids), len(fora))
+        self.assertFalse(ids & {r["id"] for r in self.dados["revistas"]})
+        for r in fora:
+            self.assertIsNone(r["estratoE"])
+            self.assertIsNone(r["aderente"])
+            self.assertNotIn("percentis", r)
+        self.assertFalse([p["sigla"] for p in self.dados["programas"] for r in p["revistas"] if not r["id"]])
+
     def test_piso_reproduz_as_regras(self):
         """O site calcula E como o melhor entre a posição do percentil e o piso."""
         for piso, ajuste in ((None, {}), (3, {"sociedade": "X"}), (4, {"base_nacional": "SciELO", "area_afim": True})):

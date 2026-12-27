@@ -4,7 +4,7 @@ import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
 import { Quadro } from '../components/Quadro';
-import { mudanca, programas, revistas } from '../lib/dados';
+import { comFicha, comPercentis, mudanca, programas } from '../lib/dados';
 import { NaoEncontrada } from './Ficha';
 
 const caixa = 'rounded-lg border border-line bg-surface';
@@ -97,6 +97,7 @@ export function Programa() {
                     <tr>
                       <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
                       <th scope="col" className="px-2 py-2 text-center">Registros</th>
+                      {comPercentis && <th scope="col" className="px-2 py-2 text-center">A</th>}
                       <th scope="col" className="px-2 py-2 pr-3 text-center sm:pr-4">E</th>
                     </tr>
                   </thead>
@@ -107,13 +108,14 @@ export function Programa() {
                           {r.id ? <Link to={`/revista/${r.id}`} className="font-semibold text-accent underline-offset-2 hover:underline">{r.nome}</Link> : r.nome}
                         </th>
                         <td className="px-2 text-center tabular-nums">{r.registros}</td>
-                        <td className="px-2 pr-3 text-center sm:pr-4"><Estrato valor={revistas.find((x) => x.id === r.id)?.estratoE ?? null} /></td>
+                        {comPercentis && <td className="px-2 text-center"><Estrato valor={comFicha.find((x) => x.id === r.id)?.estratoA ?? null} /></td>}
+                        <td className="px-2 pr-3 text-center sm:pr-4"><Estrato valor={comFicha.find((x) => x.id === r.id)?.estratoE ?? null} /></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2 text-sm text-muted">E é o estrato estimado por este site, não oficial. O traço indica revista sem estimativa, em geral fora da lista de aderentes. O uso não mede a qualidade do programa.</p>
+              <p className="mt-2 text-sm text-muted">{comPercentis && 'A é a posição pelo percentil. '}E é a estimativa com os ajustes da área. Os dois são calculados por este site e não são oficiais. Traço em E indica revista fora da lista de aderentes ou sem dado para estimar. O uso não mede a qualidade do programa.</p>
             </section>
           )}
 

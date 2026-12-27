@@ -16,11 +16,30 @@ from regras.area14 import CORTES, classificar  # noqa: E402
 
 
 ANO_RECENTE = 2024
+MIN_PROGRAMAS = 3  # revista fora da lista de aderentes ganha ficha a partir deste uso
 
 
 def ler(nome):
     with open(RAIZ / "dados" / nome, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def fora_da_lista():
+    """ISSN das revistas fora da lista de aderentes que ganham ficha: usadas por 3 ou mais programas, entre as 10 mais usadas de algum, ou citadas em Cibersegurança."""
+    curadas = {c["issn"] for c in ler("curadoria-prototipo.csv")}
+    na_lista = {a["ISSN"] for a in ler("aderentes.csv")}
+    com_pagina, vistas, citadas = {p["Código"] for p in ler("notas-quadrienal-2025.csv")}, {}, {i["Chave"] for i in ler("ciberseguranca.csv") if i["Tipo"] == "outra revista"}
+    for x in ler("programas-revistas.csv"):
+        if x["Código"] in com_pagina:
+            vistas[x["Código"]] = vistas.get(x["Código"], 0) + 1
+            if vistas[x["Código"]] <= 10:
+                citadas.add(x["ISSN"])
+    saida = []
+    for r in ler("revistas.csv"):
+        issns = set(r["ISSN"].split(", "))
+        if r["ISSN"] not in na_lista and not issns & curadas and (int(r["Programas"]) >= MIN_PROGRAMAS or issns & citadas):
+            saida.append(r["ISSN"])
+    return saida
 
 
 def main():
@@ -36,7 +55,8 @@ def main():
         for i, p in json.loads(jcr.read_text(encoding="utf-8")).items():
             percentis[i] = {**percentis.get(i, {}), **{c: p[c] for c in ("jcr", "fator") if p[c] is not None}}
     por_issn = {i: r for r in ler("revistas.csv") for i in r["ISSN"].split(", ")}
-    saida, faltam = [], []
+    saida, faltam, fora = [], [], []
+    com_ficha = set(fora_da_lista())
     aderentes = {a["ISSN"] for a in ler("aderentes.csv")}
     curadoria = {}
     for c in ler("curadoria-prototipo.csv"):
@@ -51,7 +71,7 @@ def main():
     subareas = {i: x["Subárea"] for x in ler("subareas.csv") for i in por_issn.get(x["ISSN"], {"ISSN": x["ISSN"]})["ISSN"].split(", ")}
     vazia = {"subarea": "", "sociedade": "", "base_nacional": "", "area_afim": ""}
     for r in ler("revistas.csv"):
-        if r["ISSN"] not in aderentes and r["ISSN"] not in curadoria:
+        if r["ISSN"] not in aderentes and r["ISSN"] not in curadoria and r["ISSN"] not in com_ficha:
             continue
         c = curadoria.get(r["ISSN"], vazia)
         ident = c.get("issn") or r["ISSN"].split(", ")[0]
@@ -67,8 +87,14 @@ def main():
         # Percentil antigo e sem JCR para comparar: a página da revista avisa.
         if p.get("jcr") is None and p.get("ano") and p["ano"] < ANO_RECENTE:
             res.alertas.append(f"O percentil do Scopus é de {p['ano']}. Não há valor mais recente.")
+        if r["ISSN"] in com_ficha:
+            # Só a posição pelo percentil. O estrato E não é estimado, porque a área pode não considerar a revista aderente.
+            res.estrato_e, res.passos = None, res.passos[:1] if res.estrato_a else []
+            res.alertas = [a for a in res.alertas if not a.startswith("Sem percentil")]
+            if res.estrato_a and p.get("jcr") is None:
+                res.alertas.append("O percentil do JCR não foi obtido. Se for maior que o do Scopus, a posição muda.")
         indicadores = {"percentis": {"scopus": p.get("scopus"), "jcr": p.get("jcr"), "fator": p.get("fator")}} if p else {}
-        saida.append({
+        (fora if r["ISSN"] in com_ficha else saida).append({
             **indicadores,
             "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"] or subareas.get(r["ISSN"].split(", ")[0], ""),
             "foraScopus": next((fora_scopus[i] for i in r["ISSN"].split(", ") if i in fora_scopus), None),
@@ -91,11 +117,11 @@ def main():
     programas = [{"codigo": p["Código"], "nome": p["Programa"], "sigla": p["Sigla"], "ies": p["Instituição"], "uf": p["UF"], "nivel": p["Nível"],
                   "associativo": p["Associativo"] == "sim", "anterior": p["Nota anterior"], "nota": int(p["Nota"])} for p in ler("notas-quadrienal-2025.csv")]
     detalhar(programas)
-    ligar_revistas(programas, saida)
+    ligar_revistas(programas, saida + fora)
     destino = RAIZ / "site" / "src" / "generated" / "dados.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "eventos": eventos, "programas": programas, "ciber": ciberseguranca(saida, eventos, programas)}, ensure_ascii=False), encoding="utf-8")
-    print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil")
+    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "ciber": ciberseguranca(saida, eventos, programas)}, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil; {len(fora)} fora da lista, {sum(1 for s in fora if s['estratoA'])} com percentil")
 
 
 def ligar_revistas(programas, revistas):

@@ -1,4 +1,4 @@
-"""Coleta no Scopus o maior percentil do CiteScore das revistas do site e das usadas por 3 ou mais programas.
+"""Coleta no Scopus o maior percentil do CiteScore das revistas do site, inclusive as fichas fora da lista de aderentes.
 
 Uso:
     python coleta/percentis_scopus.py            amostra de 5 revistas
@@ -18,11 +18,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "coleta"))
+from gerar_site import fora_da_lista  # noqa: E402
 from testar_chave import ler_chave  # noqa: E402
 
 DESTINO = RAIZ / "dados" / "privado" / "percentis-scopus.json"
 URL = "https://api.elsevier.com/content/serial/title/issn/{}?view=CITESCORE"
-MIN_PROGRAMAS = 3
 AMOSTRA = 5
 INTERVALO = 0.35  # segundos; o limite da API é de 6 consultas por segundo
 
@@ -87,7 +87,8 @@ def main():
         linhas = list(csv.DictReader(f))
     with open(RAIZ / "dados" / "aderentes.csv", encoding="utf-8", newline="") as f:
         aderentes = {a["ISSN"] for a in csv.DictReader(f)}
-    revistas = [r["ISSN"].split(", ") for r in linhas if int(r["Programas"]) >= MIN_PROGRAMAS or r["ISSN"] in aderentes]
+    aderentes |= set(fora_da_lista())
+    revistas = [r["ISSN"].split(", ") for r in linhas if r["ISSN"] in aderentes]
     alvo = revistas if todas else revistas[:AMOSTRA]
     feitos = json.loads(DESTINO.read_text(encoding="utf-8")) if DESTINO.exists() else {}
     chave = ler_chave()

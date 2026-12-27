@@ -56,11 +56,11 @@ export function Ciberseguranca() {
           ))}
         </ul>
         <h3 className="mt-4 font-semibold">Usadas pela área, mas fora da lista de aderentes</h3>
-        <p className="mt-1 text-sm text-muted">O site não estima o estrato destas.</p>
+        <p className="mt-1 text-sm text-muted">A ficha traz o percentil e o uso pela área, sem estimativa E.</p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           {ciber.outras.map((r) => (
             <li key={r.issn}>
-              <a href={`https://portal.issn.org/resource/ISSN/${r.issn}`} className="text-accent underline">{r.nome}</a>: {vezes(r.registros, 'registro', 'registros')} de {vezes(r.programas, 'programa', 'programas')}
+              <Link to={`/revista/${r.issn}`} className="text-accent underline">{r.nome}</Link>: {vezes(r.registros, 'registro', 'registros')} de {vezes(r.programas, 'programa', 'programas')}
             </li>
           ))}
         </ul>

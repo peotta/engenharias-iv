@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Quadro } from '../components/Quadro';
-import { comPercentis, cortes, DOC_AREA, LISTA_SCOPUS, niveis, quartil } from '../lib/dados';
+import { comPercentis, cortes, DOC_AREA, LISTA_ADERENTES, LISTA_SCOPUS, niveis, quartil } from '../lib/dados';
 
 const ORIGEM = [
   ['Fator de impacto', 'Journal Citation Reports (JCR), da Clarivate, edição com dados de 2025.', 'O JCR divide as citações recebidas em 2025 pelos artigos que a revista publicou em 2023 e 2024 pelo número desses artigos. Serve de consulta e não entra na conta do estrato, porque varia muito entre áreas.'],
@@ -111,7 +111,7 @@ export function Criterios() {
         <h2 className="text-xl font-bold">Fontes</h2>
         <ul className="mt-2 list-disc space-y-2 pl-5">
           <li><a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV, 2025-2028</a></li>
-          <li><a href="https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf" className="text-accent underline">Lista de periódicos aderentes, 2021-2024</a>, publicada pelo PPEE/UnB</li>
+          <li><a href={LISTA_ADERENTES} className="text-accent underline">Lista de periódicos aderentes, 2021-2024</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://ppee.unb.br/wp-content/uploads/2025/02/Informacoes-sobre-o-Qualis.pdf" className="text-accent underline">Apresentação sobre o Qualis Engenharias IV, 2017-2020</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://openalex.org" className="text-accent underline">OpenAlex</a>, para o endereço dos sites das revistas</li>
           <li>Journal Citation Reports, da Clarivate, para o fator de impacto e o percentil do JCR</li>

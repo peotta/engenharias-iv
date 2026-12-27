@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { Quadro } from '../components/Quadro';
-import { combina, comPercentis, cortes, DOC_AREA, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
+import { combina, comPercentis, cortes, DOC_AREA, foraDaLista, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
 
 /** Do maior para o menor. Revista sem o dado vai para o fim, e o empate segue o uso pela área. */
 const porBase = (k: 'scopus' | 'jcr' | 'fator') => (a: Revista, b: Revista) =>
@@ -91,6 +91,7 @@ export function Busca() {
   const sub = q.get('subarea') ?? '';
   const estratos = (q.get('estrato') ?? '').split(',').filter(Boolean);
   const soSociedade = q.get('sociedade') === '1';
+  const comFora = q.get('fora') === '1';
   const ordem = ordens[q.get('ordem') ?? ''] ? (q.get('ordem') as string) : 'uso';
   useEffect(() => {
     document.title = 'Engenharias IV: periódicos no ciclo 2025-2028';
@@ -109,11 +110,11 @@ export function Busca() {
     );
   }
 
-  const lista = revistas
-    .filter((r) => (!busca.trim() || combina(r, busca.trim())) && (!sub || r.subarea === sub) && (!estratos.length || estratos.includes(r.estratoE ?? '')) && (!soSociedade || r.sociedade))
-    .sort(ordens[ordem][1]);
+  const passa = (r: Revista) => (!busca.trim() || combina(r, busca.trim())) && (!sub || r.subarea === sub) && (!estratos.length || estratos.includes(r.estratoE ?? '')) && (!soSociedade || Boolean(r.sociedade));
+  const lista = (comFora ? [...revistas, ...foraDaLista] : revistas).filter(passa).sort(ordens[ordem][1]);
+  const escondidas = comFora || !busca.trim() ? 0 : foraDaLista.filter(passa).length;
   const baseOrdem = BASES.find(([k]) => k === ordem);
-  const filtrado = Boolean(busca || sub || estratos.length || soSociedade);
+  const filtrado = Boolean(busca || sub || estratos.length || soSociedade || comFora);
 
   const { legenda, alturas } = useAlturasFixas();
 
@@ -180,6 +181,10 @@ export function Busca() {
             <input type="checkbox" className="accent-accent" checked={soSociedade} onChange={() => mudar('sociedade', soSociedade ? '' : '1')} />
             Só de sociedades da área
           </label>
+          <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
+            <input type="checkbox" className="accent-accent" checked={comFora} onChange={() => mudar('fora', comFora ? '' : '1')} />
+            Incluir {foraDaLista.length} fora da lista de aderentes, sem estimativa E
+          </label>
         </div>
       </form>
 
@@ -187,6 +192,11 @@ export function Busca() {
         <p role="status">
           {lista.length} {lista.length === 1 ? 'revista' : 'revistas'}
         </p>
+        {escondidas > 0 && (
+          <button type="button" onClick={() => mudar('fora', '1')} className="min-h-9 rounded-lg border border-line bg-surface px-3 font-semibold hover:bg-surface2">
+            Ver mais {escondidas} fora da lista de aderentes
+          </button>
+        )}
         {filtrado && (
           <button type="button" onClick={() => { setLimite(PAGINA); setQ(ordem === 'uso' ? {} : { ordem }, { replace: true }); }} className="min-h-9 rounded-lg border border-line bg-surface px-3 font-semibold hover:bg-surface2">
             Limpar filtros

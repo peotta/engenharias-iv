@@ -31,6 +31,9 @@ export type Revista = {
 export const LISTA_SCOPUS = 'https://www.elsevier.com/products/scopus/content/content-policy-and-selection';
 export const LISTA_SCOPUS_MOTIVO = 'https://www.library.unimas.my/images/2026/research/Scopus_Discontinued%20titles_as%20of%20Nov%202025.pdf';
 
+/** Referente à avaliação de 2021-2024. Não é exaustiva. */
+export const LISTA_ADERENTES = 'https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf';
+
 export type Evento = { sigla: string; nome: string; organizacao: string; site: string | null; tipoLink: string; abrangencia: string; registros: number; programas: number };
 
 /** Nota oficial da CAPES. "anterior" é a dos dados abertos até 2024; "A" é programa aprovado, ainda sem nota de avaliação. */
@@ -49,9 +52,11 @@ export type Programa = { codigo: string; nome: string; sigla: string; ies: strin
 export type Ciber = { revistas: string[]; outras: { issn: string; nome: string; registros: number; programas: number }[]; eventos: string[];
   internacionais: { sigla: string; nome: string; site: string }[]; programas: { codigo: string; texto: string; linha: boolean }[] };
 
-const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[]; eventos: Evento[]; programas: Programa[]; ciber: Ciber };
+const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[]; foraDaLista: Revista[]; eventos: Evento[]; programas: Programa[]; ciber: Ciber };
 
-export const { cortes, comPercentis, revistas, eventos, programas, ciber } = dados;
+export const { cortes, comPercentis, revistas, foraDaLista, eventos, programas, ciber } = dados;
+/** Todas as que têm ficha. As de foraDaLista mostram só a posição pelo percentil, sem estrato E. */
+export const comFicha = [...revistas, ...foraDaLista];
 export const subareas = [...new Set(revistas.map((r) => r.subarea).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =
