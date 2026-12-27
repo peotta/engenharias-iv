@@ -37,6 +37,7 @@ def main():
             curadoria[por_issn[c["issn"]]["ISSN"]] = c
         else:
             faltam.append(c["issn"])
+    sites = {x["ISSN"]: x["Site"] for x in ler("links.csv") if x["Situação"] in ("ok", "editora")}
     vazia = {"subarea": "", "sociedade": "", "base_nacional": "", "area_afim": ""}
     for r in ler("revistas.csv"):
         if r["ISSN"] not in aderentes and r["ISSN"] not in curadoria:
@@ -49,8 +50,12 @@ def main():
         res = classificar(scopus=p.get("scopus"), jcr=p.get("jcr"), **ajustes)
         # Estrato garantido pelos ajustes, usado pelo site quando o visitante digita o percentil.
         piso = classificar(**ajustes).estrato_e
+        # Só existe na versão local: percentis são licenciados.
+        licenciados = {"percentis": {"scopus": p.get("scopus"), "jcr": p.get("jcr")}} if p else {}
         saida.append({
+            **licenciados,
             "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"],
+            "site": sites.get(r["ISSN"].split(", ")[0]),
             "sociedade": c["sociedade"], "aderente": ajustes["aderente"], "piso": int(piso[1]) if piso else None,
             "registros": int(r["Registros"]), "distintos": int(r["Artigos distintos"]), "programas": int(r["Programas"]),
             "brasil": int(r["Registros no Brasil (todas as áreas)"]), "anos": {a: int(r[a]) for a in ("2021", "2022", "2023", "2024")},
@@ -58,9 +63,16 @@ def main():
         })
     if faltam:
         raise SystemExit(f"ISSN da curadoria ausente em revistas.csv: {', '.join(faltam)}")
+    # Eventos científicos mais usados. Sem estrato: o Documento de Área não traz regra para eles.
+    ajustados = {e["sigla"]: e for e in ler("eventos-curadoria.csv")}
+    eventos = []
+    for e in [e for e in ler("eventos.csv") if e["Tipo"] == "Científico" and int(e["Programas"]) >= 3][:len(ajustados)]:
+        c = ajustados[e["Sigla"]]
+        eventos.append({"sigla": e["Sigla"], "nome": c["nome"] or e["Evento"], "organizacao": c["organizacao"], "site": c["site"] or None,
+                        "tipoLink": c["tipo_link"], "abrangencia": e["Abrangência"], "registros": int(e["Registros"]), "programas": int(e["Programas"])})
     destino = RAIZ / "site" / "src" / "generated" / "dados.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida}, ensure_ascii=False), encoding="utf-8")
+    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "eventos": eventos}, ensure_ascii=False), encoding="utf-8")
     print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil")
 
 

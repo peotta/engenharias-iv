@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
-import { combina, comPercentis, niveis, pct, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
+import { combina, comPercentis, cortes, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
 
 const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   uso: ['Mais usadas na área', (a, b) => b.registros - a.registros],
@@ -9,6 +9,8 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
 const PAGINA = 50;
+const BASES = [['scopus', 'Scopus'], ['jcr', 'JCR']] as const;
+const num = (v?: number | null) => v?.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 const campo = 'min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base';
 
 export function Busca() {
@@ -113,6 +115,19 @@ export function Busca() {
         )}
       </div>
 
+      <section aria-labelledby="legenda">
+        <h2 id="legenda" className="font-semibold">Cores dos estratos</h2>
+        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {niveis.map((n) => (
+            <li key={n} className="flex items-center gap-2">
+              <Estrato valor={`A${n}`} />
+              {n === 8 ? `menos de ${num(cortes[6])}` : `${num(cortes[n - 1])} ou mais`}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-sm text-muted">Percentil mínimo de cada estrato A. O estrato E usa a mesma cor na mesma posição.{comPercentis && ' O quartil Q usa a cor do primeiro dos dois estratos que ele reúne: Q1 a do A1, Q2 a do A3, Q3 a do A5 e Q4 a do A7.'}</p>
+      </section>
+
       {lista.length ? (
         <div className="overflow-hidden rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
@@ -122,6 +137,8 @@ export function Busca() {
                 <th scope="col" className="hidden px-3 py-2 lg:table-cell">Aderência</th>
                 <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">Programas</th>
                 <th scope="col" className="hidden px-3 py-2 text-right md:table-cell">Uso pela área</th>
+                {comPercentis && BASES.map(([k, t]) => <th key={k} scope="col" className="hidden px-3 py-2 text-right md:table-cell">{t}</th>)}
+                {comPercentis && <th scope="col" className="px-2 py-2 text-center">Q</th>}
                 {comPercentis && <th scope="col" className="px-2 py-2 text-center">A</th>}
                 <th scope="col" className="px-2 py-2 pr-3 text-center sm:pr-4">E</th>
               </tr>
@@ -140,6 +157,12 @@ export function Busca() {
                   <td className="hidden px-3 lg:table-cell">{textoAderencia(r.aderente)}</td>
                   <td className="hidden px-3 text-right tabular-nums md:table-cell">{r.programas}</td>
                   <td className="hidden px-3 text-right tabular-nums md:table-cell">{pct(r)}</td>
+                  {comPercentis && BASES.map(([k]) => (
+                    <td key={k} className="hidden px-3 text-right tabular-nums md:table-cell">
+                      {num(r.percentis?.[k]) ?? <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">sem dado</span></>}
+                    </td>
+                  ))}
+                  {comPercentis && <td className="px-2 text-center"><Estrato valor={quartil(r.estratoA)} /></td>}
                   {comPercentis && <td className="px-2 text-center"><Estrato valor={r.estratoA} /></td>}
                   <td className="px-2 pr-3 text-center sm:pr-4"><Estrato valor={r.estratoE} /></td>
                 </tr>
@@ -156,7 +179,7 @@ export function Busca() {
         </button>
       )}
       <p className="max-w-3xl text-sm text-muted">
-        {comPercentis && <><strong>A:</strong> posição pelo percentil. </>}<strong>E:</strong> estimativa depois dos ajustes da área. <strong>Programas:</strong> quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.{' '}
+        {comPercentis && <><strong>Scopus e JCR:</strong> percentil em cada base. Vale o maior. <strong>Q:</strong> quartil equivalente a esse percentil. <strong>A:</strong> posição pelo percentil. </>}<strong>E:</strong> estimativa depois dos ajustes da área. <strong>Programas:</strong> quantos dos 97 programas da área declararam artigos na revista entre 2021 e 2024.{' '}
         <strong>Uso pela área:</strong> parcela dos registros brasileiros na revista que veio desses programas.
       </p>
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { simular } from '../lib/dados';
+import { quartil, simular } from '../lib/dados';
 import { Estrato } from './Estrato';
 
 /** Calcula o estrato no navegador a partir do percentil digitado. Nada é enviado nem guardado. */
@@ -27,7 +27,7 @@ export function Simulador({ piso }: { piso: number | null }) {
         {res && (
           <>
             <p className="flex flex-wrap items-center gap-2">
-              Percentil: <Estrato valor={`A${res.a}`} /> Estimativa: <Estrato valor={`E${res.e}`} />
+              Quartil: <Estrato valor={quartil(`A${res.a}`)} /> Percentil: <Estrato valor={`A${res.a}`} /> Estimativa: <Estrato valor={`E${res.e}`} />
             </p>
             <p className="mt-2">
               {piso && piso < res.a

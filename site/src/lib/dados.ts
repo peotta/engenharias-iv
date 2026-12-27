@@ -6,6 +6,7 @@ export type Revista = {
   nome: string;
   issn: string[];
   subarea: string;
+  site: string | null;
   sociedade: string;
   aderente: boolean | null;
   /** Estrato garantido pelos ajustes da área, sem contar o percentil. */
@@ -15,15 +16,19 @@ export type Revista = {
   programas: number;
   brasil: number;
   anos: Record<string, number>;
+  /** Só na versão local: os percentis são licenciados. */
+  percentis?: { scopus: number | null; jcr: number | null };
   estratoA: string | null;
   estratoE: string | null;
   passos: Passo[];
   alertas: string[];
 };
 
-const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[] };
+export type Evento = { sigla: string; nome: string; organizacao: string; site: string | null; tipoLink: string; abrangencia: string; registros: number; programas: number };
 
-export const { cortes, comPercentis, revistas } = dados;
+const dados = bruto as unknown as { cortes: number[]; comPercentis: boolean; revistas: Revista[]; eventos: Evento[] };
+
+export const { cortes, comPercentis, revistas, eventos } = dados;
 export const subareas = [...new Set(revistas.map((r) => r.subarea).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =
@@ -32,13 +37,16 @@ export const DOC_AREA =
 export const pct = (r: Revista) => `${Math.round((100 * r.registros) / r.brasil)}%`;
 export const textoAderencia = (a: boolean | null) => (a ? 'Aderente' : 'Fora da lista');
 
+/** Quartil equivalente ao estrato A: A1 e A2 são Q1, A3 e A4 são Q2, e assim por diante. */
+export const quartil = (estratoA: string | null) => (estratoA ? `Q${Math.ceil(Number(estratoA[1]) / 2)}` : null);
+
 /** Mesma conta de regras/area14.py: posição pelo percentil e ajuste da área como piso. */
 export function simular(percentil: number, piso: number | null) {
   const a = cortes.findIndex((c) => percentil >= c) + 1;
   return { a, e: piso ? Math.min(a, piso) : a };
 }
 
-const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Todas as palavras devem aparecer no nome, na sociedade, na subárea ou no ISSN (com ou sem hífen). */
 export function combina(r: Revista, busca: string) {

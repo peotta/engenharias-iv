@@ -22,7 +22,19 @@ class SitePublico(unittest.TestCase):
         self.assertFalse(self.dados["comPercentis"])
         for r in self.dados["revistas"]:
             self.assertIsNone(r["estratoA"])
+            self.assertNotIn("percentis", r)
             self.assertFalse([p for p in r["passos"] if "Percentil" in p["titulo"]])
+
+    def test_links_sao_enderecos_web(self):
+        sites = [r["site"] for r in self.dados["revistas"] if r["site"]]
+        self.assertGreater(len(sites), 400)
+        self.assertTrue(all(s.startswith(("http://", "https://")) for s in sites))
+
+    def test_eventos_sem_estrato(self):
+        eventos = self.dados["eventos"]
+        self.assertEqual(len(eventos), 50)
+        self.assertEqual(len({e["sigla"] for e in eventos}), 50)
+        self.assertFalse([e for e in eventos if any("estrato" in k for k in e)])
 
     def test_ids_unicos(self):
         ids = [r["id"] for r in self.dados["revistas"]]

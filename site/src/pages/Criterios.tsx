@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
-import { cortes, DOC_AREA, niveis } from '../lib/dados';
+import { cortes, DOC_AREA, niveis, quartil } from '../lib/dados';
 
 export function Criterios() {
   useEffect(() => {
@@ -31,7 +32,7 @@ export function Criterios() {
                 <tr key={i} className="border-t border-line">
                   <td className="px-4 py-1.5"><Estrato valor={`A${i}`} /></td>
                   <td className="px-4 tabular-nums">{i === 8 ? `Abaixo de ${n(cortes[6])}` : `${n(cortes[i - 1])} ou mais`}</td>
-                  <td className="px-4">Q{Math.ceil(i / 2)}</td>
+                  <td className="px-4"><Estrato valor={quartil(`A${i}`)} /></td>
                 </tr>
               ))}
             </tbody>
@@ -69,13 +70,14 @@ export function Criterios() {
           <li><a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV, 2025-2028</a></li>
           <li><a href="https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf" className="text-accent underline">Lista de periódicos aderentes, 2021-2024</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://ppee.unb.br/wp-content/uploads/2025/02/Informacoes-sobre-o-Qualis.pdf" className="text-accent underline">Apresentação sobre o Qualis Engenharias IV, 2017-2020</a>, publicada pelo PPEE/UnB</li>
+          <li><a href="https://openalex.org" className="text-accent underline">OpenAlex</a>, para o endereço dos sites das revistas</li>
           <li>Dados abertos da CAPES sobre a produção dos programas, 2021 a 2024</li>
         </ul>
       </section>
 
       <section>
         <h2 className="text-xl font-bold">E os eventos?</h2>
-        <p className="mt-2">O Documento de Área valoriza eventos organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de estrato para eles. Por isso este site não atribui estrato a eventos.</p>
+        <p className="mt-2">O Documento de Área valoriza eventos organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de estrato para eles. Por isso este site não atribui estrato a eventos. Veja os <Link to="/eventos" className="text-accent underline">eventos mais usados pela área</Link>.</p>
       </section>
     </div>
   );

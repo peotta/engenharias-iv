@@ -37,11 +37,14 @@ export function Layout() {
         <div className="mx-auto flex max-w-[80rem] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
           <Link to="/" className="text-lg font-bold leading-tight">
             Engenharias IV
-            <span className="block text-sm font-normal opacity-80">Periódicos no ciclo CAPES 2025-2028</span>
+            <span className="block text-sm font-normal opacity-80">Revistas e eventos, ciclo CAPES 2025-2028</span>
           </Link>
           <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 sm:ml-auto">
             <NavLink to="/" end className={aba}>
               Revistas
+            </NavLink>
+            <NavLink to="/eventos" className={aba}>
+              Eventos
             </NavLink>
             <NavLink to="/criterios" className={aba}>
               Critérios

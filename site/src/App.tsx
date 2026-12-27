@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Busca } from './pages/Busca';
 import { Criterios } from './pages/Criterios';
+import { Eventos } from './pages/Eventos';
 import { Ficha, NaoEncontrada } from './pages/Ficha';
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Busca />} />
           <Route path="revista/:id" element={<Ficha />} />
+          <Route path="eventos" element={<Eventos />} />
           <Route path="criterios" element={<Criterios />} />
           <Route path="*" element={<NaoEncontrada />} />
         </Route>

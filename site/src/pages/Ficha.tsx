@@ -87,6 +87,21 @@ export function Ficha() {
         <div className="space-y-6">
           <Dados titulo="Sobre a revista" linhas={linhas} />
           <section>
+            <h2 className="mb-3 text-xl font-bold">Mais informações</h2>
+            <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+              {r.site && (
+                <li className="px-4 py-2.5">
+                  <a href={r.site} className="font-semibold text-accent underline">Site da revista</a>
+                  <span className="block break-words text-sm text-muted">{new URL(r.site).hostname}</span>
+                </li>
+              )}
+              <li className="px-4 py-2.5">
+                <a href={`https://portal.issn.org/resource/ISSN/${r.issn[0]}`} className="font-semibold text-accent underline">Registro no Portal ISSN</a>
+                <span className="block text-sm text-muted">Título, editora e país</span>
+              </li>
+            </ul>
+          </section>
+          <section>
             <Dados titulo="Uso na área, 2021 a 2024" linhas={uso} />
             <table className="mt-3 w-full border-collapse rounded-lg border border-line bg-surface text-center tabular-nums">
               <caption className="mb-1 text-left text-sm text-muted">Registros por ano</caption>
