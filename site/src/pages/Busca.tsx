@@ -3,9 +3,17 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { combina, comPercentis, cortes, DOC_AREA, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
 
+/** Do maior para o menor. Revista sem o dado vai para o fim, e o empate segue o uso pela área. */
+const porBase = (k: 'scopus' | 'jcr' | 'fator') => (a: Revista, b: Revista) =>
+  (b.percentis?.[k] ?? -1) - (a.percentis?.[k] ?? -1) || b.registros - a.registros;
 const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   uso: ['Mais usadas na área', (a, b) => b.registros - a.registros],
   estrato: ['Melhor estrato E', (a, b) => (a.estratoE ?? 'E9').localeCompare(b.estratoE ?? 'E9') || b.registros - a.registros],
+  ...(comPercentis && {
+    scopus: ['Maior percentil Scopus', porBase('scopus')],
+    jcr: ['Maior percentil JCR', porBase('jcr')],
+    fator: ['Maior fator de impacto', porBase('fator')],
+  }),
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
 const PAGINA = 50;
@@ -85,6 +93,7 @@ export function Busca() {
   const lista = revistas
     .filter((r) => (!busca.trim() || combina(r, busca.trim())) && (!sub || r.subarea === sub) && (!estratos.length || estratos.includes(r.estratoE ?? '')) && (!soSociedade || r.sociedade))
     .sort(ordens[ordem][1]);
+  const baseOrdem = BASES.find(([k]) => k === ordem);
   const filtrado = Boolean(busca || sub || estratos.length || soSociedade);
 
   const { legenda, alturas } = useAlturasFixas();
@@ -216,12 +225,13 @@ export function Busca() {
             <tbody>
               {lista.slice(0, limite).map((r) => (
                 <tr key={r.id} className="border-t border-line even:bg-surface2/50 hover:bg-surface2">
-                  <th scope="row" className="px-3 py-2.5 font-normal sm:px-4">
+                  <th scope="row" className="px-3 py-2.5 font-normal [overflow-wrap:anywhere] sm:px-4">
                     <Link to={`/revista/${r.id}`} className="font-semibold text-accent underline-offset-2 hover:underline">
                       {r.nome}
                     </Link>
                     <span className="block text-sm text-muted">
                       {[r.subarea, r.sociedade].filter(Boolean).join(' · ')}
+                      {baseOrdem && <span className="block md:hidden">{baseOrdem[1]}: {num(r.percentis?.[baseOrdem[0]]) ?? 'sem dado'}</span>}
                       {r.foraScopus && <span className="block font-semibold text-warn">Fora do Scopus: última cobertura em {r.foraScopus.ano}</span>}
                     </span>
                   </th>
