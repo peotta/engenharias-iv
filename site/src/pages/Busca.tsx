@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
+import { Quadro } from '../components/Quadro';
 import { combina, comPercentis, cortes, DOC_AREA, niveis, pct, quartil, revistas, subareas, textoAderencia, type Revista } from '../lib/dados';
 
 /** Do maior para o menor. Revista sem o dado vai para o fim, e o empate segue o uso pela área. */
@@ -19,7 +20,7 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
 const PAGINA = 50;
 const COLUNAS: { titulo: string; itens: [string, string][]; nota?: string }[] = [
   {
-    titulo: 'Dados das fontes',
+    titulo: 'Colunas com dados das fontes',
     itens: [
       ...(comPercentis ? [['Scopus e JCR', 'Percentil em cada base. Vale o maior.'], ['Fator de impacto', 'Valor do JCR, só para consulta. Não entra no cálculo.']] as [string, string][] : []),
       ['Programas', 'Quantos dos 97 programas da área, na base de 2021 a 2024, declararam artigos na revista.'],
@@ -27,7 +28,7 @@ const COLUNAS: { titulo: string; itens: [string, string][]; nota?: string }[] = 
     ],
   },
   {
-    titulo: 'Estimativas deste site',
+    titulo: 'Colunas com estimativas deste site',
     itens: [
       ...(comPercentis ? [['Q', 'Quartil equivalente ao maior percentil.'], ['A', 'Posição pelo percentil, de A1 a A8.']] as [string, string][] : []),
       ['E', 'Estimativa depois dos ajustes da área, de E1 a E8.'],
@@ -65,6 +66,24 @@ function useAlturasFixas() {
   return { legenda, alturas };
 }
 
+/** Explica as colunas da tabela. Com siglas, o termo aparece como etiqueta (Q, A, E). */
+function Colunas({ titulo, itens, nota, siglas = false }: (typeof COLUNAS)[number] & { siglas?: boolean }) {
+  return (
+    <>
+      <h2 className={`font-semibold ${siglas ? 'text-[var(--m2)]' : 'text-[var(--m1)]'}`}>{titulo}</h2>
+      <dl className="space-y-2">
+        {itens.map(([termo, texto]) => (
+          <div key={termo} className={`grid gap-3 ${siglas ? 'grid-cols-[2rem_1fr]' : 'grid-cols-[7.5rem_1fr] sm:grid-cols-[8.5rem_1fr]'}`}>
+            <dt className={`font-semibold ${siglas ? 'h-7 rounded bg-accent text-center font-mono leading-7 text-accent-ink' : ''}`}>{termo}</dt>
+            <dd>{texto}</dd>
+          </div>
+        ))}
+      </dl>
+      {nota && <p className="text-sm text-muted">{nota}</p>}
+    </>
+  );
+}
+
 export function Busca() {
   const [q, setQ] = useSearchParams();
   const [limite, setLimite] = useState(PAGINA);
@@ -100,39 +119,22 @@ export function Busca() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold">Revistas</h1>
-        <p className="mt-1 text-[0.9375rem]">
-          Consulte o estrato estimado de {revistas.length} revistas em que os programas de Engenharias IV publicaram entre 2021 e 2024. Abra uma revista para ver como a estimativa foi calculada.
-        </p>
-        <section aria-labelledby="colunas" className="mt-4 overflow-hidden rounded-lg border border-line bg-surface">
-          <h2 id="colunas" className="bg-brand px-4 py-2.5 font-semibold text-white">O que significa cada coluna</h2>
-          <div className="grid md:grid-cols-[3fr_2fr]">
-            {COLUNAS.map(({ titulo, itens, nota }, i) => (
-              <div key={titulo} className={`px-4 py-3 ${i ? 'border-t border-line bg-[color-mix(in_srgb,var(--m2)_7%,transparent)] md:border-l md:border-t-0' : 'bg-[color-mix(in_srgb,var(--m1)_6%,transparent)]'}`}>
-                <h3 className={`font-semibold ${i ? 'text-[var(--m2)]' : 'text-[var(--m1)]'}`}>{titulo}</h3>
-                <dl className="mt-2 space-y-2">
-                  {itens.map(([termo, texto]) => (
-                    <div key={termo} className={`grid gap-3 ${i ? 'grid-cols-[2rem_1fr]' : 'grid-cols-[7.5rem_1fr] sm:grid-cols-[8.5rem_1fr]'}`}>
-                      <dt className={`font-semibold ${i ? 'h-7 rounded bg-accent text-center font-mono leading-7 text-accent-ink' : ''}`}>{termo}</dt>
-                      <dd>{texto}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {nota && <p className="mt-3 text-sm text-muted">{nota}</p>}
-              </div>
-            ))}
-          </div>
-          <p className="border-t border-line px-4 py-2.5 text-sm">
+      <Quadro
+        titulo="Revistas"
+        apresentacao={<p>Consulte o estrato estimado de {revistas.length} revistas em que os programas de Engenharias IV publicaram entre 2021 e 2024. Abra uma revista para ver o cálculo.</p>}
+        esquerda={<Colunas {...COLUNAS[0]} />}
+        direita={<Colunas {...COLUNAS[1]} siglas />}
+        rodape={
+          <p>
             <strong>Fontes:</strong> <a href="https://dadosabertos.capes.gov.br" className="text-accent underline">dados abertos da CAPES</a> (produção de 2021 a 2024) e <a href={DOC_AREA} className="text-accent underline">Documento de Área das Engenharias IV</a> (ciclo 2025-2028).{comPercentis && ' Percentil Scopus: CiteScore, da Elsevier. Percentil JCR e fator de impacto: Journal Citation Reports, da Clarivate. Consulta em dezembro de 2026.'} O cálculo está em <Link to="/criterios" className="text-accent underline">Critérios</Link>.
           </p>
-        </section>
-        {!comPercentis && (
-          <p className="mt-2 max-w-3xl">
-            Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Abra a revista e digite o percentil para ver o estrato. As de sociedades científicas da área já mostram estimativa, porque têm ajuste próprio.
-          </p>
-        )}
-      </div>
+        }
+      />
+      {!comPercentis && (
+        <p className="max-w-3xl">
+          Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Abra a revista e digite o percentil para ver o estrato. As de sociedades científicas da área já mostram estimativa, porque têm ajuste próprio.
+        </p>
+      )}
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="space-y-4 rounded-lg border border-line border-t-4 border-t-[var(--m1)] bg-surface p-4">
         <div className="grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
@@ -210,7 +212,7 @@ export function Busca() {
       {lista.length ? (
         <div className="overflow-clip rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
-            <thead style={{ top: alturas.tabela }} className="sticky z-10 bg-surface2 text-sm shadow-[0_1px_0_var(--line)]">
+            <thead style={{ top: alturas.tabela }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
                 <th scope="col" className="hidden px-3 py-2 lg:table-cell">Aderência</th>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
+import { Quadro } from '../components/Quadro';
 import { ciber, DOC_AREA, eventos, programas, revistas } from '../lib/dados';
 import { LinkEvento } from './Eventos';
 
@@ -20,12 +21,19 @@ export function Ciberseguranca() {
   }, []);
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold">Cibersegurança</h1>
-        <p className="mt-1 max-w-3xl">
-          Onde estudar e onde publicar sobre segurança da informação, criptografia e privacidade em Engenharias IV. É uma seleção deste site, pelo nome e pelo escopo, e não esgota o tema.
-        </p>
-      </div>
+      <Quadro
+        titulo="Cibersegurança"
+        apresentacao="Onde estudar e onde publicar sobre segurança da informação, criptografia e privacidade em Engenharias IV. É uma seleção deste site, pelo nome e pelo escopo, e não esgota o tema."
+        esquerda={
+          <>
+            <h2 className="font-semibold">Eventos não têm estrato na área</h2>
+            <p>
+              O <a href={DOC_AREA} className="text-accent underline">Documento de Área</a> valoriza os organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de classificação.
+            </p>
+          </>
+        }
+        direita={<InformarErro assunto="página de cibersegurança" />}
+      />
 
       <Secao id="programas" titulo="Programas com linha de pesquisa no tema" nota="Linhas e áreas de concentração com projeto informado à CAPES em 2024. A nota é do programa inteiro, não da linha.">
         <Programas itens={cursos.filter((c) => c.linha)} />
@@ -83,13 +91,6 @@ export function Ciberseguranca() {
           ))}
         </ul>
       </Secao>
-
-      <div className="max-w-3xl space-y-2">
-        <p className="text-sm text-muted">
-          <strong>Eventos não têm estrato na área.</strong> O <a href={DOC_AREA} className="underline">Documento de Área</a> valoriza os organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de classificação.
-        </p>
-        <InformarErro assunto="página de cibersegurança" />
-      </div>
     </div>
   );
 }

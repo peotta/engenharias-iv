@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import { InformarErro } from '../components/InformarErro';
+import { Quadro } from '../components/Quadro';
 import { DOC_AREA, eventos, semAcento, type Evento } from '../lib/dados';
+import { useAlturaTopo } from '../lib/useAlturaTopo';
 
 const LINK: Record<string, string> = { evento: 'Site do evento', sociedade: 'Site da organização', anais: 'Anais' };
 const campo = 'mt-1 min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base font-normal';
@@ -22,6 +25,7 @@ export function LinkEvento({ e }: { e: Evento }) {
 const LOTE = 50;
 
 export function Eventos() {
+  const topo = useAlturaTopo();
   const [busca, setBusca] = useState('');
   const [ordem, setOrdem] = useState('registros');
   const [abrangencia, setAbrangencia] = useState('');
@@ -40,13 +44,19 @@ export function Eventos() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold">Eventos</h1>
-        <p className="mt-1 max-w-3xl">{eventos.length} eventos científicos em que 5 ou mais programas de Engenharias IV publicaram entre 2021 e 2024.</p>
-        <p className="mt-2 max-w-3xl">
-          <strong>Eventos não têm estrato na área.</strong> O <a href={DOC_AREA} className="text-accent underline">Documento de Área</a> valoriza os organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de classificação.
-        </p>
-      </div>
+      <Quadro
+        titulo="Eventos"
+        apresentacao={`${eventos.length} eventos científicos em que 5 ou mais programas de Engenharias IV publicaram entre 2021 e 2024.`}
+        esquerda={
+          <>
+            <h2 className="font-semibold">Eventos não têm estrato na área</h2>
+            <p>
+              O <a href={DOC_AREA} className="text-accent underline">Documento de Área</a> valoriza os organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de classificação.
+            </p>
+          </>
+        }
+        direita={<InformarErro assunto="lista de eventos" />}
+      />
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="grid gap-4 rounded-lg border border-line bg-surface p-4 md:grid-cols-[2fr_1fr_1fr]">
         <label className="block font-semibold">
@@ -72,9 +82,9 @@ export function Eventos() {
       <p role="status">{lista.length} {lista.length === 1 ? 'evento' : 'eventos'}</p>
 
       {lista.length ? (
-        <div className="overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="overflow-clip rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
-            <thead className="bg-surface2 text-sm">
+            <thead style={{ top: topo }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Evento</th>
                 <th scope="col" className="hidden px-3 py-2 lg:table-cell">Abrangência</th>

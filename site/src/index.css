@@ -78,6 +78,11 @@ body {
   outline-offset: 2px;
 }
 
+/* Pinta o cabeçalho azul como faixa única, sem frestas claras entre as colunas. */
+thead {
+  box-shadow: inset 0 0 0 100vmax var(--brand);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

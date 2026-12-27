@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Simulador } from '../components/Simulador';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
+import { Quadro } from '../components/Quadro';
 import { comPercentis, DOC_AREA, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, programas, revistas, textoAderencia } from '../lib/dados';
 
 export function NaoEncontrada() {
@@ -42,17 +43,20 @@ export function Ficha() {
       <Link to="/" className="inline-block font-semibold text-accent underline-offset-2 hover:underline">
         Todas as revistas
       </Link>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <h1 className="max-w-3xl text-2xl font-bold">{r.nome}</h1>
-        <dl className="flex gap-5">
-          {([['Percentil', r.estratoA], ['Estimativa', r.estratoE]] as const).slice(comPercentis ? 0 : 1).map(([t, v]) => (
-            <div key={t}>
-              <dt className="mb-1 text-sm text-muted">{t}</dt>
-              <dd><Estrato valor={v} grande /></dd>
-            </div>
-          ))}
-        </dl>
-      </header>
+      <Quadro
+        titulo={r.nome}
+        apresentacao={[r.subarea, r.sociedade].filter(Boolean).join(' · ')}
+        lado={
+          <dl className="flex gap-5">
+            {([['Percentil', r.estratoA], ['Estimativa', r.estratoE]] as const).slice(comPercentis ? 0 : 1).map(([t, v]) => (
+              <div key={t}>
+                <dt className="mb-1 text-sm text-muted">{t}</dt>
+                <dd><Estrato valor={v} grande /></dd>
+              </div>
+            ))}
+          </dl>
+        }
+      />
 
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
         <section aria-labelledby="conta">
@@ -111,7 +115,7 @@ export function Ficha() {
             <Dados titulo="Uso na área, 2021 a 2024" linhas={uso} />
             <table className="mt-3 w-full border-collapse rounded-lg border border-line bg-surface text-center tabular-nums">
               <caption className="mb-1 text-left text-sm text-muted">Registros por ano</caption>
-              <thead className="bg-surface2 text-sm">
+              <thead className="bg-brand text-white text-sm">
                 <tr>{Object.keys(r.anos).map((a) => <th key={a} scope="col" className="py-1.5">{a}</th>)}</tr>
               </thead>
               <tbody>

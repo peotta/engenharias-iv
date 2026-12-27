@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
+import { InformarErro } from '../components/InformarErro';
+import { Quadro } from '../components/Quadro';
 import { comPercentis, cortes, DOC_AREA, LISTA_SCOPUS, niveis, quartil } from '../lib/dados';
 
 const ORIGEM = [
@@ -18,18 +20,28 @@ export function Criterios() {
   }, []);
   const n = (v: number) => v.toLocaleString('pt-BR');
   return (
-    <div className="max-w-3xl space-y-8">
-      <section>
-        <h1 className="text-2xl font-bold">Critérios</h1>
-        <p className="mt-2">
-          A CAPES deixou de publicar uma lista de estratos por revista. No ciclo 2025-2028, quem recebe estrato é o artigo, e cada área define os próprios ajustes. Esta página resume o que diz o{' '}
-          <a href={DOC_AREA} className="text-accent underline">Documento de Área de Engenharias IV</a> e mostra como a estimativa é calculada. Vale para qualquer programa da área.
-        </p>
-      </section>
+    <div className="space-y-8">
+      <Quadro
+        titulo="Critérios"
+        apresentacao={
+          <p>
+            A CAPES deixou de publicar uma lista de estratos por revista. No ciclo 2025-2028, quem recebe estrato é o artigo, e cada área define os próprios ajustes. Esta página resume o que diz o{' '}
+            <a href={DOC_AREA} className="underline">Documento de Área de Engenharias IV</a> e mostra como a estimativa é calculada. Vale para qualquer programa da área.
+          </p>
+        }
+        esquerda={
+          <>
+            <h2 className="font-semibold">Q, A e E são estimativas deste site</h2>
+            <p>São calculadas a partir dos percentis do JCR e do Scopus. Não são classificação oficial da CAPES: a decisão final é da comissão da área.</p>
+          </>
+        }
+        direita={<InformarErro assunto="página de critérios" />}
+      />
 
+      <div className="max-w-3xl space-y-8">
       <section>
         <h2 className="text-xl font-bold">De onde vem cada número</h2>
-        <p className="mt-2">O fator de impacto e os percentis vêm prontos do JCR e do Scopus. <strong>Q, A e E são estimativas deste site</strong>, calculadas a partir desses percentis. Não são classificação oficial da CAPES: a decisão final é da comissão da área.</p>
+        <p className="mt-2">O fator de impacto e os percentis vêm prontos do JCR e do Scopus.</p>
         <dl className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
           {ORIGEM.map(([nome, fonte, conta]) => (
             <div key={nome} className="px-4 py-2.5 sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
@@ -53,7 +65,7 @@ export function Criterios() {
         <p className="mt-2">O Documento de Área não lista os cortes. A estimativa usa os do Qualis 2017-2020 e o maior percentil entre Scopus e JCR, como naquele ciclo.</p>
         <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse text-left">
-            <thead className="bg-surface2 text-sm">
+            <thead className="bg-brand text-white text-sm">
               <tr><th scope="col" className="px-4 py-2">Estrato</th><th scope="col" className="px-4 py-2">Percentil</th><th scope="col" className="px-4 py-2">Quartil</th></tr>
             </thead>
             <tbody>
@@ -112,6 +124,7 @@ export function Criterios() {
         <h2 className="text-xl font-bold">Eventos e Congressos</h2>
         <p className="mt-2">O Documento de Área valoriza eventos organizados por sociedades científicas (seção 7.2, pág. 48), mas não traz regra de estrato para eles. Por isso este site não atribui estrato a eventos. Veja os <Link to="/eventos" className="text-accent underline">eventos mais usados pela área</Link>.</p>
       </section>
+      </div>
     </div>
   );
 }

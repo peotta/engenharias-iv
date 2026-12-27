@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
+import { Quadro } from '../components/Quadro';
 import { mudanca, programas, revistas } from '../lib/dados';
 import { NaoEncontrada } from './Ficha';
 
@@ -40,17 +41,21 @@ export function Programa() {
       <Link to="/programas" className="inline-block font-semibold text-accent underline-offset-2 hover:underline">
         Todos os programas
       </Link>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-3xl">
-          <h1 className="text-2xl font-bold">{p.sigla}: {p.nome}</h1>
-          <p className="mt-1">{p.ies}{p.associativo && ', coordenadora de programa em forma associativa'}</p>
-          <p className="text-muted">{p.nivel}</p>
-        </div>
-        <div className="text-center">
-          <p className="mb-1 text-sm text-muted">Nota CAPES</p>
-          <Nota n={p.nota} grande />
-        </div>
-      </header>
+      <Quadro
+        titulo={`${p.sigla}: ${p.nome}`}
+        apresentacao={
+          <>
+            <p>{p.ies}{p.associativo && ', coordenadora de programa em forma associativa'}</p>
+            <p>{p.nivel}</p>
+          </>
+        }
+        lado={
+          <>
+            <p className="mb-1 text-sm text-muted">Nota CAPES</p>
+            <Nota n={p.nota} grande />
+          </>
+        }
+      />
 
       {p.aviso && <p className="rounded-lg border border-warn bg-surface p-4"><strong className="text-warn">Atenção:</strong> {p.aviso}</p>}
 
@@ -88,7 +93,7 @@ export function Programa() {
               </p>
               <div className={caixa}>
                 <table className="w-full border-collapse text-left">
-                  <thead className="bg-surface2 text-sm">
+                  <thead className="bg-brand text-white text-sm">
                     <tr>
                       <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
                       <th scope="col" className="px-2 py-2 text-center">Registros</th>
@@ -116,7 +121,7 @@ export function Programa() {
             <h2 className="mb-3 text-xl font-bold">Alunos em 2024</h2>
             <div className={`${caixa} overflow-x-auto`}>
               <table className="w-full border-collapse text-center tabular-nums">
-                <thead className="bg-surface2 text-sm">
+                <thead className="bg-brand text-white text-sm">
                   <tr>
                     <th scope="col" className="px-3 py-2 text-left">Curso</th>
                     <th scope="col" className="px-2 py-2">Novos</th>
