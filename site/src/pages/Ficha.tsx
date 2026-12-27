@@ -67,7 +67,7 @@ export function Ficha() {
               ))}
             </ol>
           ) : (
-            <p>O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui.</p>
+            <p>{comPercentis ? 'Esta revista não tem percentil no Scopus nem no JCR, segundo consulta de dezembro de 2026. Sem percentil e sem ajuste da área, não há como estimar o estrato. Revistas novas podem ganhar percentil nas próximas edições.' : 'O estrato desta revista depende do percentil no Scopus ou no JCR, que é licenciado e não aparece aqui.'}</p>
           )}
           {!r.estratoA && <Simulador key={r.id} piso={r.piso} />}
           {r.alertas.length > 0 && (

@@ -7,9 +7,9 @@ const ORIGEM = [
   ['Fator de impacto', 'Journal Citation Reports (JCR), da Clarivate, edição com dados de 2025.', 'O JCR divide as citações recebidas em 2025 pelos artigos que a revista publicou em 2023 e 2024 pelo número desses artigos. Serve de consulta e não entra na conta do estrato, porque varia muito entre áreas.'],
   ['JCR', 'Percentil do fator de impacto, no mesmo JCR.', 'Mostra a posição da revista dentro da categoria. Se ela está em mais de uma, vale o maior percentil.'],
   ['Scopus', 'Percentil do CiteScore, da Elsevier.', 'Mesma ideia do JCR, com a base Scopus. Também vale o maior percentil entre as categorias.'],
-  ['Q', 'Calculado neste site.', 'Usa o maior percentil entre Scopus e JCR: Q1 a partir de 75, Q2 a partir de 50, Q3 a partir de 25 e Q4 abaixo disso. Pode diferir do quartil publicado pelo JCR ou pelo Scopus.'],
-  ['A', 'Calculado neste site.', 'Usa o mesmo percentil, dividido em oito faixas (item 1).'],
-  ['E', 'Calculado neste site.', 'Parte do estrato A e aplica os ajustes da área (item 2).'],
+  ['Q', 'Estimativa deste site, a partir do maior percentil entre Scopus e JCR.', 'Q1 a partir de 75, Q2 a partir de 50, Q3 a partir de 25 e Q4 abaixo disso. O JCR e o Scopus publicam quartis próprios, por categoria, que podem ser diferentes deste.'],
+  ['A', 'Estimativa deste site, pelos cortes do Qualis 2017-2020.', 'Usa o mesmo percentil, dividido em oito faixas (item 1). A CAPES não publica estratos por revista neste ciclo.'],
+  ['E', 'Estimativa deste site, pelos ajustes do Documento de Área (seção 7.1, pág. 31).', 'Parte do estrato A e aplica os ajustes da área (item 2).'],
 ];
 
 export function Criterios() {
@@ -29,6 +29,7 @@ export function Criterios() {
 
       <section>
         <h2 className="text-xl font-bold">De onde vem cada número</h2>
+        <p className="mt-2">O fator de impacto e os percentis vêm prontos do JCR e do Scopus. <strong>Q, A e E são estimativas deste site</strong>, calculadas a partir desses percentis. Não são classificação oficial da CAPES: a decisão final é da comissão da área.</p>
         <dl className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
           {ORIGEM.map(([nome, fonte, conta]) => (
             <div key={nome} className="px-4 py-2.5 sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">

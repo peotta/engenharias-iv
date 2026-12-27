@@ -1,4 +1,4 @@
-"""Coleta no Scopus o maior percentil do CiteScore das revistas usadas por 3 ou mais programas.
+"""Coleta no Scopus o maior percentil do CiteScore das revistas do site e das usadas por 3 ou mais programas.
 
 Uso:
     python coleta/percentis_scopus.py            amostra de 5 revistas
@@ -84,7 +84,10 @@ def salvar(feitos):
 def main():
     todas = "--todas" in sys.argv
     with open(RAIZ / "dados" / "revistas.csv", encoding="utf-8", newline="") as f:
-        revistas = [r["ISSN"].split(", ") for r in csv.DictReader(f) if int(r["Programas"]) >= MIN_PROGRAMAS]
+        linhas = list(csv.DictReader(f))
+    with open(RAIZ / "dados" / "aderentes.csv", encoding="utf-8", newline="") as f:
+        aderentes = {a["ISSN"] for a in csv.DictReader(f)}
+    revistas = [r["ISSN"].split(", ") for r in linhas if int(r["Programas"]) >= MIN_PROGRAMAS or r["ISSN"] in aderentes]
     alvo = revistas if todas else revistas[:AMOSTRA]
     feitos = json.loads(DESTINO.read_text(encoding="utf-8")) if DESTINO.exists() else {}
     chave = ler_chave()
