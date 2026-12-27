@@ -1,0 +1,120 @@
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { Estrato } from '../components/Estrato';
+import { DOC_AREA, pct, revistas, textoAderencia } from '../lib/dados';
+
+export function NaoEncontrada() {
+  return (
+    <div className="space-y-3">
+      <h1 className="text-2xl font-bold">Página não encontrada</h1>
+      <Link to="/" className="font-semibold text-accent underline">
+        Ver todas as revistas
+      </Link>
+    </div>
+  );
+}
+
+export function Ficha() {
+  const { id } = useParams();
+  const r = revistas.find((x) => x.id === id);
+  useEffect(() => {
+    if (r) document.title = `${r.nome} | Engenharias IV`;
+  }, [r]);
+  if (!r) return <NaoEncontrada />;
+
+  const linhas: [string, string][] = [
+    ['ISSN', r.issn.join(', ')],
+    ['Subárea', r.subarea],
+    ['Aderência', textoAderencia(r.aderente)],
+    ['Sociedade da área', r.sociedade || 'Nenhuma identificada'],
+  ];
+  const uso: [string, string][] = [
+    ['Registros de artigos', r.registros.toLocaleString('pt-BR')],
+    ['Artigos distintos', r.distintos.toLocaleString('pt-BR')],
+    ['Programas que publicaram', `${r.programas} de 97`],
+    ['Uso pela área', `${pct(r)} dos ${r.brasil.toLocaleString('pt-BR')} registros do país`],
+  ];
+
+  return (
+    <article className="space-y-6">
+      <Link to="/" className="inline-block font-semibold text-accent underline-offset-2 hover:underline">
+        Todas as revistas
+      </Link>
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <h1 className="max-w-3xl text-2xl font-bold">{r.nome}</h1>
+        <dl className="flex gap-5">
+          {([['Percentil', r.estratoA], ['Estimativa', r.estratoE]] as const).map(([t, v]) => (
+            <div key={t}>
+              <dt className="mb-1 text-sm text-muted">{t}</dt>
+              <dd><Estrato valor={v} grande /></dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+        <section aria-labelledby="conta">
+          <h2 id="conta" className="mb-3 text-xl font-bold">Como chegamos aqui</h2>
+          {r.passos.length ? (
+            <ol className="divide-y divide-line rounded-lg border border-line bg-surface">
+              {r.passos.map((p, i) => (
+                <li key={p.titulo} className="p-4">
+                  <h3 className="font-semibold">{i + 1}. {p.titulo}</h3>
+                  <p className="mt-1">{p.detalhe}</p>
+                  <p className="mt-1 text-sm text-muted">{p.fonte}</p>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p>Faltam dados para estimar o estrato desta revista.</p>
+          )}
+          {r.alertas.length > 0 && (
+            <div className="mt-4 rounded-lg border border-warn bg-surface p-4">
+              <h3 className="font-semibold text-warn">Atenção</h3>
+              <ul className="mt-1 list-disc pl-5">
+                {r.alertas.map((a) => <li key={a}>{a}</li>)}
+              </ul>
+            </div>
+          )}
+          <p className="mt-4 text-sm">
+            Veja os <Link to="/criterios" className="text-accent underline">critérios e interpretações</Link> ou o{' '}
+            <a href={DOC_AREA} className="text-accent underline">Documento de Área</a>.
+          </p>
+        </section>
+
+        <div className="space-y-6">
+          <Dados titulo="Sobre a revista" linhas={linhas} />
+          <section>
+            <Dados titulo="Uso na área, 2021 a 2024" linhas={uso} />
+            <table className="mt-3 w-full border-collapse rounded-lg border border-line bg-surface text-center tabular-nums">
+              <caption className="mb-1 text-left text-sm text-muted">Registros por ano</caption>
+              <thead className="bg-surface2 text-sm">
+                <tr>{Object.keys(r.anos).map((a) => <th key={a} scope="col" className="py-1.5">{a}</th>)}</tr>
+              </thead>
+              <tbody>
+                <tr>{Object.entries(r.anos).map(([a, n]) => <td key={a} className="py-2">{n}</td>)}</tr>
+              </tbody>
+            </table>
+            <p className="mt-2 text-sm text-muted">Fonte: dados abertos da CAPES. Um artigo com autores de dois programas gera dois registros.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Dados({ titulo, linhas }: { titulo: string; linhas: [string, string][] }) {
+  return (
+    <section>
+      <h2 className="mb-3 text-xl font-bold">{titulo}</h2>
+      <dl className="divide-y divide-line rounded-lg border border-line bg-surface">
+        {linhas.map(([t, v]) => (
+          <div key={t} className="flex flex-wrap justify-between gap-x-4 px-4 py-2.5">
+            <dt className="text-muted">{t}</dt>
+            <dd className="font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}

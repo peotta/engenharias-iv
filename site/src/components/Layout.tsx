@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
+
+export function Layout() {
+  const [escuro, setEscuro] = useState(() => document.documentElement.classList.contains('dark'));
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+
+  function alternar() {
+    const novo = !escuro;
+    setEscuro(novo);
+    document.documentElement.classList.toggle('dark', novo);
+    try {
+      localStorage.setItem('eng4-tema', novo ? 'escuro' : 'claro');
+    } catch {
+      /* sem armazenamento */
+    }
+  }
+
+  const aba = ({ isActive }: { isActive: boolean }) => `rounded-lg px-3 py-1 font-semibold hover:bg-white/10 ${isActive ? 'underline underline-offset-4' : ''}`;
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#conteudo"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('conteudo')?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+      >
+        Pular para o conteúdo
+      </a>
+      <header className="bg-brand text-white">
+        <div className="mx-auto flex max-w-[80rem] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
+          <Link to="/" className="text-lg font-bold leading-tight">
+            Engenharias IV
+            <span className="block text-sm font-normal opacity-80">Periódicos no ciclo CAPES 2025-2028</span>
+          </Link>
+          <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 sm:ml-auto">
+            <NavLink to="/" end className={aba}>
+              Revistas
+            </NavLink>
+            <NavLink to="/criterios" className={aba}>
+              Critérios
+            </NavLink>
+            <button type="button" onClick={alternar} className="ml-1 min-h-9 rounded-lg border border-white/40 px-3 font-semibold hover:bg-white/10">
+              Tema: {escuro ? 'escuro' : 'claro'}
+            </button>
+          </nav>
+        </div>
+      </header>
+      <p className="border-b border-line bg-surface2 px-4 py-2 text-center text-sm">
+        <strong>Protótipo com estimativas não oficiais.</strong> A classificação final cabe à comissão da área.
+      </p>
+      <main id="conteudo" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[80rem] flex-1 px-4 py-6 outline-none">
+        <Outlet />
+      </main>
+      <footer className="border-t border-line bg-surface">
+        <p className="mx-auto max-w-[80rem] px-4 py-4 text-sm text-muted">
+          Projeto independente de Prof. Dr. Laerte Peotta de Melo, sem vínculo com a CAPES. Inspirado no{' '}
+          <a className="underline" href="https://qualiscomp.com/">
+            QualisComp
+          </a>
+          , de Computação.
+        </p>
+      </footer>
+    </div>
+  );
+}
