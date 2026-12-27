@@ -25,7 +25,7 @@ export function Ficha() {
 
   const linhas: [string, string][] = [
     ['ISSN', r.issn.join(', ')],
-    ['Subárea', r.subarea || 'Não definida'],
+    ['Subárea (classificação do site)', r.subarea || 'Não definida'],
     ['Aderência (2021-2024)', textoAderencia(r.aderente)],
     ['Sociedade da área', r.sociedade || 'Nenhuma identificada'],
   ];

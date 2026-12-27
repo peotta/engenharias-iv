@@ -25,7 +25,9 @@ API = "https://api.openalex.org/sources"
 LOTE = 40
 EDITORAS = ("elsevier.com", "sciencedirect.com", "springer.com", "wiley.com", "ieee.org", "tandfonline.com", "hindawi.com", "sagepub.com",
             "iop.org", "mdpi.com", "frontiersin.org", "computer.org", "comsoc.org", "degruyter.com", "siam.org", "nature.com", "acm.org",
-            "cambridge.org", "aip.org", "spiedigitallibrary.org", "scielo.br", "inderscience.com")
+            "cambridge.org", "aip.org", "spiedigitallibrary.org", "scielo.br", "inderscience.com", "optica.org", "asme.org", "liebertpub.com",
+            "worldscientific.com", "aiaa.org", "emerald.com", "nowpublishers.com", "jmir.org", "edpsciences.org", "mit.edu", "annualreviews.org",
+            "rsc.org", "scirp.org", "peerj.com", "igi-global.com", "jpier.org", "ieee-pes.org", "set.org.br", "utb.edu.co", "aemjournal.org")
 AGENTE = {"User-Agent": "Mozilla/5.0 (compatible; verificador-de-links)"}
 
 
@@ -88,6 +90,11 @@ def main():
     print(f"{len(revistas)} revistas, {len(itens)} com endereço", flush=True)
     with ThreadPoolExecutor(24) as ex:
         situacao = list(ex.map(testar, itens))
+    # Segunda tentativa, com menos conexões: servidor lento não derruba um link bom.
+    refazer = [n for n, s in enumerate(situacao) if s in ("falhou", "conferir")]
+    with ThreadPoolExecutor(6) as ex:
+        for n, s in zip(refazer, ex.map(testar, [itens[n] for n in refazer])):
+            situacao[n] = s
     with open(DADOS / "links.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["ISSN", "Revista", "Site", "Situação", "Origem"])

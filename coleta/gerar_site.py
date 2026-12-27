@@ -45,6 +45,8 @@ def main():
         else:
             faltam.append(c["issn"])
     sites = {x["ISSN"]: x["Site"] for x in ler("links.csv") if x["Situação"] in ("ok", "editora")}
+    # Classificação do site pelo título e escopo: serve ao filtro e não altera o estrato.
+    subareas = {i: x["Subárea"] for x in ler("subareas.csv") for i in por_issn.get(x["ISSN"], {"ISSN": x["ISSN"]})["ISSN"].split(", ")}
     vazia = {"subarea": "", "sociedade": "", "base_nacional": "", "area_afim": ""}
     for r in ler("revistas.csv"):
         if r["ISSN"] not in aderentes and r["ISSN"] not in curadoria:
@@ -66,7 +68,7 @@ def main():
         indicadores = {"percentis": {"scopus": p.get("scopus"), "jcr": p.get("jcr"), "fator": p.get("fator")}} if p else {}
         saida.append({
             **indicadores,
-            "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"],
+            "id": ident, "nome": NOMES.get(ident) or limpar(r["Revista"]), "issn": r["ISSN"].split(", "), "subarea": c["subarea"] or subareas.get(r["ISSN"].split(", ")[0], ""),
             "site": sites.get(r["ISSN"].split(", ")[0]),
             "sociedade": c["sociedade"], "aderente": ajustes["aderente"], "piso": int(piso[1]) if piso else None,
             "registros": int(r["Registros"]), "distintos": int(r["Artigos distintos"]), "programas": int(r["Programas"]),

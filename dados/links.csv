@@ -1,33 +1,35 @@
 ISSN,Revista,Site,Situação,Origem
-0001-4966,Journal of the Acoustical Society of America,http://asadl.org/jasa,conferir,OpenAlex
+0001-4966,Journal of the Acoustical Society of America,https://pubs.aip.org/asa/jasa,editora,manual
 0003-4347,Annales des Telecommunications/Annals of Telecommunications,https://www.springer.com/journal/12243,editora,OpenAlex
 0005-1098,Automatica,https://www.journals.elsevier.com/automatica,editora,OpenAlex
 0006-3398,Biomedical Engineering,https://www.springer.com/journal/10527,editora,OpenAlex
 0010-4825,Computers in Biology and Medicine,https://www.journals.elsevier.com/computers-in-biology-and-medicine,editora,OpenAlex
-0013-5194,Electronics Letters,http://www.theiet.org/eletters,conferir,OpenAlex
+0013-5194,Electronics Letters,https://ietresearch.onlinelibrary.wiley.com/journal/1350911X,editora,manual
 0016-0032,Journal of the Franklin Institute,https://www.journals.elsevier.com/journal-of-the-franklin-institute,editora,OpenAlex
-0018-9197,IEEE Journal of Quantum Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=3,falhou,OpenAlex
+0018-9197,IEEE Journal of Quantum Electronics,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=3,ok,manual
 0018-9219,Proceedings of the IEEE,http://proceedingsoftheieee.ieee.org/,ok,OpenAlex
-0018-926X,IEEE Transactions on Antennas and Propagation,http://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=8,editora,OpenAlex
+0018-926X,IEEE Transactions on Antennas and Propagation,http://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=8,ok,OpenAlex
 0018-9286,IEEE Transactions on Automatic Control,http://ieeexplore.ieee.org/servlet/opac?punumber=9,ok,OpenAlex
 0018-9294,IEEE Transactions on Biomedical Engineering,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10,ok,OpenAlex
-0018-9316,IEEE Transactions on Broadcasting,http://ieeexplore.ieee.org/servlet/opac?punumber=11,ok,OpenAlex
-0018-9359,IEEE Transactions on Education,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=13,ok,manual
+0018-9316,IEEE Transactions on Broadcasting,http://ieeexplore.ieee.org/servlet/opac?punumber=11,editora,OpenAlex
+0018-9359,IEEE Transactions on Education,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=13,editora,manual
 0018-9375,IEEE Transactions on Electromagnetic Compatibility,http://books.google.com/books?id=fWI7AAAAMAAJ,ok,OpenAlex
 0018-9383,IEEE Transactions on Electron Devices,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=16,ok,manual
-0018-9448,IEEE Transactions on Information Theory,http://www.comm.utoronto.ca/trans-it/,conferir,OpenAlex
+0018-9448,IEEE Transactions on Information Theory,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=18,ok,manual
 0018-9456,IEEE Transactions on Instrumentation and Measurement,http://ieeexplore.ieee.org/servlet/opac?punumber=19,ok,OpenAlex
 0018-9464,IEEE Transactions on Magnetics,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=20,ok,OpenAlex
 0018-9480,IEEE Transactions on Microwave Theory and Techniques,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=22,ok,manual
 0018-9499,IEEE Transactions on Nuclear Science,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=23,ok,OpenAlex
 0018-9529,IEEE Transactions on Reliability,http://ieeexplore.ieee.org/servlet/opac?punumber=24,ok,OpenAlex
+0018-9545,IEEE Transactions on Vehicular Technology,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=25,ok,manual
 0019-0578,ISA Transactions,https://www.journals.elsevier.com/isa-transactions,editora,OpenAlex
 0020-0255,Information Sciences,https://www.journals.elsevier.com/information-sciences,editora,OpenAlex
 0020-2940,Measurement and Control (United Kingdom),https://us.sagepub.com/en-us/nam/journal/measurement-and-control,editora,OpenAlex
 0020-7179,International Journal of Control,https://www.tandfonline.com/toc/tcon20/current,editora,OpenAlex
 0020-7209,International Journal of Electrical Engineering and Education,https://us.sagepub.com/en-us/nam/journal/international-journal-electrical-engineering-education,editora,OpenAlex
 0020-7217,International Journal of Electronics,https://www.tandfonline.com/toc/tetn20/current,editora,OpenAlex
-0022-0434,"Journal of Dynamic Systems, Measurement and Control",https://sanad.iau.ir/en/Journal/jadsc,conferir,OpenAlex
+0022-0434,"Journal of Dynamic Systems, Measurement and Control",https://asmedigitalcollection.asme.org/dynamicsystems,editora,manual
+0026-2692,Microelectronics Journal,https://www.sciencedirect.com/journal/microelectronics-journal,editora,manual
 0026-2714,Microelectronics Reliability,https://www.journals.elsevier.com/microelectronics-reliability,editora,OpenAlex
 0028-1522,"Navigation, Journal of the Institute of Navigation",https://onlinelibrary.wiley.com/journal/21614296,editora,OpenAlex
 0030-3992,Optics and Laser Technology,https://www.journals.elsevier.com/optics-and-laser-technology,editora,OpenAlex
@@ -50,6 +52,7 @@ ISSN,Revista,Site,Situação,Origem
 0096-3003,Applied Mathematics and Computation,https://www.journals.elsevier.com/applied-mathematics-and-computation,editora,OpenAlex
 0098-3063,IEEE Transactions on Consumer Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=30,ok,OpenAlex
 0098-9886,International Journal of Circuit Theory and Applications,https://onlinelibrary.wiley.com/journal/1097007X,editora,OpenAlex
+0100-2104,Eletricidade Moderna,https://www.arandanet.com.br/revista/em,ok,manual
 0140-0118,Medical and Biological Engineering and Computing,https://www.springer.com/biomed/human+physiology/journal/11517,editora,OpenAlex
 0140-3664,Computer Communications,https://www.journals.elsevier.com/computer-communications,editora,OpenAlex
 0141-9331,Microprocessors and Microsystems,https://www.journals.elsevier.com/microprocessors-and-microsystems,editora,OpenAlex
@@ -57,7 +60,7 @@ ISSN,Revista,Site,Situação,Origem
 0142-3312,Transactions of the Institute of Measurement and Control,http://www.sagepub.com/journals/Journal201831/title,editora,OpenAlex
 0143-2087,Optimal Control Applications and Methods,https://onlinelibrary.wiley.com/journal/10991514,editora,OpenAlex
 0143-8166,Optics and Lasers in Engineering,https://www.journals.elsevier.com/optics-and-lasers-in-engineering,editora,OpenAlex
-0146-9592,Optics Letters,http://www.opticsinfobase.org/ol/,conferir,OpenAlex
+0146-9592,Optics Letters,https://opg.optica.org/ol/home.cfm,editora,manual
 0160-564X,Artificial Organs,https://onlinelibrary.wiley.com/journal/15251594,editora,OpenAlex
 0161-7346,Ultrasonic Imaging,https://us.sagepub.com/en-us/nam/journal/ultrasonic-imaging,editora,OpenAlex
 0163-6804,IEEE Communications Magazine,http://www.comsoc.org/commag,ok,OpenAlex
@@ -70,14 +73,15 @@ ISSN,Revista,Site,Situação,Origem
 0167-9473,Computational Statistics and Data Analysis,https://www.journals.elsevier.com/computational-statistics-and-data-analysis,editora,OpenAlex
 0169-1864,Advanced Robotics,https://www.tandfonline.com/toc/tadr20/current,editora,OpenAlex
 0169-2607,Computer Methods and Programs in Biomedicine,https://www.journals.elsevier.com/computer-methods-and-programs-in-biomedicine,editora,OpenAlex
+0171-8096,Technisches Messen,https://www.degruyter.com/journal/key/teme/html,ok,manual
 0196-2892,IEEE Transactions on Geoscience and Remote Sensing,http://ieeexplore.ieee.org/servlet/opac?punumber=36,ok,OpenAlex
 0196-8092,Lasers in Surgery and Medicine,https://onlinelibrary.wiley.com/journal/10969101,editora,OpenAlex
-0218-1266,"Journal of Circuits, Systems and Computers",http://www.worldscinet.com/jcsc/jcsc.shtml,conferir,OpenAlex
+0218-1266,"Journal of Circuits, Systems and Computers",https://www.worldscientific.com/worldscinet/jcsc,editora,manual
 0263-2241,Measurement: Journal of the International Measurement Confederation,https://www.journals.elsevier.com/measurement,editora,OpenAlex
 0263-5747,Robotica,http://journals.cambridge.org/ROB,ok,OpenAlex
-0264-4401,"Engineering Computations (Swansea, Wales)",http://info.emeraldinsight.com/products/journals/journals.htm?id=ec,falhou,OpenAlex
+0264-4401,"Engineering Computations (Swansea, Wales)",https://www.emerald.com/insight/publication/issn/0264-4401,editora,manual
 0266-4720,Expert Systems,https://onlinelibrary.wiley.com/journal/15523934,editora,OpenAlex
-0268-1242,Semiconductor Science and Technology,http://iopscience.org/sst,conferir,OpenAlex
+0268-1242,Semiconductor Science and Technology,https://iopscience.iop.org/journal/0268-1242,ok,manual
 0268-8921,Lasers in Medical Science,https://www.springer.com/journal/10103,editora,OpenAlex
 0272-1732,IEEE Micro,http://www.computer.org/micro,editora,OpenAlex
 0278-0046,IEEE Transactions on Industrial Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=41,ok,OpenAlex
@@ -85,10 +89,11 @@ ISSN,Revista,Site,Situação,Origem
 0278-081X,"Circuits, Systems, and Signal Processing",https://www.springer.com/journal/34,editora,OpenAlex
 0278-6648,IEEE Potentials,http://ieeexplore.ieee.org/servlet/opac?punumber=45,ok,OpenAlex
 0301-5629,Ultrasound in Medicine and Biology,https://www.journals.elsevier.com/ultrasound-in-medicine-and-biology,editora,OpenAlex
-0305-6120,Circuit World,http://www.emeraldinsight.com/0305-6120.htm,conferir,OpenAlex
+0305-6120,Circuit World,https://www.emerald.com/insight/publication/issn/0305-6120,editora,manual
 0306-2619,Applied Energy,https://www.journals.elsevier.com/applied-energy,editora,OpenAlex
 0306-4379,Information Systems,https://www.journals.elsevier.com/information-systems,editora,OpenAlex
 0306-8919,Optical and Quantum Electronics,https://link.springer.com/journal/11082,editora,OpenAlex
+0332-1649,COMPEL - The International Journal for Computation and Mathematics in Electrical and Electronic Engineering,https://www.emerald.com/insight/publication/issn/0332-1649,editora,manual
 0360-5442,Energy,http://www.journals.elsevier.com/energy,editora,OpenAlex
 0360-8352,Computers and Industrial Engineering,https://www.journals.elsevier.com/computers-and-industrial-engineering,editora,OpenAlex
 0361-5235,Journal of Electronic Materials,https://www.springer.com/journal/11664,editora,OpenAlex
@@ -97,8 +102,9 @@ ISSN,Revista,Site,Situação,Origem
 0377-2063,IETE Journal of Research,https://www.tandfonline.com/toc/tijr20/current,editora,OpenAlex
 0378-7796,Electric Power Systems Research,https://www.journals.elsevier.com/electric-power-systems-research,editora,OpenAlex
 0379-3982,Tecnología En Marcha,https://revistas.tec.ac.cr/index.php/tec_marcha,ok,OpenAlex
+0731-5090,"Journal of Guidance, Control, and Dynamics",https://arc.aiaa.org/journal/jgcd,editora,manual
 0733-8716,IEEE Journal on Selected Areas in Communications,http://www.comsoc.org/jsac/,ok,OpenAlex
-0733-8724,Journal of Lightwave Technology,http://www.opticsinfobase.org/jlt/journal/JLT/about.cfm,conferir,OpenAlex
+0733-8724,Journal of Lightwave Technology,https://opg.optica.org/jlt/home.cfm,editora,manual
 0740-7459,IEEE Software,http://www.computer.org/software,editora,OpenAlex
 0741-3106,IEEE Electron Device Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=55,ok,OpenAlex
 0824-7935,Computational Intelligence,https://onlinelibrary.wiley.com/journal/14678640,editora,OpenAlex
@@ -106,10 +112,10 @@ ISSN,Revista,Site,Situação,Origem
 0883-9514,Applied Artificial Intelligence,http://www.tandfonline.com/action/journalInformation?journalCode=uaai20,editora,OpenAlex
 0885-6125,Machine Learning,http://www.springer.com/west/home/computer/artificial?SGWID=4-147-70-35726603-0,editora,OpenAlex
 0885-8950,IEEE Transactions on Power Systems,http://ieeexplore.ieee.org/servlet/opac?punumber=59,ok,OpenAlex
-0885-8969,IEEE Transactions on Energy Conversion,http://ieeexplore.ieee.org/servlet/opac?punumber=60,ok,OpenAlex
-0885-8977,IEEE Transactions on Power Delivery,http://ieeexplore.ieee.org/servlet/opac?punumber=61,editora,OpenAlex
+0885-8969,IEEE Transactions on Energy Conversion,http://ieeexplore.ieee.org/servlet/opac?punumber=60,editora,OpenAlex
+0885-8977,IEEE Transactions on Power Delivery,http://ieeexplore.ieee.org/servlet/opac?punumber=61,ok,OpenAlex
 0885-8985,IEEE Aerospace and Electronic Systems Magazine,http://ieeexplore.ieee.org/servlet/opac?punumber=62,ok,OpenAlex
-0885-8993,IEEE Transactions on Power Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=63,editora,OpenAlex
+0885-8993,IEEE Transactions on Power Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=63,ok,OpenAlex
 0888-3270,Mechanical Systems and Signal Processing,https://www.journals.elsevier.com/mechanical-systems-and-signal-processing,editora,OpenAlex
 0890-6327,International Journal of Adaptive Control and Signal Processing,https://onlinelibrary.wiley.com/journal/10991115,editora,OpenAlex
 0890-8044,IEEE Network,http://ieeexplore.ieee.org/servlet/opac?punumber=65,ok,OpenAlex
@@ -138,7 +144,7 @@ ISSN,Revista,Site,Situação,Origem
 0947-3580,European Journal of Control,https://www.journals.elsevier.com/european-journal-of-control,editora,OpenAlex
 0948-7921,Electrical Engineering,https://www.springer.com/journal/202,editora,OpenAlex
 0952-1976,Engineering Applications of Artificial Intelligence,https://www.journals.elsevier.com/engineering-applications-of-artificial-intelligence,editora,OpenAlex
-0957-0233,Measurement Science and Technology,http://iopscience.org/mst,conferir,OpenAlex
+0957-0233,Measurement Science and Technology,https://iopscience.iop.org/journal/0957-0233,ok,manual
 0957-4158,Mechatronics,https://www.journals.elsevier.com/mechatronics,editora,OpenAlex
 0957-4174,Expert Systems with Applications,https://www.journals.elsevier.com/expert-systems-with-applications,editora,OpenAlex
 0959-1524,Journal of Process Control,https://www.journals.elsevier.com/journal-of-process-control,editora,OpenAlex
@@ -151,26 +157,28 @@ ISSN,Revista,Site,Situação,Origem
 1025-5842,Computer Methods in Biomechanics and Biomedical Engineering,https://www.tandfonline.com/toc/gcmb20/current,editora,OpenAlex
 1029-4937,Optimization Methods and Software,https://www.tandfonline.com/toc/goms20/current,editora,OpenAlex
 1040-6190,Electricity Journal,https://www.journals.elsevier.com/the-electricity-journal,editora,OpenAlex
-1041-1135,IEEE Photonics Technology Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=68,ok,OpenAlex
+1041-1135,IEEE Photonics Technology Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=68,editora,OpenAlex
 1049-8923,International Journal of Robust and Nonlinear Control,https://onlinelibrary.wiley.com/journal/10991239,editora,OpenAlex
 1051-2004,Digital Signal Processing: A Review Journal,https://www.journals.elsevier.com/digital-signal-processing,editora,OpenAlex
-1051-8215,IEEE Transactions on Circuits and Systems for Video Technology,http://ieeexplore.ieee.org/servlet/opac?punumber=76,ok,OpenAlex
-1051-8223,IEEE Transactions on Applied Superconductivity,http://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=77,ok,OpenAlex
+1051-8215,IEEE Transactions on Circuits and Systems for Video Technology,http://ieeexplore.ieee.org/servlet/opac?punumber=76,editora,OpenAlex
+1051-8223,IEEE Transactions on Applied Superconductivity,http://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=77,editora,OpenAlex
 1053-587X,IEEE Transactions on Signal Processing,http://www.signalprocessingsociety.org/publications/periodicals/tsp/,ok,OpenAlex
 1053-5888,IEEE Signal Processing Magazine,http://ieeexplore.ieee.org/servlet/opac?punumber=79,ok,OpenAlex
-1054-4887,Applied Computational Electromagnetics Society Journal,http://ejournals.ebsco.com/direct.asp?JournalID=113668,conferir,OpenAlex
+1054-4887,Applied Computational Electromagnetics Society Journal,https://journals.riverpublishers.com/index.php/ACES,ok,manual
 1054-660X,Laser Physics,http://www.lasphys.com/lasphys/,ok,OpenAlex
-1057-7149,IEEE Transactions on Image Processing,http://ieeexplore.ieee.org/servlet/opac?punumber=83,editora,OpenAlex
+1057-7149,IEEE Transactions on Image Processing,http://ieeexplore.ieee.org/servlet/opac?punumber=83,ok,OpenAlex
 1057-7157,Journal of Microelectromechanical Systems,http://ieeexplore.ieee.org/servlet/opac?punumber=84,ok,OpenAlex
 1063-6536,IEEE Transactions on Control Systems Technology,http://www.ieeecss.org/publications/tcst,ok,OpenAlex
 1063-6706,IEEE Transactions on Fuzzy Systems,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=91,ok,manual
 1063-8210,IEEE Transactions on Very Large Scale Integration (VLSI) Systems,http://ieeexplore.ieee.org/servlet/opac?punumber=92,ok,OpenAlex
-1064-1246,Journal of Intelligent and Fuzzy Systems,http://www.iospress.nl/journal-of-intelligent-fuzzy-systems,conferir,OpenAlex
+1064-1246,Journal of Intelligent and Fuzzy Systems,https://journals.sagepub.com/home/ifs,editora,manual
 1064-7570,Journal of Network and Systems Management,https://link.springer.com/journal/10922,editora,OpenAlex
+1066-033X,IEEE Control Systems,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5488303,ok,manual
 1068-5200,Optical Fiber Technology,https://www.journals.elsevier.com/optical-fiber-technology,editora,OpenAlex
 1068-9605,International Journal of Wireless Information Networks,https://www.springer.com/journal/10776,editora,OpenAlex
 1070-9878,IEEE Transactions on Dielectrics and Electrical Insulation,http://ieeexplore.ieee.org/servlet/opac?punumber=94,ok,OpenAlex
 1070-9908,IEEE Signal Processing Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=97,ok,OpenAlex
+1070-9932,IEEE Robotics and Automation Magazine,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=100,ok,manual
 1074-5351,International Journal of Communication Systems,https://onlinelibrary.wiley.com/journal/10991131,editora,OpenAlex
 1076-9757,Journal of Artificial Intelligence Research,http://www.jair.org/,ok,OpenAlex
 1077-260X,IEEE Journal of Selected Topics in Quantum Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=2944,ok,OpenAlex
@@ -179,21 +187,24 @@ ISSN,Revista,Site,Situação,Origem
 1077-5463,JVC/Journal of Vibration and Control,http://www.sagepub.com/journals/Journal201401/title,editora,OpenAlex
 1078-3466,International Journal of Power and Energy Systems,http://www.actapress.com/Content_of_Journal.aspx?JournalID=128,conferir,OpenAlex
 1083-3668,Journal of Biomedical Optics,http://biomedicaloptics.spiedigitallibrary.org/journal.aspx,editora,OpenAlex
-1084-7529,"Journal of the Optical Society of America A: Optics and Image Science, and Vision",https://www.osapublishing.org/josa,conferir,OpenAlex
+1083-4435,IEEE/ASME Transactions on Mechatronics,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=3516,ok,manual
+1084-7529,"Journal of the Optical Society of America A: Optics and Image Science, and Vision",https://opg.optica.org/josaa/home.cfm,editora,manual
 1089-778X,IEEE Transactions on Evolutionary Computation,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4235,ok,manual
-1094-4087,Optics Express,http://www.osapublishing.org/oe/,conferir,OpenAlex
+1094-4087,Optics Express,https://opg.optica.org/oe/home.cfm,editora,manual
+1094-6969,IEEE Instrumentation and Measurement Magazine,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5289,ok,manual
 1096-4290,International Journal of RF and Microwave Computer-Aided Engineering,https://onlinelibrary.wiley.com/journal/1099047X,editora,OpenAlex
 1110-662X,International Journal of Photoenergy,https://www.hindawi.com/journals/ijp/,editora,OpenAlex
 1179-5972,Biomedical Engineering And Computational Biology,https://journals.sagepub.com/home/bec,editora,OpenAlex
 1210-2512,Radioengineering,https://www.radioeng.cz,ok,OpenAlex
 1225-6463,ETRI Journal,https://onlinelibrary.wiley.com/journal/22337326,editora,OpenAlex
 1230-2384,Archives of Control Sciences,http://journals.pan.pl/acs,ok,OpenAlex
-1230-3402,Opto-Electronics Review,https://www.wat.edu.pl/opto-electronics-review,conferir,OpenAlex
+1230-3402,Opto-Electronics Review,https://journals.pan.pl/opelre,ok,manual
 1309-0127,International Journal Of Renewable Energy Research,http://www.ijrer.org,ok,OpenAlex
 1350-4533,Medical Engineering and Physics,https://www.journals.elsevier.com/medical-engineering-and-physics,editora,OpenAlex
 1367-5788,Annual Reviews in Control,https://www.journals.elsevier.com/annual-reviews-in-control,editora,OpenAlex
 1370-4621,Neural Processing Letters,https://link.springer.com/journal/11063,editora,OpenAlex
 1383-469X,Mobile Networks and Applications,https://link.springer.com/journal/11036,editora,OpenAlex
+1383-5416,International Journal of Applied Electromagnetics and Mechanics,https://journals.sagepub.com/home/jae,editora,manual
 1387-974X,Photonic Network Communications,https://www.springer.com/journal/11107,editora,OpenAlex
 1389-0417,Cognitive Systems Research,https://www.journals.elsevier.com/cognitive-systems-research,editora,OpenAlex
 1390-860X,Ingenius,http://revistas.ups.edu.ec/index.php/ingenius,falhou,OpenAlex
@@ -201,8 +212,8 @@ ISSN,Revista,Site,Situação,Origem
 1424-8220,Sensors,http://www.mdpi.com/journal/sensors,ok,OpenAlex
 1432-7643,Soft Computing,https://www.springer.com/journal/500,editora,OpenAlex
 1434-8411,AEU - International Journal of Electronics and Communications,https://www.journals.elsevier.com/aeu-international-journal-of-electronics-and-communications,editora,OpenAlex
-1472-6947,BMC Medical Informatics and Decision Making,https://bmcmedinformdecismak.biomedcentral.com/,conferir,OpenAlex
-1473-0197,Lab on a Chip,http://www.rsc.org/Publishing/Journals/lc/index.asp,conferir,OpenAlex
+1472-6947,BMC Medical Informatics and Decision Making,https://link.springer.com/journal/12911,editora,manual
+1473-0197,Lab on a Chip,https://pubs.rsc.org/en/journals/journalissues/lc,editora,manual
 1474-0346,Advanced Engineering Informatics,https://www.journals.elsevier.com/advanced-engineering-informatics,editora,OpenAlex
 1475-925X,BioMedical Engineering Online,https://link.springer.com/journal/12938,editora,OpenAlex
 1476-3141,Sports Biomechanics,https://www.tandfonline.com/toc/rspb20/current,editora,OpenAlex
@@ -210,31 +221,36 @@ ISSN,Revista,Site,Situação,Origem
 1516-8913,Brazilian Archives of Biology and Technology,https://www.scielo.br/j/babt/,ok,OpenAlex
 1520-9210,IEEE Transactions on Multimedia,http://ieeexplore.ieee.org/servlet/opac?punumber=6046,ok,OpenAlex
 1524-9050,IEEE Transactions on Intelligent Transportation Systems,http://ieeexplore.ieee.org/servlet/opac?punumber=6979,ok,OpenAlex
+1525-8955,"IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control",https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=58,ok,manual
 1526-1506,CMES - Computer Modeling in Engineering and Sciences,http://www.techscience.com/cmes,ok,OpenAlex
 1530-437X,IEEE Sensors Journal,http://ieee-sensors.org/sensors-journal/,ok,OpenAlex
 1530-4388,IEEE Transactions on Device and Materials Reliability,http://ieeexplore.ieee.org/servlet/opac?punumber=7298,ok,OpenAlex
 1530-8677,Wireless Communications and Mobile Computing,https://www.hindawi.com/journals/wcmc/,editora,OpenAlex
-1530-888X,Neural Computation,http://www.mitpressjournals.org/loi/neco,conferir,OpenAlex
+1530-888X,Neural Computation,https://direct.mit.edu/neco,editora,manual
 1531-1309,IEEE Microwave and Wireless Components Letters,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7260,ok,manual
+1531-636X,IEEE Circuits and Systems Magazine,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6331049,ok,manual
 1532-0464,Journal of Biomedical Informatics,http://www.journals.elsevier.com/journal-of-biomedical-informatics/,editora,OpenAlex
 1532-5008,Electric Power Components and Systems,https://www.tandfonline.com/toc/uemp20/current,editora,OpenAlex
 1534-4320,IEEE Transactions on Neural Systems and Rehabilitation Engineering,http://ieeexplore.ieee.org/servlet/opac?punumber=7333,ok,OpenAlex
-1536-1225,IEEE Antennas and Wireless Propagation Letters,http://ieee-awpl.eecs.qmul.ac.uk/,conferir,OpenAlex
+1536-1225,IEEE Antennas and Wireless Propagation Letters,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7727,ok,manual
 1536-1276,IEEE Transactions on Wireless Communications,http://www.comsoc.org/twc/,ok,OpenAlex
 1536-1284,IEEE Wireless Communications,http://www.comsoc.org/wirelessmag/,ok,OpenAlex
 1537-5110,Biosystems Engineering,https://www.journals.elsevier.com/biosystems-engineering,editora,OpenAlex
 1540-7977,IEEE Power and Energy Magazine,http://magazine.ieee-pes.org/,ok,OpenAlex
+1542-3980,Journal of Multiple-Valued Logic and Soft Computing,https://www.oldcitypublishing.com/journals/mvlsc-home/,ok,manual
 1545-2263,Structural Control and Health Monitoring,https://onlinelibrary.wiley.com/journal/15452263,editora,OpenAlex
 1545-5955,IEEE Transactions on Automation Science and Engineering,http://ieeexplore.ieee.org/servlet/opac?punumber=8856,ok,OpenAlex
 1545-598X,IEEE Geoscience and Remote Sensing Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=8859,ok,OpenAlex
 1548-0992,IEEE Latin America Transactions,https://latamt.ieeer9.org/,ok,manual
+1549-7747,IEEE Transactions on Circuits and Systems II: Express Briefs,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8920,ok,manual
+1549-8328,IEEE Transactions on Circuits and Systems I: Regular Papers,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8919,ok,manual
 1550-4859,ACM Transactions on Sensor Networks,http://tosn.acm.org,editora,OpenAlex
 1550-7033,Journal of Biomedical Nanotechnology,http://www.aspbs.com/JBN/,ok,OpenAlex
 1551-3203,IEEE Transactions on Industrial Informatics,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=9424,ok,manual
 1552-3098,IEEE Transactions on Robotics,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8860,ok,OpenAlex
 1553-779X,International Journal Of Emerging Electric Power Systems,https://www.degruyter.com/journal/key/ijeeps/html,ok,manual
 1553-877X,IEEE Communications Surveys and Tutorials,http://www.comsoc.org/cst,ok,OpenAlex
-1554-057X,Foundations and Trends in Networking,http://www.nowpublishers.com/net,conferir,OpenAlex
+1554-057X,Foundations and Trends in Networking,https://www.nowpublishers.com/NET,editora,manual
 1556-4959,Journal of Field Robotics,https://onlinelibrary.wiley.com/journal/15564967,editora,OpenAlex
 1556-6013,IEEE Transactions on Information Forensics and Security,http://www.signalprocessingsociety.org/publications/periodicals/forensics/,ok,OpenAlex
 1556-7036,"Energy Sources. Part A, Recovery, Utilization, And Environmental Effects",https://www.tandfonline.com/toc/ueso20/current,editora,OpenAlex
@@ -244,6 +260,7 @@ ISSN,Revista,Site,Situação,Origem
 1558-0660,IEEE Transactions on Mobile Computing,http://www.computer.org/portal/web/tmc,editora,OpenAlex
 1558-2183,IEEE Transactions on Parallel and Distributed Systems,http://www.computer.org/tpds,editora,OpenAlex
 1558-2558,IEEE Communications Letters,http://www.comsoc.org/CL,ok,OpenAlex
+1559-128X,Applied Optics,https://opg.optica.org/ao/home.cfm,editora,manual
 1561-8625,Asian Journal of Control,https://onlinelibrary.wiley.com/journal/19346093,editora,OpenAlex
 1562-2479,International Journal of Fuzzy Systems,https://www.springer.com/journal/40815,editora,OpenAlex
 1566-1199,Organic Electronics,https://www.journals.elsevier.com/organic-electronics,editora,OpenAlex
@@ -257,21 +274,22 @@ ISSN,Revista,Site,Situação,Origem
 1573-4277,Optical Switching and Networking,https://www.journals.elsevier.com/optical-switching-and-networking,editora,OpenAlex
 1582-7445,Advances in Electrical and Computer Engineering,http://www.aece.ro/,ok,OpenAlex
 1609-0985,Journal of Medical and Biological Engineering,https://www.springer.com/journal/40846,editora,OpenAlex
-1610-7438,Springer Tracts In Advanced Robotics (Print),http://springerlink.com/content/110357,falhou,OpenAlex
-1662-5196,Frontiers in Neuroinformatics,http://www.frontiersin.org/neuroinformatics,falhou,OpenAlex
+1610-7438,Springer Tracts In Advanced Robotics (Print),https://www.springer.com/series/5208,editora,manual
+1662-5196,Frontiers in Neuroinformatics,https://www.frontiersin.org/journals/neuroinformatics,ok,manual
 1662-5218,Frontiers in Neurorobotics,https://www.frontiersin.org/journals/neurorobotics,ok,manual
 1673-5447,China Communications,http://www.cic-chinacommunications.cn/EN/volumn/home.shtml,conferir,OpenAlex
 1676-2789,Learning And Nonlinear Models,https://sbia.org.br/lnlm/,ok,manual
-1687-1499,Eurasip Journal on Wireless Communications and Networking,https://jwcn-eurasipjournals.springeropen.com/,conferir,OpenAlex
+1687-1499,Eurasip Journal on Wireless Communications and Networking,https://link.springer.com/journal/13638,editora,manual
 1687-4714,"Eurasip Journal on Audio, Speech, and Music Processing",https://link.springer.com/journal/13636,editora,OpenAlex
 1687-5265,Computational Intelligence and Neuroscience,https://www.hindawi.com/journals/cin/,editora,OpenAlex
 1687-5281,Eurasip Journal on Image and Video Processing,https://link.springer.com/journal/13640,editora,OpenAlex
 1687-5869,International Journal of Antennas and Propagation,https://www.hindawi.com/journals/ijap/,editora,OpenAlex
-1687-6180,Eurasip Journal on Advances in Signal Processing,http://asp.eurasipjournals.com/,conferir,OpenAlex
+1687-6180,Eurasip Journal on Advances in Signal Processing,https://link.springer.com/journal/13634,editora,manual
 1687-725X,Journal of Sensors,https://www.hindawi.com/journals/js/,editora,OpenAlex
 1697-7912,RIAI - Revista Iberoamericana de Automatica e Informatica Industrial,https://polipapers.upv.es/index.php/RIAI,ok,OpenAlex
 1726-5479,Sensors and Transducers,http://www.sensorsportal.com/HTML/DIGEST/New_Digest.htm,falhou,OpenAlex
-1741-2560,Journal of Neural Engineering,http://iopscience.iop.org/1741-2552,editora,OpenAlex
+1741-1068,International Journal of Embedded Systems,https://www.inderscience.com/jhome.php?jcode=ijes,ok,manual
+1741-2560,Journal of Neural Engineering,http://iopscience.iop.org/1741-2552,ok,OpenAlex
 1746-6172,"International Journal of Modelling, Identification and Control",http://www.inderscience.com/browse/index.php?journalID=176,ok,OpenAlex
 1746-8094,Biomedical Signal Processing and Control,https://www.journals.elsevier.com/biomedical-signal-processing-and-control,editora,OpenAlex
 1748-1279,International Journal of Sensor Networks,http://www.inderscience.com/jhome.php?jcode=ijsnet,ok,OpenAlex
@@ -293,7 +311,11 @@ ISSN,Revista,Site,Situação,Origem
 1752-6418,International Journal of Biomedical Engineering and Technology,http://www.inderscience.com/jhome.php?jcode=ijbet,ok,OpenAlex
 1755-0084,Renewable Energy Focus,https://www.journals.elsevier.com/renewable-energy-focus,editora,OpenAlex
 1755-4535,IET Power Electronics,https://ietresearch.onlinelibrary.wiley.com/journal/17554543,editora,OpenAlex
+1756-6398,International Journal of Power Electronics,https://www.inderscience.com/jhome.php?jcode=ijpelec,ok,manual
+1790-5060,WSEAS Transactions on Power Systems,https://wseas.com/journals/ps/index.php,ok,manual
+1793-8163,International Journal Of Computer And Electrical Engineering,http://www.ijcee.org/,ok,manual
 1807-1953,Journal of Integrated Circuits and Systems,http://www.sbmicro.org.br/jics,ok,OpenAlex
+1808-3544,"Rti. Redes, Telecom E Instalações",https://www.arandanet.com.br/revista/rti,ok,manual
 1815-5901,Ingeniería Energética,https://rie.cujae.edu.cu/index.php/RIE,ok,OpenAlex
 1845-6421,Journal of Communications Software and Systems,https://jcoms.fesb.unist.hr/,ok,OpenAlex
 1861-2776,Intelligent Service Robotics,https://link.springer.com/journal/11370,editora,OpenAlex
@@ -307,17 +329,20 @@ ISSN,Revista,Site,Situação,Origem
 1891-5469,Journal of Electrical Bioimpedance,http://www.bioimpedance.net,ok,OpenAlex
 1932-4537,IEEE Transactions on Network and Service Management,http://www.comsoc.org/livepubs/etn/public/2004/apr/current.html,ok,OpenAlex
 1932-4545,IEEE Transactions on Biomedical Circuits and Systems,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4156126,ok,OpenAlex
-1932-8346,Foundations and Trends in Signal Processing,http://www.nowpublishers.com/sig,conferir,OpenAlex
+1932-4553,IEEE Journal on Selected Topics in Signal Processing,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4200690,ok,manual
+1932-8346,Foundations and Trends in Signal Processing,https://www.nowpublishers.com/SIG,editora,manual
+1932-8540,Revista Iberoamericana de Tecnologias del Aprendizaje,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6245520,ok,manual
+1937-6472,Progress in Electromagnetics Research B,https://www.jpier.org/,ok,manual
 1937-6480,Progress In Electromagnetics Research Letters,https://www.jpier.org/,ok,manual
 1937-8726,Progress in Electromagnetics Research M,https://www.jpier.org/,ok,manual
 1937-9234,IEEE Systems Journal,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4267003,ok,manual
 1939-1404,IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4609443,ok,OpenAlex
 1939-8018,Journal of Signal Processing Systems,https://www.springer.com/journal/11265,editora,OpenAlex
 1941-0085,IEEE Transactions on Nanotechnology,http://ieeexplore.ieee.org/servlet/opac?punumber=7729,ok,OpenAlex
-1943-0620,Journal of Optical Communications and Networking,https://www.osapublishing.org/jocn/home.cfm,conferir,OpenAlex
+1943-0620,Journal of Optical Communications and Networking,https://opg.optica.org/jocn/home.cfm,editora,manual
 1943-0655,IEEE Photonics Journal,http://ieeexplore.ieee.org/servlet/opac?punumber=4563994,ok,OpenAlex
 1943-0663,IEEE Embedded Systems Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=4563995,ok,OpenAlex
-1947-3818,Energy And Power Engineering,http://www.scirp.org/journal/epe,conferir,OpenAlex
+1947-3818,Energy And Power Engineering,https://www.scirp.org/journal/epe/,editora,manual
 1949-3029,Ieee Transactions On Sustainable Energy,http://ieeexplore.ieee.org/servlet/opac?punumber=5165391,editora,OpenAlex
 1949-3045,IEEE Transactions on Affective Computing,http://ieeexplore.ieee.org/servlet/opac?punumber=5165369,ok,OpenAlex
 1949-3053,IEEE Transactions on Smart Grid,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5165411,ok,OpenAlex
@@ -329,48 +354,50 @@ ISSN,Revista,Site,Situação,Origem
 1996-1073,Energies,http://www.mdpi.com/journal/energies,ok,OpenAlex
 1998-4464,"International Journal of Circuits, Systems and Signal Processing",https://www.naun.org/cms.action?id=3029,ok,OpenAlex
 2005-4092,"International Journal of Control, Automation and Systems",https://www.springer.com/journal/12555,editora,OpenAlex
-2008-3076,ISeCure,http://www.isecure-journal.org,falhou,OpenAlex
+2008-3076,ISeCure,https://www.isecure-journal.com/,ok,manual
 2008-9163,International Journal of Energy and Environmental Engineering,https://www.springer.com/journal/40095,editora,OpenAlex
 2050-7038,International Transactions on Electrical Energy Systems,https://onlinelibrary.wiley.com/journal/20507038,editora,OpenAlex
-2057-1976,Biomedical Physics & Engineering Express,http://iopscience.iop.org/2057-1976/,editora,OpenAlex
+2057-1976,Biomedical Physics & Engineering Express,http://iopscience.iop.org/2057-1976/,ok,OpenAlex
 2072-4292,Remote Sensing,http://www.mdpi.com/journal/remotesensing,ok,OpenAlex
 2075-1702,Machines,http://www.mdpi.com/journal/machines,ok,OpenAlex
 2076-0825,Actuators,http://www.mdpi.com/journal/actuators,ok,OpenAlex
 2079-9268,Journal of Low Power Electronics and Applications,http://www.mdpi.com/journal/jlpea,ok,OpenAlex
 2079-9292,Electronics (Switzerland),http://www.mdpi.com/journal/electronics,ok,OpenAlex
 2084-879X,Noise Mapping,https://www.degruyter.com/journal/key/noise/html,ok,OpenAlex
+2088-8694,International Journal of Power Electronics and Drive Systems,https://ijpeds.iaescore.com/index.php/IJPEDS,ok,manual
 2090-0147,Journal of Electrical and Computer Engineering,https://www.hindawi.com/journals/jece/,editora,OpenAlex
 2093-985X,Biomedical Engineering Letters,https://www.springer.com/journal/13534,editora,OpenAlex
 2095-4956,Journal Of Energy Chemistry,https://www.journals.elsevier.com/journal-of-energy-chemistry,editora,OpenAlex
-2095-9184,Frontiers of Information Technology and Electronic Engineering,http://www.zju.edu.cn/jzus/index.php,falhou,OpenAlex
+2095-9184,Frontiers of Information Technology and Electronic Engineering,https://link.springer.com/journal/11714,editora,manual
 2096-4579,Opto-Electronic Advances,http://www.oejournal.org/J/OEA.html,ok,OpenAlex
 2096-5796,Virtual Reality and Intelligent Hardware,https://www.sciencedirect.com/journal/virtual-reality-and-intelligent-hardware,editora,OpenAlex
-2119-0275,Advanced Electromagnetics,http://aemjournal.org,ok,OpenAlex
+2119-0275,Advanced Electromagnetics,http://aemjournal.org,editora,OpenAlex
 2156-3357,IEEE Journal on Emerging and Selected Topics in Circuits and Systems,http://ieeexplore.ieee.org/servlet/opac?punumber=5503868,ok,OpenAlex
 2156-3381,IEEE Journal of Photovoltaics,http://ieeexplore.ieee.org/xpl/tocresult.jsp?isnumber=6108377,editora,OpenAlex
-2156-7085,Biomedical Optics Express,http://www.opticsinfobase.org/boe/home.cfm,conferir,OpenAlex
+2156-7085,Biomedical Optics Express,https://opg.optica.org/boe/home.cfm,editora,manual
 2161-3915,Transactions on Emerging Telecommunications Technologies,http://onlinelibrary.wiley.com/journal/10.1002/(ISSN)1541-8251,editora,OpenAlex
 2162-2272,IEEE Electromagnetic Compatibility Magazine,http://ieeexplore.ieee.org,editora,OpenAlex
 2162-2337,IEEE Wireless Communications Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=5962382,ok,OpenAlex
 2162-237X,IEEE Transactions on Neural Networks and Learning Systems,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5962385,ok,manual
-2162-8769,Ecs Journal Of Solid State Science And Technology,http://jss.ecsdl.org/,conferir,OpenAlex
+2162-8769,Ecs Journal Of Solid State Science And Technology,https://iopscience.iop.org/journal/2162-8777,ok,manual
 2168-1171,Computer Methods in Biomechanics and Biomedical Engineering: Imaging and Visualization,https://www.tandfonline.com/toc/gcmb20/current,editora,OpenAlex
 2168-2208,IEEE Journal of Biomedical and Health Informatics,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221020,ok,OpenAlex
 2168-2216,"IEEE Transactions on Systems, Man, and Cybernetics: Systems",http://ieeexplore.ieee.org/servlet/opac?punumber=3477,ok,OpenAlex
 2168-2267,IEEE Transactions on Cybernetics,http://ieeexplore.ieee.org/servlet/opac?punumber=6221036,ok,OpenAlex
 2168-2291,IEEE Transactions on Human-Machine Systems,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221037,ok,OpenAlex
 2168-6734,IEEE Journal of the Electron Devices Society,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6245494,editora,OpenAlex
-2168-6777,IEEE Journal of Emerging and Selected Topics in Power Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=6245517,ok,OpenAlex
+2168-6777,IEEE Journal of Emerging and Selected Topics in Power Electronics,http://ieeexplore.ieee.org/servlet/opac?punumber=6245517,editora,OpenAlex
 2168-6831,IEEE Geoscience and Remote Sensing Magazine,http://ieeexplore.ieee.org/servlet/opac?punumber=6245518,ok,OpenAlex
 2169-3536,IEEE Access,http://ieeexplore.ieee.org/servlet/opac?punumber=6287639,ok,OpenAlex
 2178-9606,Revista Brasileira De Energia Solar (Online),https://rbens.emnuvens.com.br/rbens,ok,OpenAlex
 2179-1074,"Journal of Microwaves, Optoelectronics and Electromagnetic Applications",http://www.scielo.br/scielo.php?script=sci_serial&pid=2179-1074&lng=en&nrm=iso,ok,OpenAlex
+2182-4010,Isel Academic Journal Of Electronics Telecommunications And Computers,https://journals.isel.pt/index.php/i-ETC,ok,manual
 2190-7188,Health and Technology,https://www.springer.com/journal/12553,editora,OpenAlex
 2195-1071,Advanced Optical Materials,https://onlinelibrary.wiley.com/page/journal/21951071/homepage/productinformation.html,editora,OpenAlex
 2195-2698,International Journal of Dynamics and Control,https://link.springer.com/journal/40435,editora,OpenAlex
 2195-3880,"Journal of Control, Automation and Electrical Systems",https://link.springer.com/journal/40313,editora,OpenAlex
-2196-1115,Journal of Big Data,https://journalofbigdata.springeropen.com,conferir,OpenAlex
-2196-5420,Journal Of Modern Power Systems And Clean Energy,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8685265,ok,OpenAlex
+2196-1115,Journal of Big Data,https://link.springer.com/journal/40537,editora,manual
+2196-5420,Journal Of Modern Power Systems And Clean Energy,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8685265,editora,OpenAlex
 2196-677X,At-Automatisierungstechnik,http://www.degruyter.com/view/j/auto,ok,OpenAlex
 2210-5379,Sustainable Computing: Informatics and Systems,https://www.journals.elsevier.com/sustainable-computing-informatics-and-systems,editora,OpenAlex
 2210-6502,Swarm and Evolutionary Computation,https://www.journals.elsevier.com/swarm-and-evolutionary-computation,editora,OpenAlex
@@ -380,7 +407,7 @@ ISSN,Revista,Site,Situação,Origem
 2214-2096,Vehicular Communications,https://www.journals.elsevier.com/vehicular-communications,editora,OpenAlex
 2214-2126,Journal of Information Security and Applications,https://www.journals.elsevier.com/journal-of-information-security-and-applications,editora,OpenAlex
 2218-6581,Robotics,http://www.mdpi.com/journal/robotics,ok,OpenAlex
-2237-9711,Revista Brasileira De Energias Renováveis,http://www.fag.edu.br/revista/rbe,falhou,OpenAlex
+2237-9711,Revista Brasileira De Energias Renováveis,https://revistas.ufpr.br/rber,ok,manual
 2296-4185,Frontiers in Bioengineering and Biotechnology,https://www.frontiersin.org/journals/bioengineering-and-biotechnology,ok,manual
 2296-598X,Frontiers In Energy Research,http://www.frontiersin.org/energy_research,ok,OpenAlex
 2296-9144,Frontiers in Robotics and AI,https://www.frontiersin.org/journals/robotics-and-ai,ok,manual
@@ -388,10 +415,11 @@ ISSN,Revista,Site,Situação,Origem
 2306-5354,Bioengineering,http://www.mdpi.com/journal/bioengineering,ok,OpenAlex
 2306-5729,Data,http://www.mdpi.com/journal/data,ok,OpenAlex
 2313-0105,Batteries,http://www.mdpi.com/journal/batteries,ok,OpenAlex
+2325-6818,Foundations and Trends in Systems and Control,https://www.nowpublishers.com/SYS,editora,manual
 2327-4662,IEEE Internet of Things Journal,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6488907,ok,OpenAlex
 2327-5219,Journal Of Computer And Communications,http://www.scirp.org/journal/jcc,ok,OpenAlex
 2327-5901,Journal Of Power And Energy Engineering,http://www.scirp.org/journal/jpee,ok,OpenAlex
-2327-9125,Photonics Research,http://www.opticsinfobase.org/prj/browse.cfm,conferir,OpenAlex
+2327-9125,Photonics Research,https://opg.optica.org/prj/home.cfm,editora,manual
 2329-9274,IEEE/CAA Journal of Automatica Sinica,http://ieeexplore.ieee.org/servlet/opac?punumber=6570654,ok,OpenAlex
 2329-9290,IEEE/ACM Transactions on Audio Speech and Language Processing,http://dl.acm.org/pub.cfm?id=J1508,editora,OpenAlex
 2332-7731,IEEE Transactions on Cognitive Communications and Networking,http://ieeexplore.ieee.org/servlet/opac?punumber=6687307,ok,OpenAlex
@@ -403,7 +431,7 @@ ISSN,Revista,Site,Situação,Origem
 2352-4677,"Sustainable Energy, Grids and Networks",https://www.journals.elsevier.com/sustainable-energy-grids-and-networks,editora,OpenAlex
 2352-6483,Smart Health,https://www.journals.elsevier.com/smart-health,editora,OpenAlex
 2373-776X,IEEE Transactions on Signal and Information Processing over Networks,http://ieeexplore.ieee.org/servlet/opac?punumber=6884276,ok,OpenAlex
-2376-5992,PeerJ Computer Science,https://peerj.com/computer-science/,conferir,OpenAlex
+2376-5992,PeerJ Computer Science,https://peerj.com/journals/computer-science/,ok,manual
 2377-3766,IEEE Robotics and Automation Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=7083369,ok,OpenAlex
 2379-8793,IEEE Journal on Multiscale and Multiphysics Computational Techniques,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7274859,ok,OpenAlex
 2379-8858,IEEE Transactions on Intelligent Vehicles,http://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7274857,ok,OpenAlex
@@ -411,9 +439,9 @@ ISSN,Revista,Site,Situação,Origem
 2410-387X,Cryptography,http://www.mdpi.com/journal/cryptography,ok,OpenAlex
 2411-5134,Inventions,http://www.mdpi.com/journal/inventions,ok,OpenAlex
 2411-9660,Designs,http://www.mdpi.com/journal/designs,ok,OpenAlex
-2424-7723,International Journal of Bioprinting,http://ijb.whioce.com/index.php/int-j-bioprinting,falhou,OpenAlex
+2424-7723,International Journal of Bioprinting,https://accscience.com/journal/IJB,ok,manual
 2446-4740,Research on Biomedical Engineering,https://link.springer.com/journal/42600,editora,OpenAlex
-2446-9246,Set International Journal Of Broadcast Engineering,http://set.org.br/ijbe,conferir,OpenAlex
+2446-9246,Set International Journal Of Broadcast Engineering,https://set.org.br/ijbe,editora,manual
 2450-5730,Transactions On Environment And Electrical Engineering,https://teee.eu/index.php/TEEE,falhou,OpenAlex
 2468-0672,HardwareX,https://www.journals.elsevier.com/hardwarex,editora,OpenAlex
 2468-6018,IFAC Journal of Systems and Control,https://www.journals.elsevier.com/ifac-journal-of-systems-and-control,editora,OpenAlex
@@ -425,33 +453,36 @@ ISSN,Revista,Site,Situação,Origem
 2504-446X,Drones,http://www.mdpi.com/journal/drones,ok,OpenAlex
 2504-4990,Machine Learning and Knowledge Extraction,https://www.mdpi.com/journal/make,ok,OpenAlex
 2515-2947,IET Smart Grid,https://ietresearch.onlinelibrary.wiley.com/journal/25152947,editora,OpenAlex
-2520-8942,Energy Informatics,https://energyinformatics.springeropen.com,conferir,OpenAlex
+2520-8942,Energy Informatics,https://link.springer.com/journal/42162,editora,manual
 2524-4906,Quantum Machine Intelligence,https://www.springer.com/journal/42484,editora,OpenAlex
 2542-6605,Internet of Things (The Netherlands),https://www.sciencedirect.com/journal/internet-of-things,editora,OpenAlex
-2561-3278,JMIR Biomedical Engineering,https://biomedeng.jmir.org/,conferir,OpenAlex
+2561-3278,JMIR Biomedical Engineering,https://biomedeng.jmir.org/,editora,manual
 2573-2838,International Journal Of Biosensors & Bioelectronics,http://medcraveonline.com/IJBSBE/archive,ok,OpenAlex
-2573-5144,"Annual Review of Control, Robotics, and Autonomous Systems",https://www.annualreviews.org/journal/control,conferir,OpenAlex
+2573-5144,"Annual Review of Control, Robotics, and Autonomous Systems",https://www.annualreviews.org/journal/control,editora,manual
 2573-9603,IEEE Solid-State Circuits Letters,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8011414,ok,OpenAlex
 2576-3156,IEEE Networking Letters,http://ieeexplore.ieee.org/servlet/opac?punumber=8253410,ok,OpenAlex
-2576-3164,IEEE Journal on Miniaturization for Air and Space Systems,http://ieeexplore.ieee.org/servlet/opac?punumber=8253411,ok,OpenAlex
+2576-3164,IEEE Journal on Miniaturization for Air and Space Systems,http://ieeexplore.ieee.org/servlet/opac?punumber=8253411,editora,OpenAlex
 2576-3199,IEEE Internet of Things Magazine,https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine,ok,OpenAlex
 2578-0727,Advanced Control for Applications: Engineering and Industrial Systems,https://onlinelibrary.wiley.com/journal/25780727,editora,OpenAlex
 2578-4862,Energy Storage,https://onlinelibrary.wiley.com/journal/25784862,editora,OpenAlex
-2578-5478,"Photobiomodulation, Photomedicine, and Laser Surgery",http://www.liebertonline.com/pho,falhou,OpenAlex
+2578-5478,"Photobiomodulation, Photomedicine, and Laser Surgery",https://www.liebertpub.com/journal/photob,editora,manual
+2594-3553,Journal Of Applied Instrumentation And Control,https://periodicos.utfpr.edu.br/bjic,ok,manual
 2595-3230,Journal Of Mechatronics Engineering,http://jme.ojs.galoa.net.br/index.php/jme/index,falhou,OpenAlex
 2595-5217,Journal Of Information Security And Cryptography (Enigma),https://enigma.unb.br/index.php/enigma/index,falhou,OpenAlex
 2595-9573,Journal Of Production And Automation,https://jpaut.com.br/index.php/jpaut,ok,OpenAlex
+2616-8375,Itu Journal,https://www.itu.int/en/journal/j-fet/Pages/default.aspx,ok,manual
 2624-6120,Signals,https://www.mdpi.com/journal/signals,ok,OpenAlex
 2624-6511,Smart Cities,https://www.mdpi.com/journal/smartcities,ok,OpenAlex
 2624-8212,Frontiers in Artificial Intelligence,https://www.frontiersin.org/journals/artificial-intelligence#,ok,OpenAlex
 2624-8921,Vehicles,https://www.mdpi.com/journal/vehicles,ok,OpenAlex
 2625-4212,Atp Magazin (Print),https://ojs.di-verlag.de/index.php/atp_edition,falhou,OpenAlex
 2637-6431,IEEE Open Journal of Antennas and Propagation,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8566058,ok,OpenAlex
+2642-1577,International Journal Of Artificial Intelligence And Machine Learning,https://www.igi-global.com/journal/international-journal-artificial-intelligence-machine/225011,editora,manual
 2643-6744,Current Trends In Computer Sciences & Applications,https://lupinepublishers.com/computer-science-journal,ok,OpenAlex
 2644-1241,IEEE Open Journal of Industry Applications,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782707,ok,OpenAlex
-2644-125X,IEEE Open Journal of the Communications Society,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782661,ok,OpenAlex
+2644-125X,IEEE Open Journal of the Communications Society,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782661,editora,OpenAlex
 2644-1284,IEEE Open Journal of the Industrial Electronics Society,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782706,ok,OpenAlex
-2644-1314,IEEE Open Journal of Power Electronics,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782709,ok,OpenAlex
+2644-1314,IEEE Open Journal of Power Electronics,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782709,editora,OpenAlex
 2644-1322,IEEE Open Journal of Signal Processing,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782710,ok,OpenAlex
 2644-1330,IEEE Open Journal of Vehicular Technology,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782711,ok,OpenAlex
 2653-6226,International Journal of Network Dynamics and Intelligence,https://www.sciltp.com/journals/ijndi,ok,OpenAlex
@@ -470,7 +501,8 @@ ISSN,Revista,Site,Situação,Origem
 2673-5857,Frontiers In Electronics (Online),https://www.frontiersin.org/journals/electronics,ok,OpenAlex
 2673-6268,Frontiers In Control Engineering,https://www.frontiersin.org/journals/control-engineering,ok,OpenAlex
 2673-8198,Frontiers in Signal Processing,https://www.frontiersin.org/journals/signal-processing#,ok,OpenAlex
-2681-4617,Acta Acustica,https://acta-acustica.edpsciences.org/,conferir,OpenAlex
+2674-0729,Chips,https://www.mdpi.com/journal/chips,ok,manual
+2681-4617,Acta Acustica,https://acta-acustica.edpsciences.org/,editora,manual
 2687-7910,IEEE Open Access Journal of Power and Energy,https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8784343,ok,OpenAlex
 2687-9735,IEEE Journal of Emerging and Selected Topics in Industrial Electronics,https://ieeexplore.ieee.org/xpl/mostRecentIssue.jsp?punumber=8847244,ok,OpenAlex
 2691-4581,IEEE Transactions on Artificial Intelligence,https://cis.ieee.org/publications/ieee-transactions-on-artificial-intelligence,ok,OpenAlex
@@ -478,9 +510,16 @@ ISSN,Revista,Site,Situação,Origem
 2694-1783,IEEE Canadian Journal of Electrical and Computer Engineering,http://ieeexplore.ieee.org/servlet/opac?punumber=9754,ok,OpenAlex
 2699-9293,Advanced Photonics Research,https://onlinelibrary.wiley.com/journal/26999293,editora,OpenAlex
 2731-0809,Discover Artificial Intelligence,https://www.springer.com/journal/44163,editora,OpenAlex
-2745-0120,Transactions on Energy Systems and Engineering Applications,https://revistas.utb.edu.co/index.php/tesea,conferir,OpenAlex
+2745-0120,Transactions on Energy Systems and Engineering Applications,https://revistas.utb.edu.co/tesea,editora,manual
+2751-1219,Advanced Sensor Research,https://onlinelibrary.wiley.com/journal/27511219,editora,manual
 2763-5325,Revista Eletrônica De Engenharia Elétrica E Engenharia Mecânica,https://periodicos.ufersa.edu.br/index.php/r4em,ok,OpenAlex
-2770-0208,Optics Continuum,https://www.osapublishing.org/optcon,conferir,OpenAlex
+2770-0208,Optics Continuum,https://opg.optica.org/optcon/home.cfm,editora,manual
+2771-9626,"IEEE Transactions on Energy Markets, Policy and Regulation",https://ieee-pes.org/publications/transactions-on-energy-markets-policy-and-regulation/,ok,manual
 2772-6711,"e-Prime - Advances in Electrical Engineering, Electronics and Energy",https://www.journals.elsevier.com/e-prime,editora,OpenAlex
+2772-8307,Superconductivity,https://www.sciencedirect.com/journal/superconductivity,editora,manual
+2773-1863,Franklin Open,https://www.sciencedirect.com/journal/franklin-open,editora,manual
+2813-4680,Frontiers In Antennas And Propagation (Online),https://www.frontiersin.org/journals/antennas-and-propagation,ok,manual
+2831-316X,IEEE Transactions on Machine Learning in Communications and Networking,https://www.comsoc.org/publications/journals/ieee-tmlcn,ok,manual
 2948-2933,Journal of Imaging Informatics in Medicine,https://link.springer.com/journal/10278,editora,OpenAlex
+2994-7669,Applied Mathematics For Modern Challenges (Online),https://www.aimsciences.org/ammc,ok,manual
 2997-1101,Ieee Transactions On Field Robotics (Online),https://ieeexplore.ieee.org/,editora,OpenAlex
