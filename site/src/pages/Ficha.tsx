@@ -1,33 +1,30 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Dados, PorAno } from '../components/Dados';
 import { Simulador } from '../components/Simulador';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Quadro } from '../components/Quadro';
-import { comFicha, comPercentis, DOC_AREA, foraDaLista, LISTA_ADERENTES, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, programas, textoAderencia } from '../lib/dados';
+import brutos from '../generated/revistas-detalhes.json';
+import { comPercentis, DOC_AREA, LISTA_ADERENTES, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, textoAderencia, type DetalheRevista } from '../lib/dados';
+import { programas } from '../lib/programas';
+import { foraDaLista, revistas } from '../lib/revistas';
+import { NaoEncontrada } from './NaoEncontrada';
 
-export function NaoEncontrada() {
-  return (
-    <div className="space-y-3">
-      <h1 className="text-2xl font-bold">Página não encontrada</h1>
-      <Link to="/revistas" className="font-semibold text-accent underline">
-        Ver todas as revistas
-      </Link>
-    </div>
-  );
-}
-
+const detalhes = brutos as unknown as Record<string, DetalheRevista>;
 const cartao = 'rounded-lg border border-line bg-surface p-4';
 
 export function Ficha() {
   const { id } = useParams();
-  const r = comFicha.find((x) => x.id === id);
+  const item = [...revistas, ...foraDaLista].find((x) => x.id === id);
+  const nome = item?.nome;
   useEffect(() => {
-    if (r) document.title = `${r.nome} | Engenharias IV`;
-  }, [r]);
-  if (!r) return <NaoEncontrada />;
+    if (nome) document.title = `${nome} | Engenharias IV`;
+  }, [nome]);
+  if (!item) return <NaoEncontrada />;
+  const r = { ...item, ...detalhes[item.id] };
 
-  const fora = foraDaLista.includes(r);
+  const fora = foraDaLista.includes(item);
   // Avisos que já têm cartão próprio não se repetem em Atenção.
   const alertas = r.alertas.filter((a) => !(fora && a.startsWith('Não consta na lista')) && !(!r.passos.length && a.startsWith('Sem percentil')));
   const linhas: [string, string][] = [
@@ -148,15 +145,7 @@ export function Ficha() {
       <div className={`grid gap-6 ${r.maisPublicam.length ? 'md:grid-cols-2' : ''}`}>
           <section>
             <Dados titulo="Uso na área, 2021 a 2024" linhas={uso} />
-            <table className="mt-3 w-full border-collapse rounded-lg border border-line bg-surface text-center tabular-nums">
-              <caption className="mb-1 text-left text-sm text-muted">Registros por ano</caption>
-              <thead className="bg-brand text-white text-sm">
-                <tr>{Object.keys(r.anos).map((a) => <th key={a} scope="col" className="py-1.5">{a}</th>)}</tr>
-              </thead>
-              <tbody>
-                <tr>{Object.entries(r.anos).map(([a, n]) => <td key={a} className="py-2">{n}</td>)}</tr>
-              </tbody>
-            </table>
+            <PorAno anos={r.anos} />
             <p className="mt-2 text-sm text-muted">Fonte: dados abertos da CAPES. Um artigo com autores de dois programas gera dois registros.</p>
           </section>
           {r.maisPublicam.length > 0 && (
@@ -179,22 +168,5 @@ export function Ficha() {
       </div>
       <InformarErro assunto={`${r.nome} (${r.issn[0]})`} />
     </article>
-  );
-}
-
-function Dados({ titulo, linhas }: { titulo: string; linhas: [string, string, string?][] }) {
-  return (
-    <section>
-      <h2 className="mb-3 text-xl font-bold">{titulo}</h2>
-      <dl className="divide-y divide-line rounded-lg border border-line bg-surface">
-        {linhas.map(([t, v, nota]) => (
-          <div key={t} className="flex flex-wrap justify-between gap-x-4 px-4 py-2.5">
-            <dt className="text-muted">{t}</dt>
-            <dd className="font-semibold">{v}</dd>
-            {nota && <dd className="w-full text-sm text-muted">{nota}</dd>}
-          </div>
-        ))}
-      </dl>
-    </section>
   );
 }

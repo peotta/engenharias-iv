@@ -4,8 +4,14 @@ import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
 import { Quadro } from '../components/Quadro';
-import { ciber, DOC_AREA, eventos, programas, revistas } from '../lib/dados';
-import { LinkEvento } from './Eventos';
+import { LinkEvento } from '../components/LinkEvento';
+import brutos from '../generated/ciber.json';
+import { DOC_AREA, type Ciber } from '../lib/dados';
+import { eventos, paginaEvento } from '../lib/eventos';
+import { programas } from '../lib/programas';
+import { revistas } from '../lib/revistas';
+
+const ciber = brutos as unknown as Ciber;
 
 const caixa = 'overflow-hidden rounded-lg border border-line bg-surface';
 const linkItem = 'font-semibold text-accent underline-offset-2 hover:underline';
@@ -71,7 +77,7 @@ export function Ciberseguranca() {
           {usados.map((e) => (
             <li key={e.sigla} className="flex flex-wrap items-center justify-between gap-x-4 px-4 py-2.5">
               <div>
-                <span className="font-semibold">{e.sigla}</span>
+                <Link to={paginaEvento(e.sigla)} className={linkItem}>{e.sigla}</Link>
                 <span className="block">{e.nome}</span>
                 <span className="block text-sm text-muted">{e.registros} trabalhos de {e.programas} programas</span>
               </div>

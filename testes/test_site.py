@@ -1,5 +1,4 @@
 """Confere o arquivo do site gerado sem percentis e o piso coerente com as regras."""
-import json
 import sys
 import unittest
 from pathlib import Path
@@ -14,9 +13,9 @@ from regras.area14 import CORTES, classificar  # noqa: E402
 class SitePublico(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with patch.object(sys, "argv", ["x", "--sem-percentis"]), patch.object(Path, "write_text") as escrita, patch("builtins.print"):
-            gerar_site.main()
-        cls.dados = json.loads(escrita.call_args.args[0])
+        with patch.object(sys, "argv", ["x", "--sem-percentis"]), patch("builtins.print"):
+            cls.dados = gerar_site.montar()
+        cls.arquivos = gerar_site.separar(cls.dados)
 
     def test_nao_leva_percentil(self):
         self.assertFalse(self.dados["comPercentis"])
@@ -44,6 +43,20 @@ class SitePublico(unittest.TestCase):
             self.assertLessEqual({e["sigla"] for e in p["eventos"]}, siglas)
             self.assertEqual(len(p["eventos"]), min(10, p["totalEventos"]))
             self.assertFalse([e for e in p["eventos"] if set(e) != {"sigla", "registros"}])
+
+    def test_programas_de_cada_evento_somam_o_total(self):
+        paginas = {p["codigo"] for p in self.dados["programas"]}
+        for e in self.dados["eventos"]:
+            self.assertEqual(len(e["publicam"]) + e["semPagina"]["programas"], e["programas"], e["sigla"])
+            self.assertEqual(sum(x["registros"] for x in e["publicam"]) + e["semPagina"]["registros"], e["registros"], e["sigla"])
+            self.assertEqual(sum(e["anos"].values()), e["registros"], e["sigla"])
+            self.assertLessEqual({x["codigo"] for x in e["publicam"]}, paginas)
+
+    def test_arquivos_separados_nao_perdem_dados(self):
+        a = self.arquivos
+        for origem, lista, chave in (("revistas", "revistas", "id"), ("foraDaLista", "fora-da-lista", "id"), ("programas", "programas", "codigo"), ("eventos", "eventos", "sigla")):
+            detalhes = a["revistas-detalhes" if chave == "id" else f"{origem}-detalhes"]
+            self.assertEqual([{**x, **detalhes[x[chave]]} for x in a[lista]], self.dados[origem])
 
     def test_ids_unicos(self):
         ids = [r["id"] for r in self.dados["revistas"]]

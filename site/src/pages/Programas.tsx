@@ -4,7 +4,8 @@ import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
 import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
-import { mudanca, programas, semAcento, type Programa } from '../lib/dados';
+import { mudanca, semAcento, type Programa } from '../lib/dados';
+import { programas } from '../lib/programas';
 import { useAlturaTopo } from '../lib/useAlturaTopo';
 
 const RESULTADO = 'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/avaliacao-quadrienal/resultado-da-avaliacao-quadrienal-2021-2024';

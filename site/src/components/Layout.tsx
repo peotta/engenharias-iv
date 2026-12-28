@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
+import { Falha } from './Falha';
 
 export function Layout() {
   const [escuro, setEscuro] = useState(() => document.documentElement.classList.contains('dark'));
@@ -72,7 +73,11 @@ export function Layout() {
         )}
       </p>
       <main id="conteudo" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[80rem] flex-1 px-4 py-6 outline-none">
-        <Outlet />
+        <Falha key={pathname}>
+          <Suspense fallback={<p role="status" className="min-h-screen text-muted">Carregando...</p>}>
+            <Outlet />
+          </Suspense>
+        </Falha>
       </main>
       <footer className="border-t border-line bg-surface">
         <p className="mx-auto max-w-[80rem] px-4 py-4 text-center text-sm text-muted">

@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Estrato } from '../components/Estrato';
 import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
-import { combina, comPercentis, cortes, DOC_AREA, foraDaLista, LISTA_ADERENTES, niveis, pct, quartil, revistas, subareas, type Revista } from '../lib/dados';
+import { combina, comPercentis, cortes, DOC_AREA, LISTA_ADERENTES, niveis, pct, quartil, type Revista } from '../lib/dados';
+import { foraDaLista, revistas, subareas } from '../lib/revistas';
 
 /** Do maior para o menor. Revista sem o dado vai para o fim, e o empate segue o uso pela área. */
 const porBase = (k: 'scopus' | 'jcr' | 'fator') => (a: Revista, b: Revista) =>

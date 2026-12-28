@@ -4,8 +4,13 @@ import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
 import { Quadro } from '../components/Quadro';
-import { comFicha, comPercentis, eventos, mudanca, programas } from '../lib/dados';
-import { NaoEncontrada } from './Ficha';
+import brutos from '../generated/programas-detalhes.json';
+import { comPercentis, mudanca, type DetalhePrograma } from '../lib/dados';
+import { eventos, paginaEvento } from '../lib/eventos';
+import { programas } from '../lib/programas';
+import { NaoEncontrada } from './NaoEncontrada';
+
+const detalhes = brutos as unknown as Record<string, DetalhePrograma>;
 
 const caixa = 'rounded-lg border border-line bg-surface';
 const Externo = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -14,11 +19,12 @@ const Externo = ({ href, children }: { href: string; children: ReactNode }) => (
 
 export function Programa() {
   const { codigo } = useParams();
-  const p = programas.find((x) => x.codigo === codigo);
+  const item = programas.find((x) => x.codigo === codigo);
   useEffect(() => {
-    if (p) document.title = `${p.sigla}: ${p.nome} | Engenharias IV`;
-  }, [p]);
-  if (!p) return <NaoEncontrada />;
+    if (item) document.title = `${item.sigla}: ${item.nome} | Engenharias IV`;
+  }, [item]);
+  if (!item) return <NaoEncontrada />;
+  const p = { ...item, ...detalhes[item.codigo] };
 
   const vazio = <span className="text-muted">Não confirmado</span>;
   const contato: [string, ReactNode][] = [
@@ -113,8 +119,8 @@ export function Programa() {
                         {r.id ? <Link to={`/revista/${r.id}`} className="font-semibold text-accent underline-offset-2 hover:underline">{r.nome}</Link> : r.nome}
                       </th>
                       <td className="px-2 text-center tabular-nums">{r.registros}</td>
-                      {comPercentis && <td className="px-2 text-center"><Estrato valor={comFicha.find((x) => x.id === r.id)?.estratoA ?? null} /></td>}
-                      <td className="px-2 pr-3 text-center sm:pr-4"><Estrato valor={comFicha.find((x) => x.id === r.id)?.estratoE ?? null} /></td>
+                      {comPercentis && <td className="px-2 text-center"><Estrato valor={r.estratoA} /></td>}
+                      <td className="px-2 pr-3 text-center sm:pr-4"><Estrato valor={r.estratoE} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -143,7 +149,7 @@ export function Programa() {
                     return (
                       <tr key={x.sigla} className="border-t border-line">
                         <th scope="row" className="px-3 py-2 font-normal [overflow-wrap:anywhere] sm:px-4">
-                          {e.site ? <a href={e.site} className="font-semibold text-accent underline-offset-2 hover:underline">{e.sigla}</a> : <span className="font-semibold">{e.sigla}</span>}: {e.nome}
+                          <Link to={paginaEvento(e.sigla)} className="font-semibold text-accent underline-offset-2 hover:underline">{e.sigla}</Link>: {e.nome}
                         </th>
                         <td className="px-2 pr-3 text-center tabular-nums sm:pr-4">{x.registros}</td>
                       </tr>

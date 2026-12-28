@@ -1,4 +1,4 @@
-"""Junta revistas aderentes, curadoria e regras em site/src/generated/dados.json.
+"""Junta revistas aderentes, curadoria e regras em site/src/generated/, um arquivo por parte do site.
 
 Os percentis são opcionais e lidos de dados/privado/percentis.json (fora do repositório):
 {"issn": {"scopus": 90.0, "jcr": 80.0}, ...}. Sem o arquivo, ou com a opção --sem-percentis, o site mostra só os ajustes da área.
@@ -42,7 +42,7 @@ def fora_da_lista():
     return saida
 
 
-def main():
+def montar():
     arq = RAIZ / "dados" / "privado" / "percentis.json"
     percentis = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() and "--sem-percentis" not in sys.argv else {}
     scopus = arq.with_name("percentis-scopus.json")
@@ -112,30 +112,70 @@ def main():
     for e in [e for e in ler("eventos.csv") if e["Tipo"] == "Científico" and int(e["Programas"]) >= 5]:
         c = ajustados[e["Sigla"]]
         eventos.append({"sigla": e["Sigla"], "nome": c["nome"] or e["Evento"], "organizacao": c["organizacao"], "site": c["site"] or None,
-                        "tipoLink": c["tipo_link"], "abrangencia": e["Abrangência"], "registros": int(e["Registros"]), "programas": int(e["Programas"])})
+                        "tipoLink": c["tipo_link"], "abrangencia": e["Abrangência"], "registros": int(e["Registros"]), "programas": int(e["Programas"]),
+                        "completos": int(e["Trabalhos completos"]), "anos": {a: int(e[a]) for a in ("2021", "2022", "2023", "2024")}})
     # Notas oficiais da CAPES (coleta/notas.py), sem nenhuma estimativa do site.
     programas = [{"codigo": p["Código"], "nome": p["Programa"], "sigla": p["Sigla"], "ies": p["Instituição"], "uf": p["UF"], "nivel": p["Nível"],
                   "associativo": p["Associativo"] == "sim", "anterior": p["Nota anterior"], "nota": int(p["Nota"])} for p in ler("notas-quadrienal-2025.csv")]
     detalhar(programas)
     ligar_revistas(programas, saida + fora)
     ligar_eventos(programas, eventos)
-    destino = RAIZ / "site" / "src" / "generated" / "dados.json"
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "ciber": ciberseguranca(saida, eventos, programas)}, ensure_ascii=False), encoding="utf-8")
+    return {"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "ciber": ciberseguranca(saida, eventos, programas)}
+
+
+# O que as páginas de lista usam. O resto vai para o arquivo de detalhes, lido só na página de cada item.
+LISTA = {
+    "revistas": ("id", "nome", "issn", "subarea", "sociedade", "aderente", "registros", "programas", "brasil", "percentis", "estratoA", "estratoE", "foraScopus"),
+    "programas": ("codigo", "nome", "sigla", "ies", "uf", "nivel", "associativo", "anterior", "nota", "cidade", "areas"),
+    "eventos": ("sigla", "nome", "organizacao", "site", "tipoLink", "abrangencia", "registros", "programas"),
+}
+
+
+def separar(d):
+    """Divide os dados em arquivos, para cada página baixar só o que usa. Devolve {nome do arquivo: conteúdo}."""
+    def lista(itens, campos):
+        return [{c: x[c] for c in campos if c in x} for x in itens]
+
+    def detalhe(itens, campos):
+        return {x[campos[0]]: {c: v for c, v in x.items() if c not in campos} for x in itens}
+
+    return {
+        "resumo": {"cortes": d["cortes"], "comPercentis": d["comPercentis"], "revistas": len(d["revistas"]), "eventos": len(d["eventos"]), "programas": len(d["programas"])},
+        "revistas": lista(d["revistas"], LISTA["revistas"]),
+        "fora-da-lista": lista(d["foraDaLista"], LISTA["revistas"]),
+        "revistas-detalhes": detalhe(d["revistas"] + d["foraDaLista"], LISTA["revistas"]),
+        "programas": lista(d["programas"], LISTA["programas"]),
+        "programas-detalhes": detalhe(d["programas"], LISTA["programas"]),
+        "eventos": lista(d["eventos"], LISTA["eventos"]),
+        "eventos-detalhes": detalhe(d["eventos"], LISTA["eventos"]),
+        "ciber": d["ciber"],
+    }
+
+
+def main():
+    d = montar()
+    destino = RAIZ / "site" / "src" / "generated"
+    destino.mkdir(parents=True, exist_ok=True)
+    for nome, conteudo in separar(d).items():
+        (destino / f"{nome}.json").write_text(json.dumps(conteudo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    saida, fora = d["revistas"], d["foraDaLista"]
     print(f"{len(saida)} revistas, {sum(1 for s in saida if s['estratoA'])} com percentil; {len(fora)} fora da lista, {sum(1 for s in fora if s['estratoA'])} com percentil")
 
 
 def ligar_revistas(programas, revistas):
     """Põe em cada programa as 10 revistas em que mais publicou e, em cada revista, os 5 programas que mais publicaram nela."""
     ids = {i: r["id"] for r in revistas for i in r["issn"]}
-    nomes = {r["id"]: r["nome"] for r in revistas}
+    por_id = {r["id"]: r for r in revistas}
     por_programa, por_revista = {}, {}
     for x in ler("programas-revistas.csv"):
         por_programa.setdefault(x["Código"], []).append((x, int(x["Registros"])))
     for p in programas:
         itens = por_programa.get(p["codigo"], [])
         p["artigos"], p["totalRevistas"] = sum(n for _, n in itens), len(itens)
-        p["revistas"] = [{"id": ids.get(x["ISSN"]), "nome": nomes.get(ids.get(x["ISSN"])) or limpar(x["Revista"]), "registros": n} for x, n in itens[:10]]
+        p["revistas"] = []
+        for x, n in itens[:10]:
+            r = por_id.get(ids.get(x["ISSN"]), {})
+            p["revistas"].append({"id": r.get("id"), "nome": r.get("nome") or limpar(x["Revista"]), "registros": n, "estratoA": r.get("estratoA"), "estratoE": r.get("estratoE")})
         for x, n in itens:
             if x["ISSN"] in ids:
                 por_revista.setdefault(ids[x["ISSN"]], []).append({"codigo": p["codigo"], "registros": n})
@@ -144,7 +184,7 @@ def ligar_revistas(programas, revistas):
 
 
 def ligar_eventos(programas, eventos):
-    """Põe em cada programa os 10 eventos em que mais publicou, só entre os que estão na página Eventos."""
+    """Põe em cada programa os 10 eventos em que mais publicou, só entre os da página Eventos, e em cada evento os programas que publicaram nele."""
     siglas, numeros = {e["sigla"] for e in eventos}, {e["Nº"]: e for e in ler("eventos.csv")}
     por_programa = {}
     for x in ler("programas-eventos.csv"):
@@ -153,6 +193,16 @@ def ligar_eventos(programas, eventos):
         itens = [(e["Sigla"], n) for e, n in por_programa.get(p["codigo"], []) if e["Tipo"] == "Científico" and int(e["Programas"]) >= 5 and e["Sigla"] in siglas]
         p["totalEventos"], p["trabalhos"] = len(itens), sum(n for _, n in itens)
         p["eventos"] = [{"sigla": s, "registros": n} for s, n in itens[:10]]
+    com_pagina, por_evento = {p["codigo"] for p in programas}, {}
+    for codigo, itens in por_programa.items():
+        for e, n in itens:
+            por_evento.setdefault(e["Sigla"] if e["Tipo"] == "Científico" and int(e["Programas"]) >= 5 else None, []).append((codigo, n))
+    for e in eventos:
+        # Programas da base sem nota em Engenharias IV em 2025 não têm página: entram só na soma.
+        todos = sorted(por_evento[e["sigla"]], key=lambda x: -x[1])
+        e["publicam"] = [{"codigo": c, "registros": n} for c, n in todos if c in com_pagina]
+        sem = [n for c, n in todos if c not in com_pagina]
+        e["semPagina"] = {"programas": len(sem), "registros": sum(sem)}
 
 
 def ciberseguranca(revistas, eventos, programas):
