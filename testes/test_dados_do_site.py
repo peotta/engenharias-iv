@@ -65,6 +65,16 @@ class DadosDoSite(unittest.TestCase):
         for r in ler("revistas.csv"):
             self.assertEqual(sum(soma.get(i, 0) for i in re.findall(r"[0-9]{4}-[0-9]{3}[0-9Xx]", r["ISSN"].upper())), int(r["Registros"]), r["Revista"])
 
+    def test_eventos_por_programa(self):
+        soma, programas = {}, {}
+        linhas = ler("programas-eventos.csv")
+        self.assertEqual(len(linhas), len({(x["Código"], x["Nº do evento"]) for x in linhas}))
+        for x in linhas:
+            soma[x["Nº do evento"]] = soma.get(x["Nº do evento"], 0) + int(x["Registros"])
+            programas[x["Nº do evento"]] = programas.get(x["Nº do evento"], 0) + 1
+        for e in ler("eventos.csv"):
+            self.assertEqual((soma[e["Nº"]], programas[e["Nº"]]), (int(e["Registros"]), int(e["Programas"])), e["Evento"])
+
     def test_ciberseguranca(self):
         itens = ler("ciberseguranca.csv")
         self.assertEqual(len(itens), len({(i["Tipo"], i["Chave"]) for i in itens}))

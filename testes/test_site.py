@@ -38,6 +38,13 @@ class SitePublico(unittest.TestCase):
         self.assertEqual(len({e["sigla"] for e in eventos}), len(eventos))
         self.assertFalse([e for e in eventos if any("estrato" in k for k in e)])
 
+    def test_eventos_dos_programas_estao_na_pagina(self):
+        siglas = {e["sigla"] for e in self.dados["eventos"]}
+        for p in self.dados["programas"]:
+            self.assertLessEqual({e["sigla"] for e in p["eventos"]}, siglas)
+            self.assertEqual(len(p["eventos"]), min(10, p["totalEventos"]))
+            self.assertFalse([e for e in p["eventos"] if set(e) != {"sigla", "registros"}])
+
     def test_ids_unicos(self):
         ids = [r["id"] for r in self.dados["revistas"]]
         self.assertEqual(len(ids), len(set(ids)))

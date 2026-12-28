@@ -118,6 +118,7 @@ def main():
                   "associativo": p["Associativo"] == "sim", "anterior": p["Nota anterior"], "nota": int(p["Nota"])} for p in ler("notas-quadrienal-2025.csv")]
     detalhar(programas)
     ligar_revistas(programas, saida + fora)
+    ligar_eventos(programas, eventos)
     destino = RAIZ / "site" / "src" / "generated" / "dados.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps({"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "ciber": ciberseguranca(saida, eventos, programas)}, ensure_ascii=False), encoding="utf-8")
@@ -140,6 +141,18 @@ def ligar_revistas(programas, revistas):
                 por_revista.setdefault(ids[x["ISSN"]], []).append({"codigo": p["codigo"], "registros": n})
     for r in revistas:
         r["maisPublicam"] = sorted(por_revista.get(r["id"], []), key=lambda x: -x["registros"])[:5]
+
+
+def ligar_eventos(programas, eventos):
+    """Põe em cada programa os 10 eventos em que mais publicou, só entre os que estão na página Eventos."""
+    siglas, numeros = {e["sigla"] for e in eventos}, {e["Nº"]: e for e in ler("eventos.csv")}
+    por_programa = {}
+    for x in ler("programas-eventos.csv"):
+        por_programa.setdefault(x["Código"], []).append((numeros[x["Nº do evento"]], int(x["Registros"])))
+    for p in programas:
+        itens = [(e["Sigla"], n) for e, n in por_programa.get(p["codigo"], []) if e["Tipo"] == "Científico" and int(e["Programas"]) >= 5 and e["Sigla"] in siglas]
+        p["totalEventos"], p["trabalhos"] = len(itens), sum(n for _, n in itens)
+        p["eventos"] = [{"sigla": s, "registros": n} for s, n in itens[:10]]
 
 
 def ciberseguranca(revistas, eventos, programas):

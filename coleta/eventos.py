@@ -274,7 +274,7 @@ for g,v in G.items():
     nome=re.sub(r'\s+',' ',re.sub(r'\b20\d\d\b|\([^)]*\)','',nm)).strip(' -,:'); sg=aa.most_common(1)[0][0] if aa else ''; soc=''
     s=na(' '.join(raw)); tp='Institucional ou iniciação científica' if INST.search(s) else 'Científico'
     ab='Nacional' if BR.search(na(nm)) else 'Internacional' if INT.search(na(nm)) else 'A verificar'
-  R.append(dict(g=g,sigla=sg,nome=nome,soc=soc,ab=ab,tipo=tp,reg=len(xs),dist=len({tl(x['NM_TITULO']) for x in xs}),comp=sum(x['DS_NATUREZA']=='TRABALHO COMPLETO' for x in xs),progs=len({x['CD_PROGRAMA_IES'] for x in xs}),anos=dict(collections.Counter(x['AN_BASE_PRODUCAO'] for x in xs)),var=len(raw),raw=[r for r,_ in raw.most_common(4)],allraw=list(raw),cur=bool(c)))
+  R.append(dict(g=g,sigla=sg,nome=nome,soc=soc,ab=ab,tipo=tp,reg=len(xs),dist=len({tl(x['NM_TITULO']) for x in xs}),comp=sum(x['DS_NATUREZA']=='TRABALHO COMPLETO' for x in xs),progs=len({x['CD_PROGRAMA_IES'] for x in xs}),porprog=dict(collections.Counter(x['CD_PROGRAMA_IES'] for x in xs)),anos=dict(collections.Counter(x['AN_BASE_PRODUCAO'] for x in xs)),var=len(raw),raw=[r for r,_ in raw.most_common(4)],allraw=list(raw),cur=bool(c)))
 R.sort(key=lambda r:-r['reg'])
 big=[r for r in R if r['reg']>=3 and r['g']!='A:']
 rev=[]

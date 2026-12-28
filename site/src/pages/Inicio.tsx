@@ -7,7 +7,7 @@ import { DOC_AREA, eventos, programas, revistas } from '../lib/dados';
 const SECOES = [
   ['/revistas', 'Revistas', `${revistas.length} revistas usadas pela área, com percentil, fator de impacto, estrato estimado e o cálculo explicado.`],
   ['/eventos', 'Eventos', `${eventos.length} eventos e congressos em que os programas mais publicam, com organização e link. Eventos não recebem estrato.`],
-  ['/programas', 'Programas', `${programas.length} programas de pós-graduação, com nota da CAPES, linhas de pesquisa, seleção e as revistas em que mais publicam.`],
+  ['/programas', 'Programas', `${programas.length} programas de pós-graduação, com nota da CAPES, linhas de pesquisa, seleção e as revistas e os eventos em que mais publicam.`],
   ['/ciberseguranca', 'Cibersegurança', 'Seleção de revistas, eventos e programas ligados ao tema, detalhado por ser a área de pesquisa do responsável pelo site.'],
   ['/criterios', 'Critérios', 'As regras da área, a origem de cada número e as fontes usadas.'],
 ];
