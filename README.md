@@ -57,6 +57,16 @@ Base: Política de Integridade Acadêmica e Uso Responsável da Inteligência Ar
 
 **Declaração docente.** Este projeto é mantido pelo Prof. Dr. Laerte Peotta de Melo, com apoio de IA generativa na programação, na coleta de dados públicos e na redação dos textos, sob sua supervisão, revisão e responsabilidade. As notas dos programas vêm da planilha da CAPES e os estratos são calculados pelas regras em `regras/`, sem IA no cálculo.
 
+## Licença
+
+O **código** é livre, sob a [licença MIT](LICENSE): pode ser usado, alterado e redistribuído, desde que o aviso de autoria seja mantido. Vale para `coleta/`, `regras/`, `site/`, `testes/` e o código compilado em `docs/`.
+
+A licença **não cobre os dados**:
+
+- Percentis do Scopus e do JCR e fator de impacto, presentes em `docs/`, pertencem à Elsevier e à Clarivate. Reutilizar esses valores depende das condições de cada empresa.
+- Os dados de produção e dos programas em `dados/` vêm da CAPES e seguem as condições do portal de [dados abertos](https://dadosabertos.capes.gov.br).
+- A lista de periódicos aderentes é a publicada pelo PPEE/UnB.
+
 ## Crédito
 
 Inspirado no [QualisComp](https://github.com/tardellirs/qualiscomp), de Computação. O código deste projeto é próprio.
