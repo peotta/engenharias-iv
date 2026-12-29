@@ -256,7 +256,7 @@ def professores():
         if not x["Lattes"] or chave not in conhecidos:
             n = max(p["n"] for p in pessoas.values()) + 1
             conhecidos[chave] = pessoas[f"i{n}"] = {"n": n, "nome": x["Professor"], "bolsa": "", "lattes": x["Lattes"], "programas": []}
-        conhecidos[chave]["programas"].append({"codigo": x["Código"], "linhas": [v for v in x["Linhas de pesquisa"].split(" | ") if v], "origem": x["Página"], "consulta": x["Consulta"]})
+        conhecidos[chave]["programas"].append({"codigo": x["Código"], "linhas": [v for v in x["Linhas de pesquisa"].split(" | ") if v], "origem": x["Página"], "consulta": x["Consulta"], "categoria": x["Categoria"]})
     return sorted(pessoas.values(), key=lambda p: simples(p["nome"]))
 
 

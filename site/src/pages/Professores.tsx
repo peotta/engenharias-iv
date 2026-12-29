@@ -171,7 +171,7 @@ export function Professores() {
                       <div key={v.codigo} className="gap-x-6 md:grid md:grid-cols-[2fr_3fr]">
                         <div>
                           <Link to={`/programa/${v.codigo}`} className="font-semibold text-accent underline-offset-2 hover:underline">{rotulo(v.codigo)}</Link>
-                          <Origem origem={v.origem} />
+                          <Origem origem={v.origem} categoria={v.categoria} />
                         </div>
                         <p className="max-md:text-sm">{v.linhas.join('; ') || <span className="text-muted">Linha não informada</span>}</p>
                       </div>

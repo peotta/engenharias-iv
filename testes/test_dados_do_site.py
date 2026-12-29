@@ -97,13 +97,16 @@ class DadosDoSite(unittest.TestCase):
 
     def test_professores_incluidos(self):
         chave = lambda x: (simples(x["Professor"]), x["Código"])
+        self.assertEqual(len(ler("professores-incluidos.csv")), len({(x["Lattes"], x["Código"]) for x in ler("professores-incluidos.csv")}))
         base, incluidos = {chave(x) for x in ler("professores.csv")}, ler("professores-incluidos.csv")
         conhecidas = {(x["Código"], x["Linha de pesquisa"]) for x in ler("programas-linhas-2024.csv")}
         donos = {x["Lattes"]: simples(x["Professor"]) for x in ler("professores-lattes.csv")}
         for x in incluidos:
             self.assertNotIn(chave(x), base)
             self.assertEqual(donos.get(x["Lattes"], chave(x)[0]), chave(x)[0])
-            self.assertTrue(x["Página"].startswith("https://"))
+            self.assertRegex(x["Página"], "^https?://")
+            self.assertRegex(x["Lattes"], r"^[0-9]{16}$")
+            self.assertIn(x["Categoria"], ("", "Permanente", "Colaborador"))
             for nome in filter(None, x["Linhas de pesquisa"].split(" | ")):
                 self.assertIn((x["Código"], nome), conhecidas)
 

@@ -10,8 +10,9 @@ const PRIMEIROS = 10;
 /** Docentes permanentes do programa: os 10 primeiros em ordem alfabética e um botão para abrir o restante. */
 export function ProfessoresDoPrograma({ codigo }: { codigo: string }) {
   const [tudo, setTudo] = useState(false);
-  const itens = professores.flatMap((x) => x.programas.filter((v) => v.codigo === codigo).map((v) => ({ ...x, linhas: v.linhas, origem: v.origem, consulta: v.consulta })));
+  const itens = professores.flatMap((x) => x.programas.filter((v) => v.codigo === codigo).map((v) => ({ ...x, linhas: v.linhas, origem: v.origem, consulta: v.consulta, categoria: v.categoria })));
   const incluidos = itens.filter((x) => x.origem);
+  const semCategoria = incluidos.filter((x) => !x.categoria).length;
   const consulta = incluidos.map((x) => x.consulta!).sort().at(-1)?.split('-').reverse().join('/');
   if (!itens.length) return null;
   return (
@@ -19,7 +20,7 @@ export function ProfessoresDoPrograma({ codigo }: { codigo: string }) {
       <h2 className="mb-3 text-xl font-bold">{incluidos.length ? 'Professores' : 'Professores permanentes'}</h2>
       {incluidos.length > 0 && (
         <p className="mb-3">
-          <strong>{itens.length} professores:</strong> {itens.length - incluidos.length} permanentes informados à CAPES em 2024 e {incluidos.length} {incluidos.length === 1 ? 'incluído' : 'incluídos'} pela página do programa, consultada em {consulta}. Não há confirmação se os incluídos são permanentes ou colaboradores.
+          <strong>{itens.length} professores:</strong> {itens.length - incluidos.length} permanentes informados à CAPES em 2024 e {incluidos.length} {incluidos.length === 1 ? 'incluído' : 'incluídos'} pela página do programa, consultada em {consulta}. {semCategoria === 0 ? 'A categoria de cada um está abaixo do nome.' : semCategoria === incluidos.length ? 'A página não informa se são permanentes ou colaboradores.' : 'Quando a página informa a categoria, ela aparece abaixo do nome.'}
         </p>
       )}
       <div className="overflow-clip rounded-lg border border-line bg-surface">
@@ -36,7 +37,7 @@ export function ProfessoresDoPrograma({ codigo }: { codigo: string }) {
               <tr key={x.n} className="border-t border-line even:bg-surface2/50">
                 <th scope="row" className="px-3 py-2 font-semibold sm:w-1/3 sm:px-4">
                   {x.nome} <LinkLattes x={x} />
-                  <Origem origem={x.origem} />
+                  <Origem origem={x.origem} categoria={x.categoria} />
                   <span className="block text-sm font-normal text-muted sm:hidden">{x.linhas.join('; ') || 'Linha não informada'}</span>
                 </th>
                 <td className="hidden px-3 py-2 sm:table-cell">{x.linhas.join('; ') || <span className="text-muted">Não informada</span>}</td>
