@@ -11,6 +11,7 @@ const Eventos = lazy(() => import('./pages/Eventos').then((m) => ({ default: m.E
 const Evento = lazy(() => import('./pages/Evento').then((m) => ({ default: m.Evento })));
 const Programa = lazy(() => import('./pages/Programa').then((m) => ({ default: m.Programa })));
 const Programas = lazy(() => import('./pages/Programas').then((m) => ({ default: m.Programas })));
+const Professores = lazy(() => import('./pages/Professores').then((m) => ({ default: m.Professores })));
 const Ciberseguranca = lazy(() => import('./pages/Ciberseguranca').then((m) => ({ default: m.Ciberseguranca })));
 const Criterios = lazy(() => import('./pages/Criterios').then((m) => ({ default: m.Criterios })));
 
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="evento/:sigla" element={<Evento />} />
           <Route path="programa/:codigo" element={<Programa />} />
           <Route path="programas" element={<Programas />} />
+          <Route path="professores" element={<Professores />} />
           <Route path="ciberseguranca" element={<Ciberseguranca />} />
           <Route path="criterios" element={<Criterios />} />
           <Route path="*" element={<NaoEncontrada />} />

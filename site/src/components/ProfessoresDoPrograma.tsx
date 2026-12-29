@@ -1,0 +1,58 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { professores } from '../lib/professores';
+import { CorrigirProfessor } from './CorrigirProfessor';
+import { LinkLattes } from './LinkLattes';
+import { Origem } from './Origem';
+
+const PRIMEIROS = 10;
+
+/** Docentes permanentes do programa: os 10 primeiros em ordem alfabética e um botão para abrir o restante. */
+export function ProfessoresDoPrograma({ codigo }: { codigo: string }) {
+  const [tudo, setTudo] = useState(false);
+  const itens = professores.flatMap((x) => x.programas.filter((v) => v.codigo === codigo).map((v) => ({ ...x, linhas: v.linhas, origem: v.origem, consulta: v.consulta })));
+  const incluidos = itens.filter((x) => x.origem);
+  const consulta = incluidos.map((x) => x.consulta!).sort().at(-1)?.split('-').reverse().join('/');
+  if (!itens.length) return null;
+  return (
+    <section>
+      <h2 className="mb-3 text-xl font-bold">{incluidos.length ? 'Professores' : 'Professores permanentes'}</h2>
+      {incluidos.length > 0 && (
+        <p className="mb-3">
+          <strong>{itens.length} professores:</strong> {itens.length - incluidos.length} permanentes informados à CAPES em 2024 e {incluidos.length} {incluidos.length === 1 ? 'incluído' : 'incluídos'} pela página do programa, consultada em {consulta}. Não há confirmação se os incluídos são permanentes ou colaboradores.
+        </p>
+      )}
+      <div className="overflow-clip rounded-lg border border-line bg-surface">
+        <table id="professores" className="w-full border-collapse text-left">
+          <thead className="bg-brand text-white text-sm">
+            <tr>
+              <th scope="col" className="px-3 py-2 sm:px-4">Professor</th>
+              <th scope="col" className="hidden px-3 py-2 sm:table-cell">Linhas de pesquisa</th>
+              <th scope="col" className="px-2 py-2 pr-3 text-center sm:pr-4">Bolsa CNPq</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(tudo ? itens : itens.slice(0, PRIMEIROS)).map((x) => (
+              <tr key={x.n} className="border-t border-line even:bg-surface2/50">
+                <th scope="row" className="px-3 py-2 font-semibold sm:w-1/3 sm:px-4">
+                  {x.nome} <LinkLattes x={x} />
+                  <Origem origem={x.origem} />
+                  <span className="block text-sm font-normal text-muted sm:hidden">{x.linhas.join('; ') || 'Linha não informada'}</span>
+                </th>
+                <td className="hidden px-3 py-2 sm:table-cell">{x.linhas.join('; ') || <span className="text-muted">Não informada</span>}</td>
+                <td className="px-2 pr-3 text-center sm:pr-4">{x.bolsa || <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">sem bolsa</span></>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {itens.length > PRIMEIROS && (
+          <button type="button" aria-expanded={tudo} aria-controls="professores" onClick={() => setTudo(!tudo)} className="min-h-11 w-full border-t border-line bg-surface2 px-4 font-semibold text-accent hover:underline">
+            {tudo ? `Mostrar só os ${PRIMEIROS} primeiros` : `Mostrar todos os ${itens.length} professores`}
+          </button>
+        )}
+      </div>
+      <p className="mb-1 mt-2 text-sm text-muted">{!incluidos.length && 'Docentes permanentes em 2024. '}As linhas são as dos projetos de que cada um participa no programa{incluidos.length > 0 && ' ou, para os incluídos, as da página do programa'}. Para buscar por tema em todos os programas, use a página <Link to="/professores" className="underline">Professores</Link>.</p>
+      <CorrigirProfessor />
+    </section>
+  );
+}

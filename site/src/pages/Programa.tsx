@@ -1,13 +1,16 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArtigosPorEstrato } from '../components/ArtigosPorEstrato';
+import { ColunasPorAno } from '../components/ColunasPorAno';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
+import { ProfessoresDoPrograma } from '../components/ProfessoresDoPrograma';
 import { Quadro } from '../components/Quadro';
 import brutos from '../generated/programas-detalhes.json';
 import { comPercentis, mudanca, type DetalhePrograma } from '../lib/dados';
 import { eventos, paginaEvento } from '../lib/eventos';
+import { incluidosNo } from '../lib/professores';
 import { programas } from '../lib/programas';
 import { NaoEncontrada } from './NaoEncontrada';
 
@@ -33,11 +36,13 @@ export function Programa() {
     ['Coordenação', p.coordenacao ? <>{p.coordenacao}{p.coordenacaoUrl && <> <a href={p.coordenacaoUrl} className="whitespace-nowrap text-sm font-normal text-accent underline">ver fonte</a></>}</> : vazio],
     ['E-mail', p.email ? <Externo href={`mailto:${p.email}`}>{p.email}</Externo> : vazio],
   ];
+  const incluidos = incluidosNo(p.codigo);
   const sobre: [string, ReactNode][] = [
     ['Cidade', `${p.cidade}, ${p.uf}`],
     ['Instituição', p.rede === 'Particular' ? 'Particular' : `Pública ${p.rede.toLowerCase()}`],
     ['Início do programa', p.inicio],
-    ['Docentes permanentes', p.docentes],
+    [incluidos ? 'Docentes permanentes (CAPES, 2024)' : 'Docentes permanentes', p.docentes],
+    ...(incluidos ? [['Incluídos pela página do programa', incluidos] as [string, ReactNode]] : []),
     ['Com bolsa de produtividade do CNPq', p.produtividade],
     ['Nota anterior', p.anterior === 'A' ? 'Sem nota de avaliação' : `${p.anterior} (${mudanca(p).toLowerCase()})`],
     ['Código na CAPES', p.codigo],
@@ -95,6 +100,8 @@ export function Programa() {
         </div>
         <p className="mt-2 text-sm text-muted">Linhas com projeto informado à CAPES em 2024, agrupadas por área de concentração. O programa pode ter outras.</p>
       </section>
+
+      <ProfessoresDoPrograma key={p.codigo} codigo={p.codigo} />
 
       {p.artigos > 0 && <ArtigosPorEstrato dados={p.porEstrato} total={p.artigos} />}
 
@@ -167,39 +174,28 @@ export function Programa() {
       </div>
 
       <section>
-        <h2 className="mb-3 text-xl font-bold">Alunos em 2024</h2>
-        <div className={`${caixa} overflow-x-auto`}>
-          <table className="w-full border-collapse text-center tabular-nums">
-            <thead className="bg-brand text-white text-sm">
-              <tr>
-                <th scope="col" className="px-3 py-2 text-left">Curso</th>
-                <th scope="col" className="px-2 py-2">Novos</th>
-                <th scope="col" className="px-2 py-2">Matriculados</th>
-                <th scope="col" className="px-2 py-2">Titulados</th>
-                <th scope="col" className="px-2 py-2">Meses até o título</th>
-              </tr>
-            </thead>
-            <tbody>
-              {p.cursos.map((c) => (
-                <tr key={c.nome} className="border-t border-line">
-                  <th scope="row" className="px-3 py-2 text-left font-semibold">
-                    {c.nome}
-                    <span className="block text-sm font-normal text-muted">desde {c.inicio}{c.desativacao && ', em desativação'}</span>
-                  </th>
-                  <td>{c.novos}</td>
-                  <td>{c.matriculados}</td>
-                  <td>{c.titulados}</td>
-                  <td>{c.meses || <abbr title="Menos de cinco titulados no ano" className="no-underline">n/d</abbr>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <h2 className="mb-3 text-xl font-bold">Alunos, de 2021 a 2024</h2>
+        <div className="space-y-4">
+          {p.cursos.map((c) => (
+            <div key={c.nome} className={`${caixa} p-4`}>
+              <h3 className="font-semibold">{c.nome} <span className="text-sm font-normal text-muted">desde {c.inicio}{c.desativacao && ', em desativação'}</span></h3>
+              <div className="-mx-3 mt-3 grid grid-cols-2 gap-y-4 lg:grid-cols-4">
+                {([['Novos', c.novos], ['Matriculados', c.matriculados], ['Titulados', c.titulados], ['Meses até o título', c.meses]] as const).map(([titulo, valores], k) => (
+                  <div key={titulo} className={`border-line px-3 ${['', 'border-l', 'border-t pt-4 lg:border-l lg:border-t-0 lg:pt-0', 'border-l border-t pt-4 lg:border-t-0 lg:pt-0'][k]}`}>
+                    <ColunasPorAno titulo={titulo} compacto anos={Object.fromEntries(valores.map((n, i) => [2021 + i, n]))} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-        <p className="mt-2 text-sm text-muted">Meses até o título: metade dos titulados levou esse tempo ou menos. Aparece n/d quando houve menos de cinco titulados. Matriculados são os que seguiam no curso ao fim do ano.</p>
+        <p className="mt-2 text-sm text-muted">
+          <strong>Matriculados:</strong> os que seguiam no curso ao fim do ano. <strong>Meses até o título:</strong> metade dos titulados levou esse tempo ou menos. <strong>n/d:</strong> o curso ainda não existia ou, nos meses, houve menos de cinco titulados. Cada gráfico tem a própria escala: compare os números, não a altura entre gráficos.
+        </p>
       </section>
 
       <p className="text-sm text-muted">
-        <strong>Fontes:</strong> números de 2024 e linhas de pesquisa dos <a href="https://dadosabertos.capes.gov.br" className="underline">dados abertos da CAPES</a>. Contato e seleção obtidos em páginas da instituição em dezembro de 2026, que podem ter mudado. A situação atual está na <a href="https://sucupira.capes.gov.br/programas" className="underline">Plataforma Sucupira</a>.
+        <strong>Fontes:</strong> docentes e linhas de pesquisa, de 2024, e alunos, de 2021 a 2024, dos <a href="https://dadosabertos.capes.gov.br" className="underline">dados abertos da CAPES</a>. Contato e seleção obtidos em páginas da instituição em dezembro de 2026, que podem ter mudado. A situação atual está na <a href="https://sucupira.capes.gov.br/programas" className="underline">Plataforma Sucupira</a>.
       </p>
       <InformarErro assunto={`${p.sigla}, ${p.nome} (${p.codigo})`} />
     </article>

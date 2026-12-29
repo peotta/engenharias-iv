@@ -39,12 +39,14 @@ export const LISTA_ADERENTES = 'https://ppee.unb.br/wp-content/uploads/2026/11/P
 export type Evento = { sigla: string; nome: string; organizacao: string; site: string | null; tipoLink: string; abrangencia: string; registros: number; programas: number };
 export type DetalheEvento = QuemPublica & { completos: number; anos: Record<string, number> };
 
+type PorAno = (number | null)[];
+
 /** Nota oficial da CAPES. "anterior" é a dos dados abertos até 2024; "A" é programa aprovado, ainda sem nota de avaliação. */
 export type Programa = { codigo: string; nome: string; sigla: string; ies: string; uf: string; nivel: string; associativo: boolean; anterior: string; nota: number; cidade: string;
   areas: { nome: string; linhas: string[] }[] };
 export type DetalhePrograma = { rede: string; inicio: number; docentes: number; produtividade: number;
-  /** Totais de 2024. meses é a mediana até o título, 0 quando houve menos de cinco titulados. */
-  cursos: { nome: string; inicio: number; desativacao: boolean; matriculados: number; novos: number; titulados: number; meses: number }[];
+  /** Cada lista traz os quatro anos, de 2021 a 2024, com nulo antes do início do curso. meses é a mediana até o título, nula também quando houve menos de cinco titulados. */
+  cursos: { nome: string; inicio: number; desativacao: boolean; novos: PorAno; matriculados: PorAno; titulados: PorAno; meses: PorAno }[];
   /** Lidos no site do programa. Vazio quando não foi confirmado. */
   site: string; coordenacao: string; coordenacaoUrl: string; selecao: string; selecaoUrl: string; email: string; aviso: string;
   /** Artigos de 2021 a 2024. revistas traz as dez mais usadas; id é nulo quando a revista não tem página no site. */
@@ -62,7 +64,7 @@ export type Ciber = { revistas: string[]; outras: { issn: string; nome: string; 
 
 export const { cortes, comPercentis } = resumo;
 /** Quantos itens há em cada lista, sem precisar carregá-las. */
-export const totais = { revistas: resumo.revistas, foraDaLista: resumo.foraDaLista, eventos: resumo.eventos, programas: resumo.programas };
+export const totais = { revistas: resumo.revistas, foraDaLista: resumo.foraDaLista, eventos: resumo.eventos, programas: resumo.programas, professores: resumo.professores };
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =
   'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/engenharias/engenharias-iv/eng4-docarea.pdf/@@display-file/file';

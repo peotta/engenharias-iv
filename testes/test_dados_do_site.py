@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from coleta.notas import sigla, titulo
+from coleta.professores import simples
 from coleta.programas_detalhes import linha
 
 DADOS = Path(__file__).resolve().parent.parent / "dados"
@@ -57,6 +58,62 @@ class DadosDoSite(unittest.TestCase):
                 self.assertRegex(s[campo], r"^(https?://\S+)?$")
             self.assertRegex(s["E-mail"], r"^(\S+@\S+\.\S+)?$")
             self.assertNotRegex(" ".join(s.values()), "[\u2013\u2014]")
+
+    def test_alunos_por_ano(self):
+        alunos = {(x["Código"], x["Curso"], x["Ano"]): x for x in ler("programas-alunos.csv")}
+        self.assertEqual(len(alunos), len(ler("programas-alunos.csv")))
+        esperadas = set()
+        for c in ler("programas-cursos-2024.csv"):
+            esperadas |= {(c["Código"], c["Curso"], str(a)) for a in range(max(2021, int(c["Início"])), 2025)}
+            for campo in ("Matriculados", "Novos", "Titulados", "Meses até o título"):
+                self.assertEqual(alunos[c["Código"], c["Curso"], "2024"][campo], c[campo], c["Código"])
+        self.assertEqual(set(alunos), esperadas)
+        self.assertEqual(set(next(iter(alunos.values()))), {"Código", "Curso", "Ano", "Matriculados", "Novos", "Titulados", "Meses até o título"})
+
+    def test_professores(self):
+        linhas = ler("professores.csv")
+        self.assertEqual(set(linhas[0]), {"Nº", "Professor", "Código", "Bolsa", "Linhas de pesquisa"})
+        self.assertEqual(len(linhas), len({(x["Nº"], x["Código"]) for x in linhas}))
+        conhecidas = {(x["Código"], x["Linha de pesquisa"]) for x in ler("programas-linhas-2024.csv")}
+        conta = {}
+        for x in linhas:
+            conta[x["Código"]] = conta.get(x["Código"], 0) + 1
+            self.assertIn(x["Bolsa"], ("", "2", "1D", "1C", "1B", "1A", "SR"))
+            for nome in filter(None, x["Linhas de pesquisa"].split(" | ")):
+                self.assertIn((x["Código"], nome), conhecidas)
+        # Pode haver menos do que o total do programa, quando alguém pede para sair da lista.
+        for r in ler("programas-resumo-2024.csv"):
+            self.assertLessEqual(conta.get(r["Código"], 0), int(r["Docentes permanentes"]), r["Código"])
+
+    def test_lattes(self):
+        nomes = {x["Nº"]: x["Professor"] for x in ler("professores.csv")}
+        linhas = ler("professores-lattes.csv")
+        for coluna in ("Nº", "Lattes"):
+            self.assertEqual(len(linhas), len({x[coluna] for x in linhas}))
+        for x in linhas:
+            self.assertEqual(nomes[x["Nº"]], x["Professor"])
+            self.assertRegex(x["Lattes"], r"^[0-9]{16}$")
+            self.assertTrue(x["Página"].startswith("http"))
+
+    def test_professores_incluidos(self):
+        chave = lambda x: (simples(x["Professor"]), x["Código"])
+        base, incluidos = {chave(x) for x in ler("professores.csv")}, ler("professores-incluidos.csv")
+        conhecidas = {(x["Código"], x["Linha de pesquisa"]) for x in ler("programas-linhas-2024.csv")}
+        donos = {x["Lattes"]: simples(x["Professor"]) for x in ler("professores-lattes.csv")}
+        for x in incluidos:
+            self.assertNotIn(chave(x), base)
+            self.assertEqual(donos.get(x["Lattes"], chave(x)[0]), chave(x)[0])
+            self.assertTrue(x["Página"].startswith("https://"))
+            for nome in filter(None, x["Linhas de pesquisa"].split(" | ")):
+                self.assertIn((x["Código"], nome), conhecidas)
+
+    def test_regras_do_lattes(self):
+        from coleta.lattes import confirmar
+        p = [{"Nº": str(n), "Professor": nome, "Código": c} for n, nome, c in [(1, "Jose da Silva Junior", "A"), (2, "Ana Lima", "A"), (3, "Rui Reis", "A"), (4, "Rui Reis", "A"), (5, "Eva Luz", "B")]]
+        titulares = {"1": "José da Silva Jr", "2": "Ana Lima", "3": "Ana Lima", "4": "Rui Reis", "5": "Eva Luz", "6": "Eva M. Luz"}
+        candidatos = [{"Código": c, "Página": "http://x", "Lattes": i} for c, i in [("A", "1"), ("A", "2"), ("A", "3"), ("A", "4"), ("A", "5"), ("B", "6")]]
+        # Só o primeiro é certo: os outros têm dois currículos, homônimo, página de outro programa ou nome diferente.
+        self.assertEqual(confirmar(p, candidatos, titulares), {"1": ("1", "http://x")})
 
     def test_revistas_por_programa(self):
         soma = {}

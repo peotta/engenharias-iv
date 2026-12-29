@@ -12,6 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
+from coleta.professores import simples  # noqa: E402
 from regras.area14 import CORTES, classificar  # noqa: E402
 
 
@@ -120,7 +121,7 @@ def montar():
     detalhar(programas)
     ligar_revistas(programas, saida + fora)
     ligar_eventos(programas, eventos)
-    return {"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "ciber": ciberseguranca(saida, eventos, programas)}
+    return {"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "professores": professores(), "ciber": ciberseguranca(saida, eventos, programas)}
 
 
 # O que as páginas de lista usam. O resto vai para o arquivo de detalhes, lido só na página de cada item.
@@ -140,7 +141,7 @@ def separar(d):
         return {x[campos[0]]: {c: v for c, v in x.items() if c not in campos} for x in itens}
 
     return {
-        "resumo": {"cortes": d["cortes"], "comPercentis": d["comPercentis"], "revistas": len(d["revistas"]), "foraDaLista": len(d["foraDaLista"]), "eventos": len(d["eventos"]), "programas": len(d["programas"])},
+        "resumo": {"cortes": d["cortes"], "comPercentis": d["comPercentis"], "revistas": len(d["revistas"]), "foraDaLista": len(d["foraDaLista"]), "eventos": len(d["eventos"]), "programas": len(d["programas"]), "professores": sum(any("origem" not in v for v in p["programas"]) for p in d["professores"])},
         "revistas": lista(d["revistas"], LISTA["revistas"]),
         "fora-da-lista": lista(d["foraDaLista"], LISTA["revistas"]),
         "revistas-detalhes": detalhe(d["revistas"] + d["foraDaLista"], LISTA["revistas"]),
@@ -149,6 +150,7 @@ def separar(d):
         "eventos": lista(d["eventos"], LISTA["eventos"]),
         "eventos-detalhes": detalhe(d["eventos"], LISTA["eventos"]),
         "ciber": d["ciber"],
+        "professores": d["professores"],
     }
 
 
@@ -238,11 +240,38 @@ def ciberseguranca(revistas, eventos, programas):
             "programas": [{"codigo": i["Chave"], "texto": i["Texto"], "linha": i["Tipo"].endswith("linha")} for i in prog]}
 
 
+def professores():
+    """Uma entrada por pessoa, com os programas em que é docente permanente (coleta/professores.py) e o Lattes confirmado (coleta/lattes.py)."""
+    # O nome também tem de bater: se a lista for refeita e a numeração mudar, o link some em vez de trocar de dono.
+    lattes = {(x["Nº"], x["Professor"]): x["Lattes"] for x in ler("professores-lattes.csv")}
+    pessoas = {}
+    for x in ler("professores.csv"):
+        p = pessoas.setdefault(x["Nº"], {"n": int(x["Nº"]), "nome": x["Professor"], "bolsa": x["Bolsa"], "lattes": lattes.get((x["Nº"], x["Professor"]), ""), "programas": []})
+        p["programas"].append({"codigo": x["Código"], "linhas": [i for i in x["Linhas de pesquisa"].split(" | ") if i]})
+    # Vínculo que não consta na base da CAPES de 2024 e aparece na página do programa. É preenchido à mão, com a página de origem.
+    # Quem já está na lista por outro programa, com o mesmo nome e o mesmo Lattes, só ganha mais um vínculo.
+    conhecidos = {(simples(p["nome"]), p["lattes"]): p for p in pessoas.values()}
+    for x in ler("professores-incluidos.csv"):
+        chave = simples(x["Professor"]), x["Lattes"]
+        if not x["Lattes"] or chave not in conhecidos:
+            n = max(p["n"] for p in pessoas.values()) + 1
+            conhecidos[chave] = pessoas[f"i{n}"] = {"n": n, "nome": x["Professor"], "bolsa": "", "lattes": x["Lattes"], "programas": []}
+        conhecidos[chave]["programas"].append({"codigo": x["Código"], "linhas": [v for v in x["Linhas de pesquisa"].split(" | ") if v], "origem": x["Página"], "consulta": x["Consulta"]})
+    return sorted(pessoas.values(), key=lambda p: simples(p["nome"]))
+
+
 def detalhar(programas):
-    """Junta a cada programa os totais de 2024 (coleta/programas_detalhes.py) e o que foi lido no site dele (programas-sites.csv)."""
+    """Junta a cada programa os totais de 2024 (coleta/programas_detalhes.py), os alunos por ano (coleta/alunos.py) e o que foi lido no site dele (programas-sites.csv)."""
     resumo = {r["Código"]: r for r in ler("programas-resumo-2024.csv")}
     sites = {r["Código"]: r for r in ler("programas-sites.csv")}
     cursos, linhas = ler("programas-cursos-2024.csv"), ler("programas-linhas-2024.csv")
+    alunos = {(a["Código"], a["Curso"], a["Ano"]): a for a in ler("programas-alunos.csv")}
+
+    def por_ano(c, coluna):
+        """De 2021 a 2024. Nulo: o curso ainda não existia ou, nos meses, houve menos de cinco titulados."""
+        valores = [alunos.get((c["Código"], c["Curso"], a), {}).get(coluna) for a in ("2021", "2022", "2023", "2024")]
+        return [int(v) if v else None for v in valores]
+
     for p in programas:
         r, s = resumo[p["codigo"]], sites[p["codigo"]]
         areas = {}
@@ -250,8 +279,8 @@ def detalhar(programas):
             if x["Código"] == p["codigo"]:
                 areas.setdefault(x["Área de concentração"], []).append(x["Linha de pesquisa"])
         p.update(cidade=r["Cidade"], rede=r["Rede"], inicio=int(r["Início"]), docentes=int(r["Docentes permanentes"]), produtividade=int(r["Com bolsa de produtividade"]),
-                 cursos=[{"nome": c["Curso"], "inicio": int(c["Início"]), "desativacao": c["Situação"] != "Em funcionamento", "matriculados": int(c["Matriculados"]),
-                          "novos": int(c["Novos"]), "titulados": int(c["Titulados"]), "meses": int(c["Meses até o título"] or 0)} for c in cursos if c["Código"] == p["codigo"]],
+                 cursos=[{"nome": c["Curso"], "inicio": int(c["Início"]), "desativacao": c["Situação"] != "Em funcionamento", "novos": por_ano(c, "Novos"),
+                          "matriculados": por_ano(c, "Matriculados"), "titulados": por_ano(c, "Titulados"), "meses": por_ano(c, "Meses até o título")} for c in cursos if c["Código"] == p["codigo"]],
                  areas=[{"nome": a, "linhas": v} for a, v in areas.items()],
                  site=s["Site"], coordenacao=s["Coordenação"], coordenacaoUrl=s["Página da coordenação"], selecao=s["Seleção"], selecaoUrl=s["Página da seleção"], email=s["E-mail"], aviso=s["Aviso"])
 

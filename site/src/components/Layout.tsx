@@ -40,7 +40,10 @@ export function Layout() {
             Engenharias IV
             <span className="block text-sm font-normal opacity-80">Revistas, eventos e programas</span>
           </Link>
-          <nav aria-label="Principal" className="flex flex-wrap items-center gap-1 sm:ml-auto">
+          <button type="button" onClick={alternar} className="ml-auto min-h-9 xl:order-last xl:ml-0 whitespace-nowrap rounded-lg border border-white/40 px-2 text-sm font-semibold sm:px-3 sm:text-base hover:bg-white/10">
+            Tema: {escuro ? 'escuro' : 'claro'}
+          </button>
+          <nav aria-label="Principal" className="-mx-2 flex w-full flex-wrap items-center gap-1 xl:mx-0 xl:ml-auto xl:w-auto">
             <NavLink to="/" end className={aba}>
               Início
             </NavLink>
@@ -53,20 +56,22 @@ export function Layout() {
             <NavLink to="/programas" className={aba}>
               Programas
             </NavLink>
+            <NavLink to="/professores" className={aba}>
+              Professores
+            </NavLink>
             <NavLink to="/ciberseguranca" className={aba}>
               Cibersegurança
             </NavLink>
             <NavLink to="/criterios" className={aba}>
               Critérios
             </NavLink>
-            <button type="button" onClick={alternar} className="ml-1 min-h-9 whitespace-nowrap rounded-lg border border-white/40 px-2 text-sm font-semibold sm:px-3 sm:text-base hover:bg-white/10">
-              Tema: {escuro ? 'escuro' : 'claro'}
-            </button>
           </nav>
         </div>
       </header>
       <p className="border-b border-line bg-surface2 px-4 py-2 text-center text-sm">
-        {pathname.startsWith('/programa') ? (
+        {pathname.startsWith('/professores') ? (
+          <><strong>Dados da CAPES de 2024, reproduzidos dos dados abertos.</strong> Este site não é oficial.</>
+        ) : pathname.startsWith('/programa') ? (
           <><strong>Notas e números da CAPES, reproduzidos dos dados publicados.</strong> Este site não é oficial.</>
         ) : (
           <><strong>Protótipo com estimativas não oficiais.</strong> A classificação final cabe à comissão da área.</>
