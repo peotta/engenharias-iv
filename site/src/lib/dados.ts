@@ -64,7 +64,7 @@ export type Ciber = { revistas: string[]; outras: { issn: string; nome: string; 
 
 export const { cortes, comPercentis } = resumo;
 /** Quantos itens há em cada lista, sem precisar carregá-las. */
-export const totais = { revistas: resumo.revistas, foraDaLista: resumo.foraDaLista, eventos: resumo.eventos, programas: resumo.programas, professores: resumo.professores };
+export const totais = { revistas: resumo.revistas, foraDaLista: resumo.foraDaLista, eventos: resumo.eventos, programas: resumo.programas, professores: resumo.professores, professoresIncluidos: resumo.professoresIncluidos };
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =
   'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/engenharias/engenharias-iv/eng4-docarea.pdf/@@display-file/file';

@@ -141,7 +141,7 @@ def separar(d):
         return {x[campos[0]]: {c: v for c, v in x.items() if c not in campos} for x in itens}
 
     return {
-        "resumo": {"cortes": d["cortes"], "comPercentis": d["comPercentis"], "revistas": len(d["revistas"]), "foraDaLista": len(d["foraDaLista"]), "eventos": len(d["eventos"]), "programas": len(d["programas"]), "professores": sum(any("origem" not in v for v in p["programas"]) for p in d["professores"])},
+        "resumo": {"cortes": d["cortes"], "comPercentis": d["comPercentis"], "revistas": len(d["revistas"]), "foraDaLista": len(d["foraDaLista"]), "eventos": len(d["eventos"]), "programas": len(d["programas"]), "professores": sum(any("origem" not in v for v in p["programas"]) for p in d["professores"]), "professoresIncluidos": sum(all("origem" in v for v in p["programas"]) for p in d["professores"])},
         "revistas": lista(d["revistas"], LISTA["revistas"]),
         "fora-da-lista": lista(d["foraDaLista"], LISTA["revistas"]),
         "revistas-detalhes": detalhe(d["revistas"] + d["foraDaLista"], LISTA["revistas"]),

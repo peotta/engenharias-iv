@@ -42,7 +42,7 @@ export function Professores() {
   const tema = q.get('tema') ?? '';
   const soBolsa = q.get('bolsa') === '1';
   useEffect(() => {
-    document.title = 'Professores | Engenharias IV';
+    document.title = 'Docentes | Engenharias IV';
   }, []);
   function mudar(mudancas: Record<string, string>) {
     setQ(
@@ -76,26 +76,29 @@ export function Professores() {
   return (
     <div className="space-y-5">
       <Quadro
-        titulo="Professores"
+        titulo="Docentes"
         apresentacao={
           <p>
-            {daCapes.length.toLocaleString('pt-BR')} docentes permanentes dos {programas.length} programas de Engenharias IV, com suas linhas de pesquisa. Busque por um tema para saber quem pesquisa e em qual programa. Os dados são de 2024.{incluidos > 0 && <> Mais {incluidos === 1 ? 'um professor foi incluído' : `${incluidos} professores foram incluídos`} pela página do programa, uma informação mais atualizada que a base de 2024. <strong>Lista atualizada em {atualizado}.</strong></>}
+            {daCapes.length.toLocaleString('pt-BR')} docentes permanentes dos {programas.length} programas de Engenharias IV, com suas linhas de pesquisa. Busque por um tema para saber quem pesquisa e em qual programa. Os dados são de 2024.{incluidos > 0 && <> Mais {incluidos === 1 ? 'um docente foi incluído' : `${incluidos} docentes foram incluídos`} pela página do programa, uma informação mais atualizada que a base de 2024. <strong>Lista atualizada em {atualizado}.</strong></>}
           </p>
         }
         esquerda={
           <>
             <h2 className="font-semibold">Como ler</h2>
-            <p><strong>Linhas de pesquisa:</strong> as dos projetos de que o professor participa no programa, informados à CAPES em 2024. A pessoa pode pesquisar outros temas. Em {semLinha} dos {vinculos.length.toLocaleString('pt-BR')} vínculos, nenhuma linha foi informada.</p>
+            <p><strong>Linhas de pesquisa:</strong> as dos projetos de que o docente participa no programa, informados à CAPES em 2024. A pessoa pode pesquisar outros temas. Em {semLinha} dos {vinculos.length.toLocaleString('pt-BR')} vínculos, nenhuma linha foi informada.</p>
             <p><strong>Tema de pesquisa:</strong> cada programa dá o nome que quer às suas linhas. O filtro junta as parecidas em temas. É um agrupamento deste site, não da CAPES, e uma linha pode estar em mais de um tema. A tabela mantém os nomes originais.</p>
             <p><strong>Bolsa CNPq:</strong> categoria da bolsa de produtividade, como consta na base da CAPES. O traço indica que não há bolsa informada.</p>
-            <p><strong>Lattes:</strong> aparece para {comLattes.toLocaleString('pt-BR')} professores. O link está em página do programa ou da instituição, e o nome no currículo é igual ao da CAPES. Sem essa confirmação, fica sem link.</p>
-            {incluidos > 0 && <p><strong>Por que o número pode ser diferente do da CAPES:</strong> a base da CAPES é de 2024. A página do programa costuma trazer o corpo docente mais atualizado. Quem aparece só nela é incluído à parte, com a fonte indicada, e não entra na contagem oficial. As páginas foram consultadas em {atualizado}.</p>}
+            <p><strong>Lattes:</strong> aparece para {comLattes.toLocaleString('pt-BR')} docentes. O link está em página do programa ou da instituição, e o nome no currículo é igual ao da CAPES. Sem essa confirmação, fica sem link.</p>
+            {incluidos > 0 && <p><strong>Por que o número pode ser diferente do da CAPES:</strong> quem entrou no programa depois de 2024 não está na base da CAPES. Quando aparece na página do programa, é incluído à parte, com a fonte indicada, e não entra na contagem oficial. As páginas foram consultadas em {atualizado}.</p>}
           </>
         }
         direita={
           <>
+            <h2 className="font-semibold">Esta pessoa ainda está no programa?</h2>
+            <p>A lista de docentes permanentes é um retrato de 2024, ano dos dados da CAPES. Desde então, a equipe pode ter mudado: <strong>quem saiu do programa ainda aparece aqui</strong>.</p>
+            <p>Para saber quem está hoje, consulte a página do programa, que é a informação mais atualizada. Se ela for diferente desta lista, vale o que está nela. Confira antes de procurar um orientador.</p>
             <h2 className="font-semibold">O que esta lista não é</h2>
-            <p>Não é um cadastro oficial nem mede a qualidade do professor. Quem saiu do programa depois de 2024 pode continuar na lista, e quem entrou só aparece se estiver na página consultada. Para orientação, confirme na página do programa.</p>
+            <p>Não é um cadastro oficial nem mede a qualidade do docente.</p>
             <CorrigirProfessor />
           </>
         }
@@ -110,7 +113,7 @@ export function Professores() {
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm md:grid-cols-[2fr_5.5rem_2fr]">
         <label className="col-span-2 block font-semibold md:col-span-1">
-          Buscar professor ou tema
+          Buscar docente ou tema
           <input type="search" value={busca} onChange={(e) => mudar({ q: e.target.value })} placeholder="Nome ou linha de pesquisa" className={`${campo} placeholder:text-muted`} />
         </label>
         <label className="block font-semibold">
@@ -132,7 +135,7 @@ export function Professores() {
           Tema de pesquisa
           <select value={tema} onChange={(e) => mudar({ tema: e.target.value })} className={campo}>
             <option value="">Todos os temas</option>
-            {temas.map(([t, n]) => <option key={t} value={t}>{t} ({n} {n === 1 ? 'professor' : 'professores'})</option>)}
+            {temas.map(([t, n]) => <option key={t} value={t}>{t} ({n} {n === 1 ? 'docente' : 'docentes'})</option>)}
           </select>
         </label>
         <label className="col-span-2 inline-flex min-h-10 cursor-pointer items-center gap-2 self-end md:col-span-1">
@@ -142,7 +145,7 @@ export function Professores() {
       </form>
 
       <div className="flex min-h-9 flex-wrap items-center gap-3">
-        <p role="status">{filtrado ? `${lista.length.toLocaleString('pt-BR')} de ${total} professores` : `${total} professores`}</p>
+        <p role="status">{filtrado ? `${lista.length.toLocaleString('pt-BR')} de ${total} docentes` : `${total} docentes`}</p>
         {filtrado && (
           <button type="button" onClick={() => setQ({}, { replace: true })} className="min-h-9 rounded-lg border border-line bg-surface px-3 text-sm font-semibold hover:bg-surface2">
             Limpar filtros e ver todos
@@ -155,9 +158,9 @@ export function Professores() {
           <table className="w-full border-collapse text-left">
             <thead style={{ top: topo }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
-                <th scope="col" className="hidden px-4 py-2 md:table-cell">Professor</th>
+                <th scope="col" className="hidden px-4 py-2 md:table-cell">Docente</th>
                 <th scope="col" className="px-3 py-2">
-                  <span className="md:hidden">Professor, programa e linhas</span>
+                  <span className="md:hidden">Docente, programa e linhas</span>
                   <span className="hidden grid-cols-[2fr_3fr] gap-x-6 md:grid"><span>Programa</span><span>Linhas de pesquisa</span></span>
                 </th>
                 <th scope="col" className="px-3 py-2 text-center">Bolsa CNPq</th>
@@ -186,7 +189,7 @@ export function Professores() {
           </table>
         </div>
       ) : (
-        <p className="rounded-lg border border-line bg-surface p-6">Nenhum professor com esses filtros. Tente uma palavra mais geral do tema. A página traz os docentes permanentes em 2024 e quem foi incluído pela página do programa.</p>
+        <p className="rounded-lg border border-line bg-surface p-6">Nenhum docente com esses filtros. Tente uma palavra mais geral do tema. A página traz os docentes permanentes em 2024 e quem foi incluído pela página do programa.</p>
       )}
       <Paginas pagina={pagina} total={lista.length} porPagina={POR_PAGINA} mudar={(n) => mudar({ pagina: n > 1 ? String(n) : '' })} tabela={tabela} fixo={topo} />
     </div>

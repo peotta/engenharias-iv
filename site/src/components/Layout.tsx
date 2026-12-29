@@ -38,7 +38,7 @@ export function Layout() {
         <div className="mx-auto flex max-w-[80rem] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
           <Link to="/" className="text-lg font-bold leading-tight">
             Engenharias IV
-            <span className="block text-sm font-normal opacity-80">Revistas, eventos e programas</span>
+            <span className="block text-sm font-normal opacity-80">Revistas, eventos, programas e docentes</span>
           </Link>
           <button type="button" onClick={alternar} className="ml-auto min-h-9 xl:order-last xl:ml-0 whitespace-nowrap rounded-lg border border-white/40 px-2 text-sm font-semibold sm:px-3 sm:text-base hover:bg-white/10">
             Tema: {escuro ? 'escuro' : 'claro'}
@@ -57,7 +57,7 @@ export function Layout() {
               Programas
             </NavLink>
             <NavLink to="/professores" className={aba}>
-              Professores
+              Docentes
             </NavLink>
             <NavLink to="/ciberseguranca" className={aba}>
               Cibersegurança
@@ -70,7 +70,7 @@ export function Layout() {
       </header>
       <p className="border-b border-line bg-surface2 px-4 py-2 text-center text-sm">
         {pathname.startsWith('/professores') ? (
-          <><strong>Dados da CAPES de 2024, reproduzidos dos dados abertos.</strong> Este site não é oficial.</>
+          <><strong>Dados da CAPES de 2024, completados com as páginas dos programas.</strong> Este site não é oficial.</>
         ) : pathname.startsWith('/programa') ? (
           <><strong>Notas e números da CAPES, reproduzidos dos dados publicados.</strong> Este site não é oficial.</>
         ) : (

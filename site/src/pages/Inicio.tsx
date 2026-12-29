@@ -8,7 +8,7 @@ const SECOES = [
   ['/revistas', 'Revistas', `${totais.revistas} revistas aderentes à área, com percentil, fator de impacto, estrato estimado e o cálculo explicado. Nos filtros, mais ${totais.foraDaLista} não aderentes, sem o estrato E.`],
   ['/eventos', 'Eventos', `${totais.eventos} eventos e congressos em que os programas mais publicam, com organização, link e quem publica em cada um. Eventos não recebem estrato.`],
   ['/programas', 'Programas', `${totais.programas} programas de pós-graduação, com nota da CAPES, linhas de pesquisa, seleção e as revistas e os eventos em que mais publicam.`],
-  ['/professores', 'Professores', `${totais.professores.toLocaleString('pt-BR')} docentes permanentes, com busca por nome, tema, UF e programa. Mostra quem pesquisa cada assunto e onde.`],
+  ['/professores', 'Docentes', `${(totais.professores + totais.professoresIncluidos).toLocaleString('pt-BR')} docentes: ${totais.professores.toLocaleString('pt-BR')} permanentes da base da CAPES de 2024 e ${totais.professoresIncluidos.toLocaleString('pt-BR')} incluídos pela página do programa, informação mais atualizada. Busca por nome, tema, UF e programa.`],
   ['/ciberseguranca', 'Cibersegurança', 'Seleção de revistas, eventos e programas ligados ao tema, detalhado por ser a área de pesquisa do responsável pelo site.'],
   ['/criterios', 'Critérios', 'As regras da área, a origem de cada número e as fontes usadas.'],
 ];
@@ -21,7 +21,7 @@ const METODO = [
   ['Estratos Q, A e E', 'Documento de Área e Qualis 2017-2020', 'Calculados por este site, com as mesmas regras para todas as revistas. O cálculo de cada uma aparece na página dela.'],
   ['Eventos', 'dados abertos da CAPES, 2021 a 2024', 'A CAPES não padroniza os nomes dos eventos. As variações foram reunidas pela sigla e pelo nome, e por isso as contagens são aproximadas. Entram os eventos científicos usados por 5 ou mais programas. Organização e links foram pesquisados à parte.'],
   ['Programas', 'planilha de resultados da CAPES, dados abertos e páginas dos programas', 'As notas vêm da planilha da Avaliação Quadrienal, de maio de 2026. Cursos, linhas de pesquisa e total de docentes são de 2024, e os totais de estudantes, de 2021 a 2024. Coordenação, seleção e contato foram consultados na página de cada programa.'],
-  ['Professores', 'dados abertos da CAPES, 2024, páginas dos programas e Plataforma Lattes', 'Docentes permanentes de cada programa em 2024. Quem está só na página do programa entra à parte, com a fonte indicada. A linha de pesquisa é a dos projetos de que cada um participa. Só entram nome, programa, linhas, bolsa de produtividade e o link do Lattes, quando citado pela instituição e confirmado pelo nome no currículo. A metodologia completa está na página Professores. Documento, nascimento e nacionalidade ficam de fora.'],
+  ['Docentes', 'dados abertos da CAPES, 2024, páginas dos programas e Plataforma Lattes', 'Docentes permanentes de cada programa em 2024. Quem está só na página do programa entra à parte, com a fonte indicada. A linha de pesquisa é a dos projetos de que cada um participa. Só entram nome, programa, linhas, bolsa de produtividade e o link do Lattes, quando citado pela instituição e confirmado pelo nome no currículo. A metodologia completa está na página Docentes. Documento, nascimento e nacionalidade ficam de fora.'],
   ['Sites das revistas', 'OpenAlex', 'Os endereços foram testados um a um. Só entram os que abriram na página da revista ou são de editora conhecida. Alguns foram corrigidos à mão.'],
 ];
 

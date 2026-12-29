@@ -101,7 +101,7 @@ export function Programa() {
         <p className="mt-2 text-sm text-muted">Linhas com projeto informado à CAPES em 2024, agrupadas por área de concentração. O programa pode ter outras.</p>
       </section>
 
-      <ProfessoresDoPrograma key={p.codigo} codigo={p.codigo} />
+      <ProfessoresDoPrograma key={p.codigo} codigo={p.codigo} site={p.site} />
 
       {p.artigos > 0 && <ArtigosPorEstrato dados={p.porEstrato} total={p.artigos} />}
 
