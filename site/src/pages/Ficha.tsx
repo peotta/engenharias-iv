@@ -1,13 +1,14 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Dados, PorAno } from '../components/Dados';
+import { Dados } from '../components/Dados';
 import { Simulador } from '../components/Simulador';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
+import { ColunasPorAno } from '../components/ColunasPorAno';
+import { ProgramasQuePublicam } from '../components/ProgramasQuePublicam';
 import { Quadro } from '../components/Quadro';
 import brutos from '../generated/revistas-detalhes.json';
 import { comPercentis, DOC_AREA, LISTA_ADERENTES, LISTA_SCOPUS, LISTA_SCOPUS_MOTIVO, pct, textoAderencia, type DetalheRevista } from '../lib/dados';
-import { programas } from '../lib/programas';
 import { foraDaLista, revistas } from '../lib/revistas';
 import { NaoEncontrada } from './NaoEncontrada';
 
@@ -16,7 +17,7 @@ const cartao = 'rounded-lg border border-line bg-surface p-4';
 
 export function Ficha() {
   const { id } = useParams();
-  const item = [...revistas, ...foraDaLista].find((x) => x.id === id);
+  const item = [...revistas, ...foraDaLista].find((x) => x.id === id || x.issn.includes(id ?? ''));
   const nome = item?.nome;
   useEffect(() => {
     if (nome) document.title = `${nome} | Engenharias IV`;
@@ -142,29 +143,13 @@ export function Ficha() {
         </p>
       </section>
 
-      <div className={`grid gap-6 ${r.maisPublicam.length ? 'md:grid-cols-2' : ''}`}>
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+          <ProgramasQuePublicam dados={r} oque="Artigos declarados" />
           <section>
             <Dados titulo="Uso na área, 2021 a 2024" linhas={uso} />
-            <PorAno anos={r.anos} />
+            <ColunasPorAno anos={r.anos} />
             <p className="mt-2 text-sm text-muted">Fonte: dados abertos da CAPES. Um artigo com autores de dois programas gera dois registros.</p>
           </section>
-          {r.maisPublicam.length > 0 && (
-            <section>
-              <h2 className="mb-3 text-xl font-bold">Programas que mais publicam aqui</h2>
-              <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
-                {r.maisPublicam.map((x) => {
-                  const p = programas.find((y) => y.codigo === x.codigo)!;
-                  return (
-                    <li key={x.codigo} className="flex justify-between gap-4 px-4 py-2.5">
-                      <Link to={`/programa/${p.codigo}`} className="font-semibold text-accent underline-offset-2 hover:underline">{p.sigla}: {p.nome}{p.nivel.includes('profissional') && ' (profissional)'}</Link>
-                      <span className="tabular-nums">{x.registros}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="mt-2 text-sm text-muted">Registros de 2021 a 2024, até cinco programas entre os 88 com página no site.</p>
-            </section>
-          )}
       </div>
       <InformarErro assunto={`${r.nome} (${r.issn[0]})`} />
     </article>

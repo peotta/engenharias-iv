@@ -65,6 +65,16 @@ class DadosDoSite(unittest.TestCase):
         for r in ler("revistas.csv"):
             self.assertEqual(sum(soma.get(i, 0) for i in re.findall(r"[0-9]{4}-[0-9]{3}[0-9Xx]", r["ISSN"].upper())), int(r["Registros"]), r["Revista"])
 
+    def test_anos_das_revistas_por_programa(self):
+        anos, soma = ("2021", "2022", "2023", "2024"), {}
+        for x in ler("programas-revistas.csv"):
+            self.assertEqual(sum(int(x[a]) for a in anos), int(x["Registros"]))
+            for a in anos:
+                soma[x["ISSN"], a] = soma.get((x["ISSN"], a), 0) + int(x[a])
+        for r in ler("revistas.csv"):
+            for a in anos:
+                self.assertEqual(sum(soma.get((i, a), 0) for i in re.findall(r"[0-9]{4}-[0-9]{3}[0-9X]", r["ISSN"].upper())), int(r[a]), r["Revista"])
+
     def test_eventos_por_programa(self):
         soma, programas = {}, {}
         linhas = ler("programas-eventos.csv")

@@ -6,6 +6,8 @@ import { Quadro } from '../components/Quadro';
 import { comPercentis, cortes, DOC_AREA, LISTA_ADERENTES, LISTA_SCOPUS, niveis, quartil } from '../lib/dados';
 
 const RELATORIO = 'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/engenharias/EngenhariasIV.pdf/@@display-file/file';
+/** Uma cor por número, só para distinguir. A do fator de impacto é a mesma da página da revista. Contraste mínimo de 4,5 com o texto branco. */
+const CORES: Record<string, string> = { 'Fator de impacto': '#003366', JCR: '#1f5fa8', Scopus: '#00737d', Q: '#5b4b9a', A: '#8a6100', E: '#006633' };
 const ORIGEM = [
   ['Fator de impacto', 'Journal Citation Reports (JCR), da Clarivate, edição com dados de 2025.', 'O JCR divide as citações recebidas em 2025 pelos artigos que a revista publicou em 2023 e 2024 pelo número desses artigos. Serve de consulta e não entra na conta do estrato, porque varia muito entre áreas.'],
   ['JCR', 'Percentil do fator de impacto, no mesmo JCR.', 'Mostra a posição da revista dentro da categoria. Se ela está em mais de uma, vale o maior percentil.'],
@@ -14,6 +16,10 @@ const ORIGEM = [
   ['A', 'Estimativa deste site, pelos cortes do Qualis 2017-2020.', 'Usa o mesmo percentil, dividido em oito faixas (item 1). A CAPES não publica estratos por revista neste ciclo.'],
   ['E', 'Estimativa deste site, pelos ajustes do Documento de Área (seção 7.1, pág. 31).', 'Parte do estrato A e aplica os ajustes da área (item 2).'],
 ];
+
+function Etiqueta({ nome, largura = 'min-w-8 px-2' }: { nome: string; largura?: string }) {
+  return <span className={`inline-flex h-7 ${largura} items-center justify-center rounded font-mono text-sm font-bold text-white dark:ring-1 dark:ring-white/25`} style={{ backgroundColor: CORES[nome] }}>{nome}</span>;
+}
 
 export function Criterios() {
   useEffect(() => {
@@ -32,7 +38,7 @@ export function Criterios() {
         }
         esquerda={
           <>
-            <h2 className="font-semibold">Q, A e E são estimativas deste site</h2>
+            <h2 className="flex flex-wrap items-center gap-1.5 font-semibold"><Etiqueta nome="Q" /> <Etiqueta nome="A" /> <Etiqueta nome="E" /> <span>são estimativas deste site</span></h2>
             <p>São calculadas a partir dos percentis do JCR e do Scopus. Não são classificação oficial da CAPES: a decisão final é da comissão da área.</p>
           </>
         }
@@ -46,7 +52,9 @@ export function Criterios() {
         <dl className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
           {ORIGEM.map(([nome, fonte, conta]) => (
             <div key={nome} className="px-4 py-3 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-x-6 sm:px-6">
-              <dt className="font-semibold">{nome}</dt>
+              <dt className="mb-2 sm:mb-0 sm:self-center">
+                <Etiqueta nome={nome} largura="w-[9.5rem]" />
+              </dt>
               <dd><span className="block">{fonte}</span><span className="block text-sm text-muted">{conta}</span></dd>
             </div>
           ))}

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { ColunasFiltro } from '../components/ColunasFiltro';
 import { InformarErro } from '../components/InformarErro';
-import { Nota } from '../components/Nota';
+import { CORES_NOTA, Nota } from '../components/Nota';
 import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
 import { mudanca, semAcento, type Programa } from '../lib/dados';
@@ -18,7 +19,7 @@ const ordens: Record<string, [string, (a: Programa, b: Programa) => number]> = {
   uf: ['UF', (a, b) => pt(a.uf, b.uf) || b.nota - a.nota || pt(a.sigla, b.sigla)],
 };
 const unicos = (v: string[]) => [...new Set(v)].sort(pt);
-const notas = [7, 6, 5, 4, 3, 2, 1].map((n) => ({ n, total: programas.filter((p) => p.nota === n).length })).filter((x) => x.total);
+const notas = [7, 6, 5, 4, 3, 2, 1].filter((n) => programas.some((p) => p.nota === n));
 
 const POR_PAGINA = 20;
 
@@ -48,13 +49,14 @@ export function Programas() {
       { replace: true },
     );
   }
-  const lista = programas
-    .filter((p) => (!nota || p.nota === nota) && (!uf || p.uf === uf) && (!nivel || p.nivel === nivel))
+  // O gráfico conta com os outros filtros aplicados, menos o da nota.
+  const semNota = programas
+    .filter((p) => (!uf || p.uf === uf) && (!nivel || p.nivel === nivel))
     .filter((p) => {
       const alvo = semAcento(`${p.nome} ${p.sigla} ${p.ies} ${p.codigo} ${p.cidade} ${p.areas.map((a) => `${a.nome} ${a.linhas.join(' ')}`).join(' ')}`);
       return semAcento(busca.trim()).split(/\s+/).every((t) => alvo.includes(t));
-    })
-    .sort(ordens[ordem][1]);
+    });
+  const lista = semNota.filter((p) => !nota || p.nota === nota).sort(ordens[ordem][1]);
   const pagina = Math.min(Math.max(1, Math.trunc(Number(q.get('pagina'))) || 1), Math.max(1, Math.ceil(lista.length / POR_PAGINA)));
 
   return (
@@ -83,18 +85,19 @@ export function Programas() {
         }
       />
 
-      <div role="group" aria-label="Filtrar por nota" className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={!nota} onClick={() => mudar('nota', '')} className={`min-h-11 rounded-lg border bg-surface px-3 text-sm font-semibold hover:bg-surface2 ${nota ? 'border-line' : 'border-accent ring-1 ring-accent'}`}>
-          Todas as notas
-        </button>
-        {notas.map(({ n, total }) => (
-          <button key={n} type="button" aria-pressed={nota === n} onClick={() => mudar('nota', nota === n ? '' : String(n))} className={`flex min-h-11 items-center gap-2 rounded-lg border bg-surface px-3 hover:bg-surface2 ${nota === n ? 'border-accent ring-1 ring-accent' : 'border-line'}`}>
-            <span className="sr-only">Nota</span>
-            <Nota n={n} />
-            <span className="text-sm">{total} programas</span>
-          </button>
-        ))}
-      </div>
+      <ColunasFiltro
+        titulo="Programas por nota"
+        apresentacao="Clique em uma nota para filtrar a tabela."
+        prefixo="Nota "
+        um="programa"
+        varios="programas"
+        base={semNota.length}
+        colunas={notas.map((n) => ({ chave: String(n), total: semNota.filter((p) => p.nota === n).length, cor: CORES_NOTA[7 - n] }))}
+        escolhidas={nota ? [String(nota)] : []}
+        alternar={(n) => mudar('nota', nota === Number(n) ? '' : n)}
+        limpar={() => mudar('nota', '')}
+        textoLimpar="Todas as notas"
+      />
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm md:grid-cols-[2fr_5.5rem_1.5fr_1fr]">
         <label className="col-span-2 block font-semibold md:col-span-1">

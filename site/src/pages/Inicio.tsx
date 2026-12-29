@@ -5,7 +5,7 @@ import { Quadro } from '../components/Quadro';
 import { DOC_AREA, totais } from '../lib/dados';
 
 const SECOES = [
-  ['/revistas', 'Revistas', `${totais.revistas} revistas usadas pela área, com percentil, fator de impacto, estrato estimado e o cálculo explicado.`],
+  ['/revistas', 'Revistas', `${totais.revistas} revistas aderentes à área, com percentil, fator de impacto, estrato estimado e o cálculo explicado. Nos filtros, mais ${totais.foraDaLista} não aderentes, sem o estrato E.`],
   ['/eventos', 'Eventos', `${totais.eventos} eventos e congressos em que os programas mais publicam, com organização, link e quem publica em cada um. Eventos não recebem estrato.`],
   ['/programas', 'Programas', `${totais.programas} programas de pós-graduação, com nota da CAPES, linhas de pesquisa, seleção e as revistas e os eventos em que mais publicam.`],
   ['/ciberseguranca', 'Cibersegurança', 'Seleção de revistas, eventos e programas ligados ao tema, detalhado por ser a área de pesquisa do responsável pelo site.'],
@@ -35,9 +35,12 @@ export function Inicio() {
       <Quadro
         titulo="Sobre este site"
         apresentacao={
+          <>
           <p>
             Engenharias IV é a área da CAPES que reúne os programas de pós-graduação em Engenharia Elétrica e Engenharia Biomédica. O propósito deste site é juntar em um só lugar informações que hoje estão espalhadas: onde a área publica, como as revistas se posicionam e como são os programas.
           </p>
+          <p className="mt-3">Um projeto do <a href="https://peotta.github.io/" className="font-semibold underline">Prof. Dr. Laerte Peotta de Melo</a>.</p>
+          </>
         }
         esquerda={
           <>
@@ -80,7 +83,7 @@ export function Inicio() {
         </section>
         <section>
           <h2 className="text-xl font-bold">Quem faz</h2>
-          <p className="mt-2">Projeto independente do Prof. Dr. Laerte Peotta de Melo, com apoio de IA generativa na programação, na coleta de dados públicos e na redação, sob sua revisão e responsabilidade. O cálculo dos estratos não usa IA. O código e os dados abertos estão no <a href="https://github.com/peotta/engenharias-iv" className="text-accent underline">GitHub</a>.</p>
+          <p className="mt-2">Projeto independente do <a href="https://peotta.github.io/" className="text-accent underline">Prof. Dr. Laerte Peotta de Melo</a>, com apoio de IA generativa na programação, na coleta de dados públicos e na redação, sob sua revisão e responsabilidade. O cálculo dos estratos não usa IA. O código e os dados abertos estão no <a href="https://github.com/peotta/engenharias-iv" className="text-accent underline">GitHub</a>.</p>
         </section>
       </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ArtigosPorEstrato } from '../components/ArtigosPorEstrato';
 import { Estrato } from '../components/Estrato';
 import { InformarErro } from '../components/InformarErro';
 import { Nota } from '../components/Nota';
@@ -94,6 +95,8 @@ export function Programa() {
         </div>
         <p className="mt-2 text-sm text-muted">Linhas com projeto informado à CAPES em 2024, agrupadas por área de concentração. O programa pode ter outras.</p>
       </section>
+
+      {p.artigos > 0 && <ArtigosPorEstrato dados={p.porEstrato} total={p.artigos} />}
 
       <div className={`grid gap-6 ${p.revistas.length && p.eventos.length ? 'lg:grid-cols-2' : ''}`}>
         {p.revistas.length > 0 && (

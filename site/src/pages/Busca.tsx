@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Estrato } from '../components/Estrato';
+import { ColunasFiltro } from '../components/ColunasFiltro';
+import { CORES, Estrato } from '../components/Estrato';
 import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
 import { combina, comPercentis, cortes, DOC_AREA, LISTA_ADERENTES, niveis, pct, quartil, type Revista } from '../lib/dados';
@@ -20,11 +21,14 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
   nome: ['Nome', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 };
 const PAGINA = 20;
+/** Aderentes e fora da lista, somadas. */
+const total = (revistas.length + foraDaLista.length).toLocaleString('pt-BR');
 const COLUNAS: { titulo: string; itens: [string, string][]; nota?: string }[] = [
   {
     titulo: 'Colunas com dados das fontes',
     itens: [
       ...(comPercentis ? [['Scopus e JCR', 'Percentil em cada base. Vale o maior.'], ['Fator de impacto', 'Valor do JCR, só para consulta. Não entra no cálculo.']] as [string, string][] : []),
+      ['Aderente', 'Sim, se a revista consta na lista de periódicos de 2021-2024. Não, se está fora dela.'],
       ['Programas', 'Quantos dos 97 programas da área, na base de 2021 a 2024, declararam artigos na revista.'],
       ['Uso pela área', 'Parcela dos registros brasileiros na revista que veio desses programas.'],
     ],
@@ -113,10 +117,16 @@ export function Busca() {
     );
   }
 
-  const passa = (r: Revista) => (!busca.trim() || combina(r, busca.trim())) && (!sub || r.subarea === sub) && (!estratos.length || estratos.includes(r.estratoE ?? '')) && (!soSociedade || Boolean(r.sociedade));
-  const lista = (comFora ? [...revistas, ...foraDaLista] : revistas).filter(passa).sort(ordens[ordem][1]);
+  // O gráfico conta com os outros filtros aplicados, menos o do estrato.
+  const passaSemEstrato = (r: Revista) => (!busca.trim() || combina(r, busca.trim())) && (!sub || r.subarea === sub) && (!soSociedade || Boolean(r.sociedade));
+  const passa = (r: Revista) => passaSemEstrato(r) && (!estratos.length || estratos.includes(r.estratoE ?? ''));
+  const semFiltroE = (comFora ? [...revistas, ...foraDaLista] : revistas).filter(passaSemEstrato);
+  const semEstimativa = semFiltroE.filter((r) => !r.estratoE).length;
+  const lista = semFiltroE.filter(passa).sort(ordens[ordem][1]);
   const pagina = Math.min(Math.max(1, Math.trunc(Number(q.get('pagina'))) || 1), Math.max(1, Math.ceil(lista.length / PAGINA)));
   const escondidas = comFora || !busca.trim() ? 0 : foraDaLista.filter(passa).length;
+  const aderentes = lista.filter((r) => r.aderente).length;
+  const fora = lista.length - aderentes;
   const baseOrdem = BASES.find(([k]) => k === ordem);
   const filtrado = Boolean(busca || sub || estratos.length || soSociedade || comFora);
 
@@ -126,7 +136,16 @@ export function Busca() {
     <div className="space-y-5">
       <Quadro
         titulo="Revistas"
-        apresentacao={<p>Consulte o estrato estimado de {revistas.length} revistas em que os programas de Engenharias IV publicaram entre 2021 e 2024. <strong>As revistas são aderentes à Engenharias IV</strong>, conforme a <a href={LISTA_ADERENTES} className="underline">lista de periódicos de 2021-2024</a>, publicada pelo PPEE/UnB. As que não constam nela têm aviso na tabela. Abra uma revista para ver o cálculo.</p>}
+        apresentacao={
+          <>
+            <p>
+              A tabela traz <strong>{revistas.length} revistas aderentes</strong> à área, com o estrato estimado. Elas constam na <a href={LISTA_ADERENTES} className="underline">lista de periódicos de 2021-2024</a>, publicada pelo PPEE/UnB.
+            </p>
+            <p className="mt-2">
+              Nos filtros, é possível somar <strong>{foraDaLista.length} não aderentes</strong> e consultar {total} revistas. Elas não constam na lista, mas 3 ou mais programas da área publicaram nelas. <strong>Por que foram mantidas:</strong> a lista não é exaustiva, e a comissão da área pode considerar o artigo aderente. Por isso, elas mostram só Q e A, sem o estrato E. Abra uma revista para ver o cálculo.
+            </p>
+          </>
+        }
         esquerda={<Colunas {...COLUNAS[0]} />}
         direita={<Colunas {...COLUNAS[1]} siglas />}
         rodape={
@@ -139,6 +158,22 @@ export function Busca() {
         <p>
           Os percentis do Scopus e do JCR são licenciados e não aparecem aqui. Abra a revista e digite o percentil para ver o estrato. As de sociedades científicas da área já mostram estimativa, porque têm ajuste próprio.
         </p>
+      )}
+
+      {comPercentis && (
+        <ColunasFiltro
+          titulo="Revistas por estrato E estimado"
+          apresentacao="Clique em um ou mais estratos para filtrar a tabela."
+          um="revista"
+          varios="revistas"
+          base={semFiltroE.length}
+          colunas={niveis.map((n) => ({ chave: `E${n}`, total: semFiltroE.filter((r) => r.estratoE === `E${n}`).length, cor: CORES[n - 1] }))}
+          escolhidas={estratos}
+          alternar={(e) => mudar('estrato', (estratos.includes(e) ? estratos.filter((x) => x !== e) : [...estratos, e].sort()).join(','))}
+          limpar={() => mudar('estrato', '')}
+          textoLimpar="Todos os estratos"
+          rodape={<><strong>Estimativa deste site, não é classificação oficial da CAPES.</strong> Conta revistas, não artigos.{semEstimativa > 0 && ` Fora das colunas: ${semEstimativa} ${semEstimativa === 1 ? 'revista sem estimativa' : 'revistas sem estimativa'}.`}</>}
+        />
       )}
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="space-y-4 rounded-lg border border-line border-t-4 border-t-[var(--m1)] bg-surface p-4">
@@ -168,33 +203,33 @@ export function Busca() {
           </label>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          {comPercentis && <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="float-left mr-2 font-semibold">Estrato E</legend>
-            {niveis.map((n) => {
-              const e = `E${n}`;
-              const marcado = estratos.includes(e);
-              return (
-                <label key={e} className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded border px-2 font-mono text-sm ${marcado ? 'border-accent bg-surface2 font-bold' : 'border-line'}`}>
-                  <input type="checkbox" className="accent-accent" checked={marcado} onChange={() => mudar('estrato', (marcado ? estratos.filter((x) => x !== e) : [...estratos, e].sort()).join(','))} />
-                  {e}
-                </label>
-              );
-            })}
-          </fieldset>}
           <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
             <input type="checkbox" className="accent-accent" checked={soSociedade} onChange={() => mudar('sociedade', soSociedade ? '' : '1')} />
             Só de sociedades nacionais da área
           </label>
           <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
             <input type="checkbox" className="accent-accent" checked={comFora} onChange={() => mudar('fora', comFora ? '' : '1')} />
-            Incluir {foraDaLista.length} fora da lista de aderentes, sem estimativa E
+            Mostrar também {foraDaLista.length} revistas fora da lista de aderentes{comPercentis && ' (só com Q e A)'}
           </label>
         </div>
+        <details className="text-sm">
+          <summary className="w-fit cursor-pointer font-semibold text-accent">O que são as revistas fora da lista de aderentes?</summary>
+          <div className="mt-2 grid gap-x-8 gap-y-2 md:grid-cols-2">
+            <p>São revistas em que os programas da área publicaram entre 2021 e 2024, mas que não constam na <a href={LISTA_ADERENTES} className="text-accent underline">lista de periódicos aderentes</a>, publicada pelo PPEE/UnB. Ao marcar a opção, a consulta passa de {revistas.length} para {total} revistas: {revistas.length} aderentes e {foraDaLista.length} fora da lista.</p>
+            <p><strong>Quais aparecem:</strong> as usadas por 3 ou mais programas, as que estão entre as 10 mais usadas de algum programa e as citadas em Cibersegurança. As demais tiveram pouco uso e ficaram de fora.</p>
+            <p><strong>Por que não têm estrato E:</strong> o E inclui os ajustes da área, que pode ou não considerar o artigo aderente. O site mostra só o que vem do percentil: Q e A. A decisão é da comissão da área.</p>
+            <p><strong>Não é sinal de revista ruim:</strong> a lista não é exaustiva, e {foraDaLista.filter((r) => r.estratoA === 'A1').length} delas têm posição A1 pelo percentil.</p>
+          </div>
+        </details>
       </form>
 
       <div className="flex min-h-9 flex-wrap items-center gap-3">
         <p role="status">
-          {lista.length} {lista.length === 1 ? 'revista' : 'revistas'}
+          {comFora ? (
+            <><strong>{lista.length.toLocaleString('pt-BR')} {lista.length === 1 ? 'revista' : 'revistas'}</strong>: {aderentes} {aderentes === 1 ? 'aderente' : 'aderentes'} e {fora} fora da lista de aderentes</>
+          ) : (
+            <><strong>{lista.length}</strong> {lista.length === 1 ? 'revista aderente' : 'revistas aderentes'}</>
+          )}
         </p>
         {escondidas > 0 && (
           <button type="button" onClick={() => mudar('fora', '1')} className="min-h-9 rounded-lg border border-line bg-surface px-3 font-semibold hover:bg-surface2">
@@ -229,8 +264,9 @@ export function Busca() {
             <thead style={{ top: alturas.tabela }} className="sticky z-10 bg-brand text-white text-sm">
               <tr>
                 <th scope="col" className="px-3 py-2 sm:px-4">Revista</th>
-                <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Programas</th>
-                <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Uso pela área</th>
+                <th scope="col" className="hidden px-3 py-2 text-center md:table-cell">Aderente</th>
+                <th scope="col" className="hidden px-3 py-2 text-center lg:table-cell">Programas</th>
+                <th scope="col" className="hidden px-3 py-2 text-center lg:table-cell">Uso pela área</th>
                 {comPercentis && BASES.map(([k, t]) => <th key={k} scope="col" className="hidden px-3 py-2 text-center md:table-cell">{t}</th>)}
                 {comPercentis && <th scope="col" className="px-2 py-2 text-center">Q</th>}
                 {comPercentis && <th scope="col" className="px-2 py-2 text-center">A</th>}
@@ -246,13 +282,14 @@ export function Busca() {
                     </Link>
                     <span className="block text-sm text-muted">
                       {[r.subarea, r.sociedade].filter(Boolean).join(' · ')}
-                      {!r.aderente && <span className="block">Fora da lista de aderentes</span>}
+                      <span className="block md:hidden">Aderente: {r.aderente ? 'sim' : 'não'}</span>
                       {baseOrdem && <span className="block md:hidden">{baseOrdem[1]}: {num(r.percentis?.[baseOrdem[0]]) ?? 'sem dado'}</span>}
                       {r.foraScopus && <span className="block font-semibold text-warn">Fora do Scopus: última cobertura em {r.foraScopus.ano}</span>}
                     </span>
                   </th>
-                  <td className="hidden px-3 text-center tabular-nums md:table-cell">{r.programas}</td>
-                  <td className="hidden px-3 text-center tabular-nums md:table-cell">{pct(r)}</td>
+                  <td className={`hidden px-3 text-center md:table-cell ${r.aderente ? '' : 'font-semibold text-warn'}`}>{r.aderente ? 'Sim' : 'Não'}</td>
+                  <td className="hidden px-3 text-center tabular-nums lg:table-cell">{r.programas}</td>
+                  <td className="hidden px-3 text-center tabular-nums lg:table-cell">{pct(r)}</td>
                   {comPercentis && BASES.map(([k]) => (
                     <td key={k} className="hidden px-3 text-center tabular-nums md:table-cell">
                       {num(r.percentis?.[k]) ?? <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">sem dado</span></>}

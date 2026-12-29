@@ -17,7 +17,9 @@ export type Revista = {
   estratoE: string | null;
   foraScopus: { ano: number; motivo: string } | null;
 };
-export type DetalheRevista = {
+/** Todos os programas com página no site que publicaram ali, do maior para o menor. semPagina soma os demais da base. */
+export type QuemPublica = { publicam: { codigo: string; registros: number }[]; semPagina: { programas: number; registros: number } };
+export type DetalheRevista = QuemPublica & {
   site: string | null;
   /** Estrato garantido pelos ajustes da área, sem contar o percentil. */
   piso: number | null;
@@ -25,8 +27,6 @@ export type DetalheRevista = {
   anos: Record<string, number>;
   passos: Passo[];
   alertas: string[];
-  /** Até cinco programas, só entre os que têm página no site. */
-  maisPublicam: { codigo: string; registros: number }[];
 };
 
 /** Listas de títulos que o Scopus deixou de cobrir: a oficial, mais recente, e a que ainda informava o motivo. */
@@ -37,9 +37,7 @@ export const LISTA_SCOPUS_MOTIVO = 'https://www.library.unimas.my/images/2026/re
 export const LISTA_ADERENTES = 'https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf';
 
 export type Evento = { sigla: string; nome: string; organizacao: string; site: string | null; tipoLink: string; abrangencia: string; registros: number; programas: number };
-export type DetalheEvento = { completos: number; anos: Record<string, number>;
-  /** Todos os programas com página no site que publicaram no evento. semPagina soma os demais da base. */
-  publicam: { codigo: string; registros: number }[]; semPagina: { programas: number; registros: number } };
+export type DetalheEvento = QuemPublica & { completos: number; anos: Record<string, number> };
 
 /** Nota oficial da CAPES. "anterior" é a dos dados abertos até 2024; "A" é programa aprovado, ainda sem nota de avaliação. */
 export type Programa = { codigo: string; nome: string; sigla: string; ies: string; uf: string; nivel: string; associativo: boolean; anterior: string; nota: number; cidade: string;
@@ -50,10 +48,13 @@ export type DetalhePrograma = { rede: string; inicio: number; docentes: number; 
   /** Lidos no site do programa. Vazio quando não foi confirmado. */
   site: string; coordenacao: string; coordenacaoUrl: string; selecao: string; selecaoUrl: string; email: string; aviso: string;
   /** Artigos de 2021 a 2024. revistas traz as dez mais usadas; id é nulo quando a revista não tem página no site. */
-  artigos: number; totalRevistas: number; revistas: { id: string | null; nome: string; registros: number; estratoA: string | null; estratoE: string | null }[];
+  porEstrato: PorEstrato; artigos: number; totalRevistas: number; revistas: { id: string | null; nome: string; registros: number; estratoA: string | null; estratoE: string | null }[];
   /** Trabalhos de 2021 a 2024 só nos eventos da página Eventos. eventos traz os dez mais usados. */
   trabalhos: number; totalEventos: number; eventos: { sigla: string; registros: number }[];
 };
+
+/** Registros de artigos por estrato E, do E1 ao E8. Cada lista traz os quatro anos, de 2021 a 2024. semDado: revista aderente sem estimativa. foraDaLista: revista fora da lista de aderentes. */
+export type PorEstrato = { estratos: number[][]; semDado: number[]; foraDaLista: number[] };
 
 /** Seleção do tema, em dados/ciberseguranca.csv. linha indica linha de pesquisa; sem ela, houve projeto em 2024. */
 export type Ciber = { revistas: string[]; outras: { issn: string; nome: string; registros: number; programas: number }[]; eventos: string[];
@@ -61,7 +62,7 @@ export type Ciber = { revistas: string[]; outras: { issn: string; nome: string; 
 
 export const { cortes, comPercentis } = resumo;
 /** Quantos itens há em cada lista, sem precisar carregá-las. */
-export const totais = { revistas: resumo.revistas, eventos: resumo.eventos, programas: resumo.programas };
+export const totais = { revistas: resumo.revistas, foraDaLista: resumo.foraDaLista, eventos: resumo.eventos, programas: resumo.programas };
 export const niveis = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DOC_AREA =
   'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/engenharias/engenharias-iv/eng4-docarea.pdf/@@display-file/file';

@@ -44,12 +44,21 @@ class SitePublico(unittest.TestCase):
             self.assertEqual(len(p["eventos"]), min(10, p["totalEventos"]))
             self.assertFalse([e for e in p["eventos"] if set(e) != {"sigla", "registros"}])
 
-    def test_programas_de_cada_evento_somam_o_total(self):
+    def test_artigos_por_estrato_somam_o_total(self):
+        for p in self.dados["programas"]:
+            e = p["porEstrato"]
+            self.assertEqual(len(e["estratos"]), 8)
+            linhas = [*e["estratos"], e["semDado"], e["foraDaLista"]]
+            self.assertEqual({len(x) for x in linhas}, {4})
+            self.assertEqual(sum(map(sum, linhas)), p["artigos"], p["codigo"])
+
+    def test_programas_de_cada_evento_e_revista_somam_o_total(self):
         paginas = {p["codigo"] for p in self.dados["programas"]}
-        for e in self.dados["eventos"]:
-            self.assertEqual(len(e["publicam"]) + e["semPagina"]["programas"], e["programas"], e["sigla"])
-            self.assertEqual(sum(x["registros"] for x in e["publicam"]) + e["semPagina"]["registros"], e["registros"], e["sigla"])
-            self.assertEqual(sum(e["anos"].values()), e["registros"], e["sigla"])
+        for e in self.dados["eventos"] + self.dados["revistas"] + self.dados["foraDaLista"]:
+            self.assertEqual(len(e["publicam"]) + e["semPagina"]["programas"], e["programas"], e["nome"])
+            self.assertEqual(sum(x["registros"] for x in e["publicam"]) + e["semPagina"]["registros"], e["registros"], e["nome"])
+            self.assertEqual(sum(e["anos"].values()), e["registros"], e["nome"])
+            self.assertEqual(e["publicam"], sorted(e["publicam"], key=lambda x: -x["registros"]))
             self.assertLessEqual({x["codigo"] for x in e["publicam"]}, paginas)
 
     def test_arquivos_separados_nao_perdem_dados(self):
@@ -57,6 +66,12 @@ class SitePublico(unittest.TestCase):
         for origem, lista, chave in (("revistas", "revistas", "id"), ("foraDaLista", "fora-da-lista", "id"), ("programas", "programas", "codigo"), ("eventos", "eventos", "sigla")):
             detalhes = a["revistas-detalhes" if chave == "id" else f"{origem}-detalhes"]
             self.assertEqual([{**x, **detalhes[x[chave]]} for x in a[lista]], self.dados[origem])
+
+    def test_aderentes_e_fora_da_lista_nao_se_misturam(self):
+        aderentes, fora = self.dados["revistas"], self.dados["foraDaLista"]
+        self.assertTrue(all(r["aderente"] for r in aderentes))
+        self.assertFalse(any(r["aderente"] or r["estratoE"] for r in fora))
+        self.assertFalse({r["id"] for r in aderentes} & {r["id"] for r in fora})
 
     def test_ids_unicos(self):
         ids = [r["id"] for r in self.dados["revistas"]]

@@ -26,7 +26,6 @@ def ler(nome):
 
 def fora_da_lista():
     """ISSN das revistas fora da lista de aderentes que ganham ficha: usadas por 3 ou mais programas, entre as 10 mais usadas de algum, ou citadas em Cibersegurança."""
-    curadas = {c["issn"] for c in ler("curadoria-prototipo.csv")}
     na_lista = {a["ISSN"] for a in ler("aderentes.csv")}
     com_pagina, vistas, citadas = {p["Código"] for p in ler("notas-quadrienal-2025.csv")}, {}, {i["Chave"] for i in ler("ciberseguranca.csv") if i["Tipo"] == "outra revista"}
     for x in ler("programas-revistas.csv"):
@@ -37,7 +36,7 @@ def fora_da_lista():
     saida = []
     for r in ler("revistas.csv"):
         issns = set(r["ISSN"].split(", "))
-        if r["ISSN"] not in na_lista and not issns & curadas and (int(r["Programas"]) >= MIN_PROGRAMAS or issns & citadas):
+        if r["ISSN"] not in na_lista and (int(r["Programas"]) >= MIN_PROGRAMAS or issns & citadas):
             saida.append(r["ISSN"])
     return saida
 
@@ -73,7 +72,8 @@ def montar():
     for r in ler("revistas.csv"):
         if r["ISSN"] not in aderentes and r["ISSN"] not in curadoria and r["ISSN"] not in com_ficha:
             continue
-        c = curadoria.get(r["ISSN"], vazia)
+        # Fora da lista de aderentes, os ajustes da área não se aplicam: a revista mostra só Q e A.
+        c = vazia if r["ISSN"] in com_ficha else curadoria.get(r["ISSN"], vazia)
         ident = c.get("issn") or r["ISSN"].split(", ")[0]
         # Scopus e JCR podem estar sob ISSN diferentes (impresso e eletrônico) da mesma revista.
         p = {}
@@ -140,7 +140,7 @@ def separar(d):
         return {x[campos[0]]: {c: v for c, v in x.items() if c not in campos} for x in itens}
 
     return {
-        "resumo": {"cortes": d["cortes"], "comPercentis": d["comPercentis"], "revistas": len(d["revistas"]), "eventos": len(d["eventos"]), "programas": len(d["programas"])},
+        "resumo": {"cortes": d["cortes"], "comPercentis": d["comPercentis"], "revistas": len(d["revistas"]), "foraDaLista": len(d["foraDaLista"]), "eventos": len(d["eventos"]), "programas": len(d["programas"])},
         "revistas": lista(d["revistas"], LISTA["revistas"]),
         "fora-da-lista": lista(d["foraDaLista"], LISTA["revistas"]),
         "revistas-detalhes": detalhe(d["revistas"] + d["foraDaLista"], LISTA["revistas"]),
@@ -163,7 +163,7 @@ def main():
 
 
 def ligar_revistas(programas, revistas):
-    """Põe em cada programa as 10 revistas em que mais publicou e, em cada revista, os 5 programas que mais publicaram nela."""
+    """Põe em cada programa as 10 revistas em que mais publicou e, em cada revista, os programas que publicaram nela."""
     ids = {i: r["id"] for r in revistas for i in r["issn"]}
     por_id = {r["id"]: r for r in revistas}
     por_programa, por_revista = {}, {}
@@ -172,15 +172,35 @@ def ligar_revistas(programas, revistas):
     for p in programas:
         itens = por_programa.get(p["codigo"], [])
         p["artigos"], p["totalRevistas"] = sum(n for _, n in itens), len(itens)
+        p["porEstrato"] = por_estrato([(por_id.get(ids.get(x["ISSN"])), [int(x[a]) for a in ("2021", "2022", "2023", "2024")]) for x, _ in itens])
         p["revistas"] = []
         for x, n in itens[:10]:
             r = por_id.get(ids.get(x["ISSN"]), {})
             p["revistas"].append({"id": r.get("id"), "nome": r.get("nome") or limpar(x["Revista"]), "registros": n, "estratoA": r.get("estratoA"), "estratoE": r.get("estratoE")})
+    for codigo, itens in por_programa.items():
         for x, n in itens:
             if x["ISSN"] in ids:
-                por_revista.setdefault(ids[x["ISSN"]], []).append({"codigo": p["codigo"], "registros": n})
+                por_revista.setdefault(ids[x["ISSN"]], []).append((codigo, n))
     for r in revistas:
-        r["maisPublicam"] = sorted(por_revista.get(r["id"], []), key=lambda x: -x["registros"])[:5]
+        r.update(quem_publica(por_revista.get(r["id"], []), programas))
+
+
+def por_estrato(pares):
+    """Registros de artigos por ano, de 2021 a 2024, em cada estrato E. Os sem estimativa ficam em duas contas: revista aderente sem dado e revista fora da lista."""
+    conta = {"estratos": [[0] * 4 for _ in range(8)], "semDado": [0] * 4, "foraDaLista": [0] * 4}
+    for r, anos in pares:
+        alvo = conta["estratos"][int(r["estratoE"][1]) - 1] if r and r["estratoE"] else conta["semDado" if r and r["aderente"] else "foraDaLista"]
+        for i, n in enumerate(anos):
+            alvo[i] += n
+    return conta
+
+
+def quem_publica(pares, programas):
+    """Do maior para o menor, os programas com página no site. Os da base sem nota em Engenharias IV em 2025 não têm página: entram só na soma."""
+    com_pagina = {p["codigo"] for p in programas}
+    todos = sorted(pares, key=lambda x: -x[1])
+    sem = [n for c, n in todos if c not in com_pagina]
+    return {"publicam": [{"codigo": c, "registros": n} for c, n in todos if c in com_pagina], "semPagina": {"programas": len(sem), "registros": sum(sem)}}
 
 
 def ligar_eventos(programas, eventos):
@@ -193,16 +213,12 @@ def ligar_eventos(programas, eventos):
         itens = [(e["Sigla"], n) for e, n in por_programa.get(p["codigo"], []) if e["Tipo"] == "Científico" and int(e["Programas"]) >= 5 and e["Sigla"] in siglas]
         p["totalEventos"], p["trabalhos"] = len(itens), sum(n for _, n in itens)
         p["eventos"] = [{"sigla": s, "registros": n} for s, n in itens[:10]]
-    com_pagina, por_evento = {p["codigo"] for p in programas}, {}
+    por_evento = {}
     for codigo, itens in por_programa.items():
         for e, n in itens:
             por_evento.setdefault(e["Sigla"] if e["Tipo"] == "Científico" and int(e["Programas"]) >= 5 else None, []).append((codigo, n))
     for e in eventos:
-        # Programas da base sem nota em Engenharias IV em 2025 não têm página: entram só na soma.
-        todos = sorted(por_evento[e["sigla"]], key=lambda x: -x[1])
-        e["publicam"] = [{"codigo": c, "registros": n} for c, n in todos if c in com_pagina]
-        sem = [n for c, n in todos if c not in com_pagina]
-        e["semPagina"] = {"programas": len(sem), "registros": sum(sem)}
+        e.update(quem_publica(por_evento[e["sigla"]], programas))
 
 
 def ciberseguranca(revistas, eventos, programas):

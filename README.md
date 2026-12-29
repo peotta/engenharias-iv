@@ -4,7 +4,7 @@ Estimativa **não oficial** do estrato de artigos em periódicos segundo o Docum
 
 **Site:** https://peotta.github.io/engenharias-iv/
 
-**Situação:** protótipo com 536 revistas, das quais 535 constam na [lista de periódicos aderentes](https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf) publicada pelo PPEE/UnB.
+**Situação:** protótipo com 535 revistas que constam na [lista de periódicos aderentes](https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf) publicada pelo PPEE/UnB.
 
 ## Estrutura
 

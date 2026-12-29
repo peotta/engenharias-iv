@@ -81,7 +81,7 @@ export function Layout() {
       </main>
       <footer className="border-t border-line bg-surface">
         <p className="mx-auto max-w-[80rem] px-4 py-4 text-center text-sm text-muted">
-          Projeto independente de Prof. Dr. Laerte Peotta de Melo, sem vínculo com a CAPES. Inspirado no{' '}
+          Projeto independente de <a className="underline" href="https://peotta.github.io/">Prof. Dr. Laerte Peotta de Melo</a>, sem vínculo com a CAPES. Inspirado no{' '}
           <a className="underline" href="https://qualiscomp.com/">
             QualisComp
           </a>

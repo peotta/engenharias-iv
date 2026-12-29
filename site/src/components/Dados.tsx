@@ -14,17 +14,3 @@ export function Dados({ titulo, linhas }: { titulo: string; linhas: [string, str
     </section>
   );
 }
-
-export function PorAno({ anos }: { anos: Record<string, number> }) {
-  return (
-    <table className="mt-3 w-full border-collapse rounded-lg border border-line bg-surface text-center tabular-nums">
-      <caption className="mb-1 text-left text-sm text-muted">Registros por ano</caption>
-      <thead className="bg-brand text-white text-sm">
-        <tr>{Object.keys(anos).map((a) => <th key={a} scope="col" className="py-1.5">{a}</th>)}</tr>
-      </thead>
-      <tbody>
-        <tr>{Object.entries(anos).map(([a, n]) => <td key={a} className="py-2">{n}</td>)}</tr>
-      </tbody>
-    </table>
-  );
-}

@@ -1,5 +1,5 @@
 /** Uma cor por posição, do 1º ao 8º estrato. Todas têm contraste mínimo de 4,5 com o texto branco. */
-const CORES = ['#006633', '#3f7d20', '#00737d', '#1f5fa8', '#5b4b9a', '#8a6100', '#b04a12', '#a32638'];
+export const CORES = ['#006633', '#3f7d20', '#00737d', '#1f5fa8', '#5b4b9a', '#8a6100', '#b04a12', '#a32638'];
 
 /** Etiqueta do estrato (A1, E3) ou do quartil (Q2). O texto sempre traz o código, a cor só reforça a posição. */
 export function Estrato({ valor, grande = false }: { valor: string | null; grande?: boolean }) {
