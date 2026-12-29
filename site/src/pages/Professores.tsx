@@ -7,7 +7,7 @@ import { Origem } from '../components/Origem';
 import { Paginas } from '../components/Paginas';
 import { Quadro } from '../components/Quadro';
 import { semAcento } from '../lib/dados';
-import { professores } from '../lib/professores';
+import { professores, temasDe } from '../lib/professores';
 import { programas } from '../lib/programas';
 import { useAlturaTopo } from '../lib/useAlturaTopo';
 
@@ -26,6 +26,7 @@ const opcoes = programas.map((p) => ({ codigo: p.codigo, uf: p.uf, texto: rotulo
 const total = professores.length.toLocaleString('pt-BR');
 const daCapes = professores.filter((x) => x.programas.some((v) => !v.origem));
 const incluidos = professores.length - daCapes.length;
+const atualizado = professores.flatMap((x) => x.programas.map((v) => v.consulta ?? '')).sort().at(-1)!.split('-').reverse().join('/');
 const vinculos = daCapes.flatMap((x) => x.programas).filter((v) => !v.origem);
 const semLinha = vinculos.filter((v) => !v.linhas.length).length;
 // Texto de busca de cada vínculo, já sem acento, para não refazer a cada tecla.
@@ -38,7 +39,7 @@ export function Professores() {
   const busca = q.get('q') ?? '';
   const uf = q.get('uf') ?? '';
   const codigo = q.get('programa') ?? '';
-  const linha = q.get('linha') ?? '';
+  const tema = q.get('tema') ?? '';
   const soBolsa = q.get('bolsa') === '1';
   useEffect(() => {
     document.title = 'Professores | Engenharias IV';
@@ -59,17 +60,17 @@ export function Professores() {
   }
 
   const termos = semAcento(busca.trim()).split(/\s+/);
-  // Busca, UF, programa e linha têm de valer para o mesmo vínculo.
-  const semLinhaEscolhida = professores
+  // Busca, UF, programa e tema têm de valer para o mesmo vínculo.
+  const semTemaEscolhido = professores
     .filter((x) => !soBolsa || x.bolsa)
     .map((x) => ({ x, vinculos: x.programas.filter((v, i) => (!codigo || v.codigo === codigo) && (!uf || programa.get(v.codigo)!.uf === uf) && termos.every((t) => alvos.get(x.n)![i].includes(t))) }))
     .filter((y) => y.vinculos.length);
-  const lista = semLinhaEscolhida.filter((y) => !linha || y.vinculos.some((v) => v.linhas.includes(linha))).map((y) => y.x);
-  // A lista de linhas segue os outros filtros, com quantos professores há em cada uma. A escolhida nunca some.
-  const porLinha = new Map<string, number>(linha ? [[linha, 0]] : []);
-  for (const y of semLinhaEscolhida) for (const l of new Set(y.vinculos.flatMap((v) => v.linhas))) porLinha.set(l, (porLinha.get(l) ?? 0) + 1);
-  const linhas = [...porLinha].sort(([a], [b]) => pt(a, b));
-  const filtrado = Boolean(busca.trim() || uf || codigo || linha || soBolsa);
+  const lista = semTemaEscolhido.filter((y) => !tema || y.vinculos.some((v) => temasDe(v.linhas).includes(tema))).map((y) => y.x);
+  // A lista de temas segue os outros filtros, com quantos professores há em cada um. O escolhido nunca some, e Outros fica no fim.
+  const porTema = new Map<string, number>(tema ? [[tema, 0]] : []);
+  for (const y of semTemaEscolhido) for (const t of temasDe(y.vinculos.flatMap((v) => v.linhas))) porTema.set(t, (porTema.get(t) ?? 0) + 1);
+  const temas = [...porTema].sort(([a], [b]) => Number(a === 'Outros') - Number(b === 'Outros') || pt(a, b));
+  const filtrado = Boolean(busca.trim() || uf || codigo || tema || soBolsa);
   const pagina = Math.min(Math.max(1, Math.trunc(Number(q.get('pagina'))) || 1), Math.max(1, Math.ceil(lista.length / POR_PAGINA)));
 
   return (
@@ -78,22 +79,23 @@ export function Professores() {
         titulo="Professores"
         apresentacao={
           <p>
-            {daCapes.length.toLocaleString('pt-BR')} docentes permanentes dos {programas.length} programas de Engenharias IV, com suas linhas de pesquisa. Busque por um tema para saber quem pesquisa e em qual programa. Os dados são de 2024.{incluidos > 0 && ` Mais ${incluidos === 1 ? 'um professor foi incluído' : `${incluidos} professores foram incluídos`} pela página do programa.`}
+            {daCapes.length.toLocaleString('pt-BR')} docentes permanentes dos {programas.length} programas de Engenharias IV, com suas linhas de pesquisa. Busque por um tema para saber quem pesquisa e em qual programa. Os dados são de 2024.{incluidos > 0 && <> Mais {incluidos === 1 ? 'um professor foi incluído' : `${incluidos} professores foram incluídos`} pela página do programa, uma informação mais atualizada que a base de 2024. <strong>Lista atualizada em {atualizado}.</strong></>}
           </p>
         }
         esquerda={
           <>
             <h2 className="font-semibold">Como ler</h2>
-            <p><strong>Linhas de pesquisa:</strong> as dos projetos de que o professor participa no programa, informados à CAPES em 2024. A pessoa pode pesquisar outros temas. Em {semLinha} dos {vinculos.length.toLocaleString('pt-BR')} vínculos, nenhuma linha foi informada. Cada programa nomeia as suas: para reunir nomes parecidos, use a busca por tema.</p>
+            <p><strong>Linhas de pesquisa:</strong> as dos projetos de que o professor participa no programa, informados à CAPES em 2024. A pessoa pode pesquisar outros temas. Em {semLinha} dos {vinculos.length.toLocaleString('pt-BR')} vínculos, nenhuma linha foi informada.</p>
+            <p><strong>Tema de pesquisa:</strong> cada programa dá o nome que quer às suas linhas. O filtro junta as parecidas em temas. É um agrupamento deste site, não da CAPES, e uma linha pode estar em mais de um tema. A tabela mantém os nomes originais.</p>
             <p><strong>Bolsa CNPq:</strong> categoria da bolsa de produtividade, como consta na base da CAPES. O traço indica que não há bolsa informada.</p>
             <p><strong>Lattes:</strong> aparece para {comLattes.toLocaleString('pt-BR')} professores. O link está em página do programa ou da instituição, e o nome no currículo é igual ao da CAPES. Sem essa confirmação, fica sem link.</p>
-            {incluidos > 0 && <p><strong>Por que o número pode ser diferente do da CAPES:</strong> a base da CAPES é de 2024. Quem aparece só na página do programa é incluído à parte, com a fonte indicada, e não entra na contagem oficial.</p>}
+            {incluidos > 0 && <p><strong>Por que o número pode ser diferente do da CAPES:</strong> a base da CAPES é de 2024. A página do programa costuma trazer o corpo docente mais atualizado. Quem aparece só nela é incluído à parte, com a fonte indicada, e não entra na contagem oficial. As páginas foram consultadas em {atualizado}.</p>}
           </>
         }
         direita={
           <>
             <h2 className="font-semibold">O que esta lista não é</h2>
-            <p>Não é um cadastro oficial nem mede a qualidade do professor. Entradas e saídas depois de 2024 não aparecem. Para orientação, confirme na página do programa.</p>
+            <p>Não é um cadastro oficial nem mede a qualidade do professor. Quem saiu do programa depois de 2024 pode continuar na lista, e quem entrou só aparece se estiver na página consultada. Para orientação, confirme na página do programa.</p>
             <CorrigirProfessor />
           </>
         }
@@ -127,10 +129,10 @@ export function Professores() {
           </select>
         </label>
         <label className="col-span-2 block min-w-0 font-semibold">
-          Linha de pesquisa
-          <select value={linha} onChange={(e) => mudar({ linha: e.target.value })} className={campo}>
-            <option value="">Todas ({linhas.length})</option>
-            {linhas.map(([l, n]) => <option key={l} value={l}>{l} ({n})</option>)}
+          Tema de pesquisa
+          <select value={tema} onChange={(e) => mudar({ tema: e.target.value })} className={campo}>
+            <option value="">Todos os temas</option>
+            {temas.map(([t, n]) => <option key={t} value={t}>{t} ({n} {n === 1 ? 'professor' : 'professores'})</option>)}
           </select>
         </label>
         <label className="col-span-2 inline-flex min-h-10 cursor-pointer items-center gap-2 self-end md:col-span-1">

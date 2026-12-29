@@ -7,6 +7,8 @@ import { Quadro } from '../components/Quadro';
 import { comPercentis, cortes, DOC_AREA, LISTA_ADERENTES, LISTA_SCOPUS, niveis, quartil } from '../lib/dados';
 
 const RELATORIO = 'https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/engenharias/EngenhariasIV.pdf/@@display-file/file';
+/** Comunicado da CAPES de 20/01/2026: mesma metodologia do ciclo anterior, uso só para 2021-2024 e fim do Qualis em 2025. */
+const COMUNICADO = 'https://www.gov.br/capes/pt-br/assuntos/noticias/sobre-o-qualis-periodicos-na-avaliacao-quadrienal-2021-2024';
 /** Uma cor por número, só para distinguir. A do fator de impacto é a mesma da página da revista. Contraste mínimo de 4,5 com o texto branco. */
 const CORES: Record<string, string> = { 'Fator de impacto': '#003366', JCR: '#1f5fa8', Scopus: '#00737d', Q: '#5b4b9a', A: '#8a6100', E: '#006633' };
 /** Nome, o que é e, em letra menor, de onde vem e como entra na conta. */
@@ -15,7 +17,7 @@ const ORIGEM = [
   ['JCR', 'Percentil do fator de impacto: a posição da revista, de 0 a 100, entre as da mesma categoria. Quanto maior, melhor.', 'Fonte: o mesmo JCR. Se a revista está em mais de uma categoria, vale o maior percentil.'],
   ['Scopus', 'Percentil do CiteScore, o indicador de citações da base Scopus. A ideia é a mesma do JCR.', 'Fonte: Scopus, da Elsevier. Também vale o maior percentil entre as categorias.'],
   ['Q', 'Quartil: a posição da revista em quatro faixas, de Q1, a mais alta, a Q4.', 'Estimativa deste site, pelo maior percentil entre Scopus e JCR: Q1 a partir de 75, Q2 a partir de 50, Q3 a partir de 25 e Q4 abaixo disso. O JCR e o Scopus publicam quartis próprios, por categoria, que podem ser diferentes deste.'],
-  ['A', 'Estrato pelo percentil: a mesma posição em oito faixas, de A1, a mais alta, a A8.', 'Estimativa deste site, pelos cortes do Qualis 2017-2020. A CAPES não publica estratos por revista neste ciclo.'],
+  ['A', 'Estrato pelo percentil: a mesma posição em oito faixas, de A1, a mais alta, a A8.', 'Estimativa deste site, pelos cortes do Qualis 2017-2020, método que a CAPES manteve em 2021-2024. A CAPES não publica estratos por revista neste ciclo.'],
   ['E', 'Estrato da área: a posição depois dos ajustes da Engenharias IV, de E1, a mais alta, a E8.', 'Estimativa deste site, que parte do estrato A e aplica os ajustes do Documento de Área (seção 7.1, pág. 31).'],
 ];
 
@@ -26,7 +28,7 @@ const PASSOS = [
 ];
 const SIGLAS = [
   ['Q', 'Posição em quatro faixas. Q1 reúne as 25% mais bem colocadas.', 'Quartis de 25 em 25 pontos, aplicados ao maior percentil.'],
-  ['A', 'A mesma posição, em oito faixas. Cada Q corresponde a duas: Q1 é A1 ou A2.', 'Cortes do Qualis 2017-2020.'],
+  ['A', 'A mesma posição, em oito faixas. Cada Q corresponde a duas: Q1 é A1 ou A2.', 'Cortes do Qualis 2017-2020, método mantido em 2021-2024.'],
   ['E', 'Posição depois dos ajustes da área.', 'Documento de Área (seção 7.1, págs. 31 e 32).'],
 ];
 const AJUSTES = [
@@ -131,7 +133,7 @@ export function Criterios() {
 
       <section>
         <h2 className="text-xl font-bold">Faixas do percentil: A1 a A8</h2>
-        <p className="mt-2">Percentil 80 significa que a revista está à frente de cerca de 80% das revistas da mesma categoria. O Documento de Área diz que indicadores como JCR e CiteScore posicionam o artigo em oito estratos (seção 7.1, pág. 31), mas não lista os cortes. A estimativa usa os do Qualis 2017-2020 e o maior percentil entre Scopus e JCR, como naquele ciclo.</p>
+        <p className="mt-2">Percentil 80 significa que a revista está à frente de cerca de 80% das revistas da mesma categoria. O Documento de Área diz que indicadores como JCR e CiteScore posicionam o artigo em oito estratos (seção 7.1, pág. 31), mas não lista os cortes. A estimativa usa os do Qualis 2017-2020 e o maior percentil entre Scopus e JCR, como naquele ciclo. A CAPES informa que a metodologia de 2021-2024, a última do Qualis, <a href={COMUNICADO} className="text-accent underline">foi a mesma</a>.</p>
         <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full border-collapse sm:table-fixed text-left">
             <thead className="bg-brand text-white text-sm">
@@ -178,7 +180,10 @@ export function Criterios() {
             <p>Não diretamente. O número varia muito entre áreas e não entra na conta. O que entra é o percentil dele no JCR, que mostra a posição da revista dentro da categoria.</p>
           </Pergunta>
           <Pergunta titulo="Quais sociedades científicas recebem o ajuste? Por que a IEEE não?">
-            <p>Na estimativa, só as nacionais, como SOBRAEP, SBA e SBrT. O Documento de Área fala em sociedades científicas da área, sem citar quais (seção 7.1, pág. 31). O site segue o Qualis 2017-2020 da área, que aplicou o ajuste aos periódicos nacionais (apresentação listada nas Fontes, págs. 27 e 32), e o <a href={RELATORIO} className="text-accent underline">Relatório da Avaliação Quadrienal 2025</a>, que pede tratamento especial para periódicos de sociedades científicas nacionais, porque muitos não aparecem nos indexadores internacionais (pág. 7). Sociedades internacionais, como a IEEE, também são científicas, mas as revistas delas ficam só com a posição do percentil. As práticas editoriais de cada revista não foram avaliadas pelo site.</p>
+            <p>Na estimativa, só as nacionais, como SOBRAEP, SBA e SBrT. O Documento de Área fala em sociedades científicas da área, sem citar quais (seção 7.1, pág. 31). No Qualis 2017-2020, a área deu tratamento próprio aos periódicos das sociedades nacionais e os incluiu no A4 (apresentação listada nas Fontes, págs. 27 e 32). No ciclo atual, o ajuste é para o 3º estrato. O site aplica o nível atual e mantém a ideia de que ele vale para as nacionais, de acordo também com o <a href={RELATORIO} className="text-accent underline">Relatório da Avaliação Quadrienal 2025</a>, que pede tratamento especial para periódicos de sociedades científicas nacionais, porque muitos não aparecem nos indexadores internacionais (pág. 7). Sociedades internacionais, como a IEEE, também são científicas, mas as revistas delas ficam só com a posição do percentil. As práticas editoriais de cada revista não foram avaliadas pelo site.</p>
+          </Pergunta>
+          <Pergunta titulo="Por que não usar a lista do Qualis 2021-2024?">
+            <p>A lista existe e foi a última. A CAPES informa que ela deve ser usada só para artigos publicados de 2021 a 2024 e que o Qualis Periódicos não será utilizado no ciclo 2025-2028 (<a href={COMUNICADO} className="text-accent underline">comunicado de 20/01/2026</a>). Por isso, o estrato que uma revista teve no Qualis pode ser diferente da estimativa deste site.</p>
           </Pergunta>
           <Pergunta titulo="O que é o aviso de revista fora do Scopus?">
             <p>O site avisa quando a revista consta na <a href={LISTA_SCOPUS} className="text-accent underline">lista da Elsevier</a> de títulos que o Scopus deixou de indexar (consulta de dezembro de 2026) e o motivo informado foi um alerta editorial. O aviso não muda o estrato estimado nem afirma que a revista tem más práticas: essa análise cabe à área.</p>
@@ -199,6 +204,7 @@ export function Criterios() {
           <li><a href={RELATORIO} className="text-accent underline">Relatório de Avaliação de Engenharias IV, Quadrienal 2025</a>, da CAPES</li>
           <li><a href={LISTA_ADERENTES} className="text-accent underline">Lista de periódicos aderentes, 2021-2024</a>, publicada pelo PPEE/UnB</li>
           <li><a href="https://ppee.unb.br/wp-content/uploads/2025/02/Informacoes-sobre-o-Qualis.pdf" className="text-accent underline">Apresentação sobre o Qualis Engenharias IV, 2017-2020</a>, publicada pelo PPEE/UnB</li>
+          <li><a href={COMUNICADO} className="text-accent underline">Comunicado sobre o Qualis Periódicos 2021-2024</a>, da CAPES</li>
           <li><a href="https://openalex.org" className="text-accent underline">OpenAlex</a>, para o endereço dos sites das revistas</li>
           <li>Journal Citation Reports, da Clarivate, para o fator de impacto e o percentil do JCR</li>
           <li>Scopus, da Elsevier, para o percentil do CiteScore</li>

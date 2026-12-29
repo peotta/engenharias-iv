@@ -85,6 +85,14 @@ class DadosDoSite(unittest.TestCase):
         for r in ler("programas-resumo-2024.csv"):
             self.assertLessEqual(conta.get(r["Código"], 0), int(r["Docentes permanentes"]), r["Código"])
 
+    def test_temas(self):
+        temas = {x["Linha de pesquisa"]: x["Temas"].split(" | ") for x in ler("linhas-temas.csv")}
+        self.assertEqual(len(temas), len(ler("linhas-temas.csv")))
+        self.assertEqual(len({t for v in temas.values() for t in v}), 22)
+        # Linha nova tem de receber tema, e linha que deixou de existir sai da tabela.
+        usadas = {i for a in ("professores.csv", "professores-incluidos.csv") for x in ler(a) for i in x["Linhas de pesquisa"].split(" | ") if i}
+        self.assertEqual(usadas, set(temas))
+
     def test_lattes(self):
         nomes = {x["Nº"]: x["Professor"] for x in ler("professores.csv")}
         linhas = ler("professores-lattes.csv")
@@ -97,15 +105,18 @@ class DadosDoSite(unittest.TestCase):
 
     def test_professores_incluidos(self):
         chave = lambda x: (simples(x["Professor"]), x["Código"])
-        self.assertEqual(len(ler("professores-incluidos.csv")), len({(x["Lattes"], x["Código"]) for x in ler("professores-incluidos.csv")}))
         base, incluidos = {chave(x) for x in ler("professores.csv")}, ler("professores-incluidos.csv")
+        com_lattes = [(x["Lattes"], x["Código"]) for x in incluidos if x["Lattes"]]
+        self.assertEqual(len(com_lattes), len(set(com_lattes)))
+        self.assertEqual(len(incluidos), len({chave(x) for x in incluidos}))
         conhecidas = {(x["Código"], x["Linha de pesquisa"]) for x in ler("programas-linhas-2024.csv")}
         donos = {x["Lattes"]: simples(x["Professor"]) for x in ler("professores-lattes.csv")}
         for x in incluidos:
             self.assertNotIn(chave(x), base)
-            self.assertEqual(donos.get(x["Lattes"], chave(x)[0]), chave(x)[0])
+            # Um currículo tem um só nome, tanto na lista de base quanto entre os incluídos.
+            self.assertEqual(donos.setdefault(x["Lattes"], chave(x)[0]) if x["Lattes"] else chave(x)[0], chave(x)[0])
             self.assertRegex(x["Página"], "^https?://")
-            self.assertRegex(x["Lattes"], r"^[0-9]{16}$")
+            self.assertRegex(x["Lattes"], r"^([0-9]{16})?$")
             self.assertIn(x["Categoria"], ("", "Permanente", "Colaborador"))
             for nome in filter(None, x["Linhas de pesquisa"].split(" | ")):
                 self.assertIn((x["Código"], nome), conhecidas)

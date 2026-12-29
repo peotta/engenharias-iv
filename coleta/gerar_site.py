@@ -121,7 +121,7 @@ def montar():
     detalhar(programas)
     ligar_revistas(programas, saida + fora)
     ligar_eventos(programas, eventos)
-    return {"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "professores": professores(), "ciber": ciberseguranca(saida, eventos, programas)}
+    return {"cortes": CORTES, "comPercentis": bool(percentis), "revistas": saida, "foraDaLista": fora, "eventos": eventos, "programas": programas, "professores": professores(), "temas": {x["Linha de pesquisa"]: x["Temas"].split(" | ") for x in ler("linhas-temas.csv")}, "ciber": ciberseguranca(saida, eventos, programas)}
 
 
 # O que as páginas de lista usam. O resto vai para o arquivo de detalhes, lido só na página de cada item.
@@ -151,6 +151,7 @@ def separar(d):
         "eventos-detalhes": detalhe(d["eventos"], LISTA["eventos"]),
         "ciber": d["ciber"],
         "professores": d["professores"],
+        "temas": d["temas"],
     }
 
 
@@ -249,14 +250,22 @@ def professores():
         p = pessoas.setdefault(x["Nº"], {"n": int(x["Nº"]), "nome": x["Professor"], "bolsa": x["Bolsa"], "lattes": lattes.get((x["Nº"], x["Professor"]), ""), "programas": []})
         p["programas"].append({"codigo": x["Código"], "linhas": [i for i in x["Linhas de pesquisa"].split(" | ") if i]})
     # Vínculo que não consta na base da CAPES de 2024 e aparece na página do programa. É preenchido à mão, com a página de origem.
-    # Quem já está na lista por outro programa, com o mesmo nome e o mesmo Lattes, só ganha mais um vínculo.
-    conhecidos = {(simples(p["nome"]), p["lattes"]): p for p in pessoas.values()}
+    # Quem já está na lista por outro programa, com o mesmo nome completo, só ganha mais um vínculo.
+    # Não junta quando os dois têm Lattes e eles são diferentes, nem quando há mais de uma pessoa possível.
+    conhecidos = {}
+    for p in pessoas.values():
+        conhecidos.setdefault(simples(p["nome"]), []).append(p)
     for x in ler("professores-incluidos.csv"):
-        chave = simples(x["Professor"]), x["Lattes"]
-        if not x["Lattes"] or chave not in conhecidos:
+        homonimos = conhecidos.setdefault(simples(x["Professor"]), [])
+        iguais = [p for p in homonimos if x["Lattes"] and p["lattes"] == x["Lattes"]] or [p for p in homonimos if not (p["lattes"] and x["Lattes"])]
+        if len(iguais) == 1:
+            pessoa = iguais[0]
+            pessoa["lattes"] = pessoa["lattes"] or x["Lattes"]
+        else:
             n = max(p["n"] for p in pessoas.values()) + 1
-            conhecidos[chave] = pessoas[f"i{n}"] = {"n": n, "nome": x["Professor"], "bolsa": "", "lattes": x["Lattes"], "programas": []}
-        conhecidos[chave]["programas"].append({"codigo": x["Código"], "linhas": [v for v in x["Linhas de pesquisa"].split(" | ") if v], "origem": x["Página"], "consulta": x["Consulta"], "categoria": x["Categoria"]})
+            pessoa = pessoas[f"i{n}"] = {"n": n, "nome": x["Professor"], "bolsa": "", "lattes": x["Lattes"], "programas": []}
+            homonimos.append(pessoa)
+        pessoa["programas"].append({"codigo": x["Código"], "linhas": [v for v in x["Linhas de pesquisa"].split(" | ") if v], "origem": x["Página"], "consulta": x["Consulta"], "categoria": x["Categoria"]})
     return sorted(pessoas.values(), key=lambda p: simples(p["nome"]))
 
 

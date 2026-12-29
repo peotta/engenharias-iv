@@ -20,7 +20,7 @@ NIVEL_SOCIEDADE = 3  # "terceiro nível a partir do superior"
 NIVEL_BASE_NACIONAL = 4  # "quarto estrato a partir do superior"
 
 INTERPRETACOES = (
-    "Os cortes de 12,5 pontos são os do Qualis 2017-2020, descritos em apresentação sobre a Engenharias IV publicada pelo PPEE/UnB (slide 20). O Documento de Área atual remete às faixas da CAPES, sem listar os valores.",
+    "Os cortes de 12,5 pontos são os do Qualis 2017-2020, descritos em apresentação sobre a Engenharias IV publicada pelo PPEE/UnB (slide 20). A CAPES informa que a metodologia de 2021-2024 foi a mesma (comunicado de 20/01/2026). O Documento de Área atual remete às faixas da CAPES, sem listar os valores.",
     "Vale o maior percentil entre Scopus e JCR, como no Qualis 2017-2020 (mesma apresentação, slide 21). O documento atual cita os indicadores, mas não diz como combiná-los.",
     "O 3º e o 4º estratos funcionam como piso: uma revista que já alcança posição melhor pelo percentil não é rebaixada.",
     "Sem nenhum ajuste, o estrato E repete a posição do estrato A (A2 vira E2).",
