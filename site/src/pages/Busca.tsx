@@ -23,6 +23,7 @@ const ordens: Record<string, [string, (a: Revista, b: Revista) => number]> = {
 const PAGINA = 20;
 /** Aderentes e fora da lista, somadas. */
 const total = (revistas.length + foraDaLista.length).toLocaleString('pt-BR');
+const usadasPor3 = foraDaLista.filter((r) => r.programas >= 3).length;
 const COLUNAS: { titulo: string; itens: [string, string][]; nota?: string }[] = [
   {
     titulo: 'Colunas com dados das fontes',
@@ -130,6 +131,9 @@ export function Busca() {
   const baseOrdem = BASES.find(([k]) => k === ordem);
   const filtrado = Boolean(busca || sub || estratos.length || soSociedade || comFora);
 
+  // As revistas fora da lista não têm subárea, sociedade nem estrato E: estes filtros as retiram do resultado.
+  const filtroSemFora = [sub && 'subárea', soSociedade && 'sociedade', estratos.length > 0 && 'estrato E'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1');
+
   const { legenda, alturas } = useAlturasFixas();
 
   return (
@@ -142,7 +146,7 @@ export function Busca() {
               A tabela traz <strong>{revistas.length} revistas aderentes</strong> à área, com o estrato estimado. Elas constam na <a href={LISTA_ADERENTES} className="underline">lista de periódicos de 2021-2024</a>, publicada pelo PPEE/UnB.
             </p>
             <p className="mt-2">
-              Nos filtros, é possível somar <strong>{foraDaLista.length} não aderentes</strong> e consultar {total} revistas. Elas não constam na lista, mas 3 ou mais programas da área publicaram nelas. <strong>Por que foram mantidas:</strong> a lista não é exaustiva, e a comissão da área pode considerar o artigo aderente. Por isso, elas mostram só Q e A, sem o estrato E. Abra uma revista para ver o cálculo.
+              Nos filtros, é possível somar <strong>{foraDaLista.length} não aderentes</strong> e consultar {total} revistas. Elas não constam na lista, mas são usadas pela área: em {usadasPor3} delas, 3 ou mais programas publicaram. As outras {foraDaLista.length - usadasPor3} estão entre as 10 mais usadas de algum programa ou em Cibersegurança. <strong>Por que foram mantidas:</strong> a lista não é exaustiva, e a comissão da área pode considerar o artigo aderente. Por isso, elas mostram só Q e A, sem o estrato E. Abra uma revista para ver o cálculo.
             </p>
           </>
         }
@@ -225,7 +229,9 @@ export function Busca() {
 
       <div className="flex min-h-9 flex-wrap items-center gap-3">
         <p role="status">
-          {comFora ? (
+          {comFora && filtroSemFora ? (
+            <><strong>{lista.length}</strong> {lista.length === 1 ? 'revista aderente' : 'revistas aderentes'}. As {foraDaLista.length} fora da lista não aparecem com filtro de {filtroSemFora}, porque não têm essa informação no site.</>
+          ) : comFora ? (
             <><strong>{lista.length.toLocaleString('pt-BR')} {lista.length === 1 ? 'revista' : 'revistas'}</strong>: {aderentes} {aderentes === 1 ? 'aderente' : 'aderentes'} e {fora} fora da lista de aderentes</>
           ) : (
             <><strong>{lista.length}</strong> {lista.length === 1 ? 'revista aderente' : 'revistas aderentes'}</>

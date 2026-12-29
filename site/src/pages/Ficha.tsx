@@ -56,7 +56,7 @@ export function Ficha() {
                 <dt className="mb-1 text-sm text-muted">Fator de impacto</dt>
                 <dd>
                   {r.percentis?.fator == null ? (
-                    <Estrato valor={null} grande />
+                    <Estrato valor={null} grande vazio="sem dado" />
                   ) : (
                     <span className="inline-flex h-12 min-w-14 items-center justify-center rounded bg-[#003366] px-2 font-mono text-xl font-bold text-white dark:ring-1 dark:ring-[#6fb0ff]">{r.percentis.fator.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}</span>
                   )}
@@ -66,7 +66,7 @@ export function Ficha() {
             {([['Percentil', r.estratoA], ['Estimativa', r.estratoE]] as const).slice(comPercentis ? 0 : 1).map(([t, v]) => (
               <div key={t}>
                 <dt className="mb-1 text-sm text-muted">{t}</dt>
-                <dd><Estrato valor={v} grande /></dd>
+                <dd><Estrato valor={v} grande vazio={t === 'Percentil' ? 'sem dado' : undefined} /></dd>
               </div>
             ))}
           </dl>

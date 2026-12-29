@@ -73,8 +73,10 @@ export function Layout() {
           <><strong>Dados da CAPES de 2024, completados com as páginas dos programas.</strong> Este site não é oficial.</>
         ) : pathname.startsWith('/programa') ? (
           <><strong>Notas e números da CAPES, reproduzidos dos dados publicados.</strong> Este site não é oficial.</>
+        ) : pathname.startsWith('/evento') ? (
+          <><strong>Trabalhos declarados à CAPES de 2021 a 2024. Eventos não recebem estrato.</strong> Este site não é oficial.</>
         ) : (
-          <><strong>Protótipo com estimativas não oficiais.</strong> A classificação final cabe à comissão da área.</>
+          <><strong>Os estratos são estimativas não oficiais.</strong> A classificação final cabe à comissão da área.</>
         )}
       </p>
       <main id="conteudo" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[80rem] flex-1 px-4 py-6 outline-none">

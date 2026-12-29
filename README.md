@@ -4,14 +4,14 @@ Estimativa **não oficial** do estrato de artigos em periódicos segundo o Docum
 
 **Site:** https://peotta.github.io/engenharias-iv/
 
-**Situação:** protótipo com 535 revistas que constam na [lista de periódicos aderentes](https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf) publicada pelo PPEE/UnB.
+**Conteúdo:** 1.086 revistas, 212 eventos, 88 programas e 1.955 docentes. O estrato E é estimado só para as 535 revistas que constam na [lista de periódicos aderentes](https://ppee.unb.br/wp-content/uploads/2026/11/Periodicos_aderentes_considerados_na_avaliaA7A3o_2025_v2.pdf) publicada pelo PPEE/UnB. As outras 551 mostram apenas o que vem do percentil.
 
 ## Estrutura
 
 | Pasta | Conteúdo |
 |:--|:--|
 | `regras/` | Regras da Área 14 em Python, sem dependências |
-| `testes/` | Testes das regras |
+| `testes/` | Testes das regras, dos dados e do site |
 | `dados/` | Revistas, eventos e programas de 2021 a 2024, extraídos dos dados abertos da CAPES, e lista de aderentes |
 | `coleta/` | Scripts que geraram os dados e o arquivo lido pelo site |
 | `site/` | Código do site em React, Vite e Tailwind |
@@ -39,10 +39,10 @@ Para publicar, usar `npm run publicar`, que compila em `docs/`.
 - Os cortes de percentil e parte dos ajustes não constam no Documento de Área. As escolhas estão em `regras/area14.py`.
 - Sociedades e áreas afins em `dados/curadoria-prototipo.csv` cobrem só 37 revistas e aguardam validação por especialista.
 - As subáreas em `dados/subareas.csv` são classificação do site, pelo título e escopo da revista. Servem só ao filtro e não alteram o estrato.
-- Revistas fora da lista de aderentes têm ficha com percentil e uso pela área, sem estimativa E, quando usadas por 3 ou mais programas ou entre as 10 mais usadas de algum programa.
+- Revistas fora da lista de aderentes têm ficha com percentil e uso pela área, sem estimativa E, quando usadas por 3 ou mais programas, entre as 10 mais usadas de algum programa ou citadas em Cibersegurança.
 - A lista de aderentes se refere a 2021-2024 e não é exaustiva.
 - A página de eventos traz os usados por 5 ou mais programas. Organização e links, em `dados/eventos-curadoria.csv`, aguardam validação.
-- A página de programas reproduz as notas oficiais da Avaliação Quadrienal 2025, da planilha da CAPES de maio de 2026 (`coleta/notas.py`). Recursos podem mudar notas depois dessa data. Linhas de pesquisa e docentes são totais de 2024 dos dados abertos (`coleta/programas_detalhes.py`), e os alunos são contados por ano, de 2021 a 2024 (`coleta/alunos.py`). A página de docentes lista os docentes permanentes de 2024, só com nome, programa, linhas de pesquisa e bolsa de produtividade (`coleta/professores.py`). O link do Lattes só entra quando consta em página da instituição e o nome no currículo é igual ao da CAPES (`coleta/lattes.py`). Quem está na página do programa e não consta na base de 2024 fica em `dados/professores-incluidos.csv`, aparece com essa fonte e não entra no total oficial. Site, coordenação e seleção foram obtidos em páginas das instituições em 27/12/2026 (`dados/programas-sites.csv`) e envelhecem.
+- A página de programas reproduz as notas oficiais da Avaliação Quadrienal 2025, da planilha da CAPES de maio de 2026 (`coleta/notas.py`). Recursos podem mudar notas depois dessa data. Linhas de pesquisa e docentes são totais de 2024 dos dados abertos (`coleta/programas_detalhes.py`), e os alunos são contados por ano, de 2021 a 2024 (`coleta/alunos.py`). A página de docentes lista os docentes permanentes de 2024, só com nome, programa, linhas de pesquisa e bolsa de produtividade (`coleta/professores.py`). O link do Lattes vem da página da instituição ou, em poucos casos, da própria Plataforma Lattes, e só entra quando o nome no currículo é igual ao do docente (`coleta/lattes.py`). Quem está na página do programa e não consta na base de 2024 fica em `dados/professores-incluidos.csv`, aparece com essa fonte e não entra no total oficial. Site, coordenação e seleção foram obtidos em páginas das instituições de 27 a 29/12/2026, com a data de cada consulta em `dados/programas-sites.csv`, e envelhecem.
 - Revistas e eventos contam 97 programas, os da base de 2021 a 2024. A página de programas traz os 88 com nota em Engenharias IV no resultado de 2025.
 - A página de cibersegurança é uma seleção do site, em `dados/ciberseguranca.csv`, e não é exaustiva.
 - Eventos não recebem estrato: o Documento de Área não traz regra para isso.
