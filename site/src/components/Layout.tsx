@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { Falha } from './Falha';
+import { Logo } from './Logo';
 
 export function Layout() {
   const [escuro, setEscuro] = useState(() => document.documentElement.classList.contains('dark'));
@@ -36,9 +37,12 @@ export function Layout() {
       </a>
       <header className="sticky top-0 z-20 border-b border-white/15 bg-brand text-white">
         <div className="mx-auto flex max-w-[80rem] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
-          <Link to="/" className="text-lg font-bold leading-tight">
-            Engenharias IV
-            <span className="block text-sm font-normal opacity-80">Revistas, eventos, programas e docentes</span>
+          <Link to="/" className="flex min-w-0 items-center gap-2.5 text-lg font-bold leading-tight">
+            <Logo className="h-11 w-11 shrink-0" />
+            <span>
+              Engenharias IV
+              <span className="block text-sm font-normal opacity-80">Revistas, eventos, programas e docentes</span>
+            </span>
           </Link>
           <button type="button" onClick={alternar} className="ml-auto min-h-9 xl:order-last xl:ml-0 whitespace-nowrap rounded-lg border border-white/40 px-2 text-sm font-semibold sm:px-3 sm:text-base hover:bg-white/10">
             Tema: {escuro ? 'escuro' : 'claro'}
