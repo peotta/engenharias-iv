@@ -8,6 +8,7 @@ Um currículo só entra quando:
 2. o nome completo do titular é igual ao da CAPES (só se ignoram acento, maiúscula, pontuação e "Jr" por "Junior");
 3. não há outro currículo possível para o mesmo professor, nem outro professor com o mesmo currículo.
 Na dúvida, o professor fica sem link.
+As linhas com Conferência "vínculo no currículo" foram incluídas à parte, em 31/12/2026, e são mantidas: ver coleta/README.md.
 """
 import csv
 import json
@@ -81,7 +82,11 @@ def main(arq_candidatos, arq_titulares):
         if p["Nº"] in achados and p["Nº"] not in vistos:
             vistos.add(p["Nº"])
             codigo, pagina = achados[p["Nº"]]
-            linhas.append({"Nº": p["Nº"], "Professor": p["Professor"], "Lattes": codigo, "Página": pagina})
+            linhas.append({"Nº": p["Nº"], "Professor": p["Professor"], "Lattes": codigo, "Página": pagina, "Conferência": "página do programa"})
+    usados = {x["Lattes"] for x in linhas}
+    with open(DADOS / "professores-lattes.csv", encoding="utf-8") as f:
+        linhas += [x for x in csv.DictReader(f) if x["Conferência"].startswith("vínculo no currículo") and x["Nº"] not in vistos and x["Lattes"] not in usados]
+    linhas.sort(key=lambda x: int(x["Nº"]))
     gravar("professores-lattes.csv", linhas)
     print(f"{len(linhas)} de {len({p['Nº'] for p in professores})} professores com Lattes confirmado; {sum(c not in titulares for c in falta)} currículos sem resposta")
 

@@ -1,0 +1,1 @@
+import{r as o}from"./index-DWxPIgCh.js";function n(){const[s,t]=o.useState(0);return o.useLayoutEffect(()=>{const e=document.querySelector("header");if(!e)return;const r=new ResizeObserver(()=>t(e.offsetHeight));return r.observe(e),t(e.offsetHeight),()=>r.disconnect()},[]),s}export{n as u};

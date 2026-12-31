@@ -88,7 +88,7 @@ export function Professores() {
             <p><strong>Linhas de pesquisa:</strong> as dos projetos de que o docente participa no programa, informados à CAPES em 2024. A pessoa pode pesquisar outros temas. Em {semLinha} dos {vinculos.length.toLocaleString('pt-BR')} vínculos, nenhuma linha foi informada.</p>
             <p><strong>Tema de pesquisa:</strong> cada programa dá o nome que quer às suas linhas. O filtro junta as parecidas em temas. É um agrupamento deste site, não da CAPES, e uma linha pode estar em mais de um tema. A tabela mantém os nomes originais.</p>
             <p><strong>Bolsa CNPq:</strong> categoria da bolsa de produtividade, como consta na base da CAPES. O traço indica que não há bolsa informada.</p>
-            <p><strong>Lattes:</strong> {comLattes.toLocaleString('pt-BR')} dos {total} docentes têm link. Quase todos vieram da página do programa ou da instituição, e alguns, da própria Plataforma Lattes. O link só entra quando o nome no currículo é igual ao do docente.</p>
+            <p><strong>Lattes:</strong> {comLattes.toLocaleString('pt-BR')} dos {total} docentes têm link. Parte veio da página do programa ou da instituição, e parte, de bases públicas, como teses e currículos de coautores. O link só entra quando o nome no currículo é igual ao do docente, com 11 exceções por pequena diferença de grafia ou de sobrenome, explicadas na metodologia. Nos que vieram de bases públicas, a universidade também foi conferida no currículo.</p>
             {incluidos > 0 && <p><strong>Por que o número pode ser diferente do da CAPES:</strong> quem entrou no programa depois de 2024 não está na base da CAPES. Quando aparece na página do programa, é incluído à parte, com a fonte indicada, e não entra na contagem oficial. As páginas foram consultadas em {atualizado}.</p>}
           </>
         }
@@ -104,7 +104,7 @@ export function Professores() {
         }
         rodape={
           <p>
-            <strong>Fonte:</strong> <a href="https://dadosabertos.capes.gov.br" className="text-accent underline">dados abertos da CAPES</a>, conjuntos de docentes, projetos e membros de projetos de 2024. A base traz os nomes sem acento, e a maioria aparece assim. Links do Lattes obtidos nas páginas das instituições ou na própria plataforma, e todos conferidos nela em 29/12/2026.
+            <strong>Fonte:</strong> <a href="https://dadosabertos.capes.gov.br" className="text-accent underline">dados abertos da CAPES</a>, conjuntos de docentes, projetos e membros de projetos de 2024. A base traz os nomes sem acento, e a maioria aparece assim. Links do Lattes obtidos nas páginas das instituições e em bases públicas, e todos conferidos na plataforma, em 29 e 31/12/2026.
           </p>
         }
       />

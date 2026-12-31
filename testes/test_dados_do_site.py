@@ -102,6 +102,7 @@ class DadosDoSite(unittest.TestCase):
             self.assertEqual(nomes[x["Nº"]], x["Professor"])
             self.assertRegex(x["Lattes"], r"^[0-9]{16}$")
             self.assertTrue(x["Página"].startswith("http"))
+            self.assertIn(x["Conferência"], ("página do programa", "vínculo no currículo", "vínculo no currículo, nome com grafia diferente"))
 
     def test_professores_incluidos(self):
         chave = lambda x: (simples(x["Professor"]), x["Código"])
