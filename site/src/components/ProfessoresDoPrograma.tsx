@@ -55,7 +55,7 @@ export function ProfessoresDoPrograma({ codigo, site }: { codigo: string; site: 
           </button>
         )}
       </div>
-      <p className="mb-1 mt-2 text-sm text-muted">As linhas são as dos projetos de que cada um participa no programa{incluidos.length > 0 && ' ou, para os incluídos, as da página do programa'}. A bolsa é a que consta na base da CAPES de 2024, e o traço indica que não há bolsa informada{incluidos.length > 0 && ', como ocorre com os incluídos que não estão nessa base'}. Para buscar por tema em todos os programas, use a página <Link to="/professores" className="underline">Docentes</Link>.</p>
+      <p className="mb-1 mt-2 text-sm text-muted">As linhas são as dos projetos de que cada um participa no programa{incluidos.length > 0 && ' ou, para os incluídos, as da página do programa'}. A bolsa é a que consta na base da CAPES de 2024, e o traço indica que não há bolsa informada{incluidos.length > 0 && ', como ocorre com os incluídos que não estão nessa base'}. Para ver o que significa cada sigla da bolsa ou buscar por tema em todos os programas, use a página <Link to="/professores" className="underline">Docentes</Link>.</p>
       <CorrigirProfessor />
     </section>
   );

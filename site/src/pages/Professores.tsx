@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { BolsasCnpq } from '../components/BolsasCnpq';
 import { CorrigirProfessor } from '../components/CorrigirProfessor';
 import { LinkLattes } from '../components/LinkLattes';
 import { MetodoProfessores } from '../components/MetodoProfessores';
@@ -87,7 +88,7 @@ export function Professores() {
             <h2 className="font-semibold">Como ler</h2>
             <p><strong>Linhas de pesquisa:</strong> as dos projetos de que o docente participa no programa, informados à CAPES em 2024. A pessoa pode pesquisar outros temas. Em {semLinha} dos {vinculos.length.toLocaleString('pt-BR')} vínculos, nenhuma linha foi informada.</p>
             <p><strong>Tema de pesquisa:</strong> cada programa dá o nome que quer às suas linhas. O filtro junta as parecidas em temas. É um agrupamento deste site, não da CAPES, e uma linha pode estar em mais de um tema. A tabela mantém os nomes originais.</p>
-            <p><strong>Bolsa CNPq:</strong> categoria da bolsa de produtividade, como consta na base da CAPES. O traço indica que não há bolsa informada.</p>
+            <p><strong>Bolsa CNPq:</strong> categoria da bolsa de produtividade, como consta na base da CAPES. O traço indica que não há bolsa informada. O significado de cada sigla está logo abaixo deste quadro.</p>
             <p><strong>Lattes:</strong> {comLattes.toLocaleString('pt-BR')} dos {total} docentes têm link. Parte veio da página do programa ou da instituição, e parte, de bases públicas, como teses e currículos de coautores. O link só entra depois de conferido o nome no currículo. Nos que vieram de bases públicas, a universidade também foi conferida no currículo.</p>
             {incluidos > 0 && <p><strong>Por que o número pode ser diferente do da CAPES:</strong> quem entrou no programa depois de 2024 não está na base da CAPES. Quando aparece na página do programa, é incluído à parte, com a fonte indicada, e não entra na contagem oficial. As páginas foram consultadas em {atualizado}.</p>}
           </>
@@ -109,6 +110,7 @@ export function Professores() {
         }
       />
 
+      <BolsasCnpq />
       <MetodoProfessores />
 
       <form role="search" onSubmit={(e) => e.preventDefault()} className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm md:grid-cols-[2fr_5.5rem_2fr]">
