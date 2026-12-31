@@ -10,7 +10,7 @@ import { Quadro } from '../components/Quadro';
 import brutos from '../generated/programas-detalhes.json';
 import { comPercentis, mudanca, type DetalhePrograma } from '../lib/dados';
 import { eventos, paginaEvento } from '../lib/eventos';
-import { incluidosNo } from '../lib/professores';
+import { bolsistasNo, incluidosNo } from '../lib/professores';
 import { programas } from '../lib/programas';
 import { NaoEncontrada } from './NaoEncontrada';
 
@@ -43,7 +43,7 @@ export function Programa() {
     ['Início do programa', p.inicio],
     [incluidos ? 'Docentes permanentes (CAPES, 2024)' : 'Docentes permanentes', p.docentes],
     ...(incluidos ? [['Incluídos pela página do programa', incluidos] as [string, ReactNode]] : []),
-    ['Com bolsa de produtividade do CNPq', p.produtividade],
+    ['Com bolsa de produtividade do CNPq (31/12/2026)', bolsistasNo(p.codigo)],
     ['Nota anterior', p.anterior === 'A' ? 'Sem nota de avaliação' : `${p.anterior} (${mudanca(p).toLowerCase()})`],
     ['Código na CAPES', p.codigo],
   ];

@@ -44,7 +44,7 @@ export function ProfessoresDoPrograma({ codigo, site }: { codigo: string; site: 
                   <span className="block text-sm font-normal text-muted sm:hidden">{x.linhas.join('; ') || 'Linha não informada'}</span>
                 </th>
                 <td className="hidden px-3 py-2 sm:table-cell">{x.linhas.join('; ') || <span className="text-muted">Não informada</span>}</td>
-                <td className="px-2 pr-3 text-center sm:pr-4">{x.bolsa || <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">sem bolsa informada</span></>}</td>
+                <td className="px-2 pr-3 whitespace-nowrap text-center sm:pr-4">{x.bolsa || <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">bolsa não encontrada</span></>}</td>
               </tr>
             ))}
           </tbody>
@@ -55,7 +55,7 @@ export function ProfessoresDoPrograma({ codigo, site }: { codigo: string; site: 
           </button>
         )}
       </div>
-      <p className="mb-1 mt-2 text-sm text-muted">As linhas são as dos projetos de que cada um participa no programa{incluidos.length > 0 && ' ou, para os incluídos, as da página do programa'}. A bolsa é a que consta na base da CAPES de 2024, e o traço indica que não há bolsa informada{incluidos.length > 0 && ', como ocorre com os incluídos que não estão nessa base'}. Para ver o que significa cada sigla da bolsa ou buscar por tema em todos os programas, use a página <Link to="/professores" className="underline">Docentes</Link>.</p>
+      <p className="mb-1 mt-2 text-sm text-muted">As linhas são as dos projetos de que cada um participa no programa{incluidos.length > 0 && ' ou, para os incluídos, as da página do programa'}. A bolsa é a de produtividade vigente em 31/12/2026, e o traço indica que não foi encontrada bolsa. Para ver o que significa cada sigla da bolsa ou buscar por tema em todos os programas, use a página <Link to="/professores" className="underline">Docentes</Link>.</p>
       <CorrigirProfessor />
     </section>
   );

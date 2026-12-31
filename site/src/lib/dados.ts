@@ -44,7 +44,7 @@ type PorAno = (number | null)[];
 /** Nota oficial da CAPES. "anterior" é a dos dados abertos até 2024; "A" é programa aprovado, ainda sem nota de avaliação. */
 export type Programa = { codigo: string; nome: string; sigla: string; ies: string; uf: string; nivel: string; associativo: boolean; anterior: string; nota: number; cidade: string;
   areas: { nome: string; linhas: string[] }[] };
-export type DetalhePrograma = { rede: string; inicio: number; docentes: number; produtividade: number;
+export type DetalhePrograma = { rede: string; inicio: number; docentes: number;
   /** Cada lista traz os quatro anos, de 2021 a 2024, com nulo antes do início do curso. meses é a mediana até o título, nula também quando houve menos de cinco titulados. */
   cursos: { nome: string; inicio: number; desativacao: boolean; novos: PorAno; matriculados: PorAno; titulados: PorAno; meses: PorAno }[];
   /** Lidos no site do programa. Vazio quando não foi confirmado. */

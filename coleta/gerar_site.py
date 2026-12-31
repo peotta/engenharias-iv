@@ -247,7 +247,7 @@ def professores():
     lattes = {(x["Nº"], x["Professor"]): x["Lattes"] for x in ler("professores-lattes.csv")}
     pessoas = {}
     for x in ler("professores.csv"):
-        p = pessoas.setdefault(x["Nº"], {"n": int(x["Nº"]), "nome": x["Professor"], "bolsa": x["Bolsa"], "lattes": lattes.get((x["Nº"], x["Professor"]), ""), "programas": []})
+        p = pessoas.setdefault(x["Nº"], {"n": int(x["Nº"]), "nome": x["Professor"], "bolsa": "", "lattes": lattes.get((x["Nº"], x["Professor"]), ""), "programas": []})
         p["programas"].append({"codigo": x["Código"], "linhas": [i for i in x["Linhas de pesquisa"].split(" | ") if i]})
     # Vínculo que não consta na base da CAPES de 2024 e aparece na página do programa. É preenchido à mão, com a página de origem.
     # Quem já está na lista por outro programa, com o mesmo nome completo, só ganha mais um vínculo.
@@ -266,6 +266,12 @@ def professores():
             pessoa = pessoas[f"i{n}"] = {"n": n, "nome": x["Professor"], "bolsa": "", "lattes": x["Lattes"], "programas": []}
             homonimos.append(pessoa)
         pessoa["programas"].append({"codigo": x["Código"], "linhas": [v for v in x["Linhas de pesquisa"].split(" | ") if v], "origem": x["Página"], "consulta": x["Consulta"], "categoria": x["Categoria"]})
+    # Bolsa vigente do CNPq (coleta/bolsas.py), pelo currículo ou, para quem não tem link, pelo nome. A DT leva a sigla antes do nível.
+    vigentes = {x["Lattes"] or simples(x["Professor"]): x for x in ler("bolsas-cnpq.csv")}
+    for p in pessoas.values():
+        b = vigentes.get(p["lattes"] or simples(p["nome"]))
+        if b:
+            p["bolsa"] = f"DT {b['Nível']}".strip() if b["Modalidade"] == "DT" else b["Nível"] or "PQ"
     return sorted(pessoas.values(), key=lambda p: simples(p["nome"]))
 
 
@@ -287,7 +293,7 @@ def detalhar(programas):
         for x in linhas:
             if x["Código"] == p["codigo"]:
                 areas.setdefault(x["Área de concentração"], []).append(x["Linha de pesquisa"])
-        p.update(cidade=r["Cidade"], rede=r["Rede"], inicio=int(r["Início"]), docentes=int(r["Docentes permanentes"]), produtividade=int(r["Com bolsa de produtividade"]),
+        p.update(cidade=r["Cidade"], rede=r["Rede"], inicio=int(r["Início"]), docentes=int(r["Docentes permanentes"]),
                  cursos=[{"nome": c["Curso"], "inicio": int(c["Início"]), "desativacao": c["Situação"] != "Em funcionamento", "novos": por_ano(c, "Novos"),
                           "matriculados": por_ano(c, "Matriculados"), "titulados": por_ano(c, "Titulados"), "meses": por_ano(c, "Meses até o título")} for c in cursos if c["Código"] == p["codigo"]],
                  areas=[{"nome": a, "linhas": v} for a, v in areas.items()],

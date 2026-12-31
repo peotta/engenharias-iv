@@ -88,7 +88,7 @@ export function Professores() {
             <h2 className="font-semibold">Como ler</h2>
             <p><strong>Linhas de pesquisa:</strong> as dos projetos de que o docente participa no programa, informados à CAPES em 2024. A pessoa pode pesquisar outros temas. Em {semLinha} dos {vinculos.length.toLocaleString('pt-BR')} vínculos, nenhuma linha foi informada.</p>
             <p><strong>Tema de pesquisa:</strong> cada programa dá o nome que quer às suas linhas. O filtro junta as parecidas em temas. É um agrupamento deste site, não da CAPES, e uma linha pode estar em mais de um tema. A tabela mantém os nomes originais.</p>
-            <p><strong>Bolsa CNPq:</strong> categoria da bolsa de produtividade, como consta na base da CAPES. O traço indica que não há bolsa informada. O significado de cada sigla está logo abaixo deste quadro.</p>
+            <p><strong>Bolsa CNPq:</strong> nível da bolsa de produtividade vigente em 31/12/2026, lido no currículo Lattes ou na lista de bolsas do CNPq. O traço indica que não foi encontrada bolsa. O significado de cada sigla está logo abaixo deste quadro.</p>
             <p><strong>Lattes:</strong> {comLattes.toLocaleString('pt-BR')} dos {total} docentes têm link. Parte veio da página do programa ou da instituição, e parte, de bases públicas, como teses e currículos de coautores. O link só entra depois de conferido o nome no currículo. Nos que vieram de bases públicas, a universidade também foi conferida no currículo.</p>
             {incluidos > 0 && <p><strong>Por que o número pode ser diferente do da CAPES:</strong> quem entrou no programa depois de 2024 não está na base da CAPES. Quando aparece na página do programa, é incluído à parte, com a fonte indicada, e não entra na contagem oficial. As páginas foram consultadas em {atualizado}.</p>}
           </>
@@ -184,7 +184,7 @@ export function Professores() {
                       </div>
                     ))}
                   </td>
-                  <td className="px-3 py-2.5 text-center">{x.bolsa || <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">sem bolsa informada</span></>}</td>
+                  <td className="px-3 py-2.5 whitespace-nowrap text-center">{x.bolsa || <><span aria-hidden="true" className="text-muted">-</span><span className="sr-only">bolsa não encontrada</span></>}</td>
                 </tr>
               ))}
             </tbody>

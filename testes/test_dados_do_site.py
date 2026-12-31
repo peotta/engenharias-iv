@@ -85,6 +85,18 @@ class DadosDoSite(unittest.TestCase):
         for r in ler("programas-resumo-2024.csv"):
             self.assertLessEqual(conta.get(r["Código"], 0), int(r["Docentes permanentes"]), r["Código"])
 
+    def test_bolsas(self):
+        from coleta.bolsas import nivel
+        linhas = ler("bolsas-cnpq.csv")
+        docentes = {(x["Professor"], x["Lattes"]) for a in ("professores-lattes.csv", "professores-incluidos.csv") for x in ler(a)}
+        nomes = {x["Professor"] for a in ("professores.csv", "professores-incluidos.csv") for x in ler(a)}
+        self.assertEqual(len(linhas), len({x["Lattes"] or x["Professor"] for x in linhas}))
+        for x in linhas:
+            self.assertIn(x["Modalidade"], ("PQ", "DT"))
+            self.assertIn(x["Nível"], ("", "SR", "A", "B", "C", "1A", "1B", "1C", "1D", "2"))
+            self.assertTrue((x["Professor"], x["Lattes"]) in docentes if x["Lattes"] else x["Professor"] in nomes, x["Professor"])
+        self.assertEqual([nivel(t) for t in ("1D", "Bolsista de Produtividade em Pesquisa FAPES/CNPq - PQ Nível C", "Bolsista Produtividade FAPEMIG/CNPq", "")], ["1D", "C", "", ""])
+
     def test_temas(self):
         temas = {x["Linha de pesquisa"]: x["Temas"].split(" | ") for x in ler("linhas-temas.csv")}
         self.assertEqual(len(temas), len(ler("linhas-temas.csv")))
