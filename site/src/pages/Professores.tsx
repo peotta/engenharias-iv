@@ -94,7 +94,7 @@ export function Professores() {
         }
         direita={
           <>
-            <h2 className="font-semibold">Esta pessoa ainda está no programa?</h2>
+            <h2 className="font-semibold">Este docente ainda está no programa?</h2>
             <p>A lista de docentes permanentes é um retrato de 2024, ano dos dados da CAPES. Desde então, a equipe pode ter mudado: <strong>quem saiu do programa ainda aparece aqui</strong>.</p>
             <p>Para saber quem está hoje, consulte a página do programa, que é a informação mais atualizada. Se ela for diferente desta lista, vale o que está nela. Confira antes de procurar um orientador.</p>
             <h2 className="font-semibold">O que esta lista não é</h2>

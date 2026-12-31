@@ -24,7 +24,7 @@ export function ProfessoresDoPrograma({ codigo, site }: { codigo: string; site: 
         </p>
       )}
       <p className="mb-3 rounded-lg border border-line bg-surface2 px-4 py-3">
-        <strong>Esta pessoa ainda está no programa?</strong> A lista de permanentes é um retrato de 2024, ano dos dados da CAPES. Quem saiu depois disso ainda aparece aqui. Para saber quem está hoje, consulte {site ? <a href={site} className="font-semibold text-accent underline">a página do programa</a> : 'a página do programa'}, que é a informação mais atualizada.
+        <strong>Este docente ainda está no programa?</strong> A lista de permanentes é um retrato de 2024, ano dos dados da CAPES. Quem saiu depois disso ainda aparece aqui. Para saber quem está hoje, consulte {site ? <a href={site} className="font-semibold text-accent underline">a página do programa</a> : 'a página do programa'}, que é a informação mais atualizada.
       </p>
       <div className="overflow-clip rounded-lg border border-line bg-surface">
         <table id="professores" className="w-full border-collapse text-left">
